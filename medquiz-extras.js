@@ -202,7 +202,7 @@ function startExam(qs, totalSec, label) {
     const themes = {};
     items.forEach((x) => { const t = x.q.theme || x.q.categorie || "Autre"; (themes[t] ||= [0, 0]); themes[t][1]++; if (x.rep === x.q.reponse) themes[t][0]++; });
     const faibles = Object.entries(themes).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 5);
-    exBody.append(el("h3", "", "Par thème (du plus faible au plus fort)"));
+    exBody.append(el("h3", "", "Par matière (du plus faible au plus fort)"));
     faibles.forEach(([t, [ok, n]]) => { const r = el("div"); r.style.margin = "8px 0"; r.append(el("div", "", `${t} : ${ok}/${n}`)); const b = el("div", "mqx-bar"), i = el("i"); i.style.width = `${ok / n * 100}%`; b.append(i); r.append(b); exBody.append(r); });
     exBody.append(el("h3", "", "Correction"));
     items.forEach((x, i) => {
