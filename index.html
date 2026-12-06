@@ -1248,6 +1248,26 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
 <style id="mq-notifications-style">
 .mq-notif-trigger{position:fixed;right:22px;bottom:22px;z-index:9999;box-shadow:0 6px 22px rgba(25,20,50,.22)}.mq-notif-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:4px;border-radius:99px;background:#e5484d;color:white;font-size:11px;font-weight:800}.mq-notif-panel{border:1px solid var(--mq-line,#e8e5f2);border-radius:15px;padding:15px;margin:0 0 16px;background:var(--mq-paper,#fff)}.mq-notif-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--mq-line,#eee)}.mq-notif-item:last-child{border:0}.mq-notif-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#eeeaff;font-size:19px;flex:0 0 38px}.mq-notif-copy{flex:1;min-width:0}.mq-notif-copy strong{display:block}.mq-notif-copy small{color:var(--mq-muted,#777)}.mq-notif-actions{display:flex;gap:6px;flex-wrap:wrap}.mq-notif-actions button{font-size:11px!important;padding:8px 10px!important}
 </style>
+<style id="mq2027-style">
+/* MedQuiz 2027 — nouvelle couche visuelle */
+.season-pill{background:linear-gradient(135deg,#22d3c5,#f2c66d)!important;color:#06212b!important;font-weight:800}
+.experience-card,.panel,.price-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.experience-card:hover,.panel:hover{transform:translateY(-4px);box-shadow:0 22px 55px rgba(34,211,197,.14)}
+.btn-primary,.home-primary{background:linear-gradient(135deg,#22d3c5,#5ce8dc)!important;box-shadow:0 10px 28px rgba(34,211,197,.28)}
+.home-intro h1 em{background:linear-gradient(120deg,#22d3c5,#f2c66d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq27{margin:26px 0;padding:22px;border-radius:24px;border:1px solid rgba(34,211,197,.25);background:linear-gradient(145deg,rgba(34,211,197,.10),rgba(242,198,109,.06));backdrop-filter:blur(10px)}
+.mq27-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.mq27-head strong{font-size:1.15rem;letter-spacing:-.3px}
+.mq27-head span{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#f2c66d}
+.mq27-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mq27-cell{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(188,213,232,.14)}
+.mq27-cell b{display:block;font-size:1.7rem;line-height:1.1}
+.mq27-cell small{color:#a9bacb;font-weight:600}
+.mq27-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
+.mq27-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3c5,#f2c66d);transition:width .6s ease}
+.mq27-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
+</style>
 </head>
 <body>
 <header class="site-header mq-sidebar">
@@ -1267,7 +1287,7 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
 <main><div class="mq-topbar"><div class="mq-breadcrumb">MEDQUIZ<strong> / ESPACE D’APPRENTISSAGE</strong></div><div class="mq-top-actions"></div></div>
 <section class="page active" id="accueil" aria-label="Accueil MedQuiz">
   <div class="home-immersive">
-    <div class="home-topline"><span class="live-dot"></span> MEDQUIZ <span class="topline-divider">/</span> CAMPUS MÉDICAL INTERACTIF <span class="topline-spacer"></span><span class="season-pill">✦ SAISON APPRENTISSAGE</span></div>
+    <div class="home-topline"><span class="live-dot"></span> MEDQUIZ <span class="topline-divider">/</span> CAMPUS MÉDICAL INTERACTIF <span class="topline-spacer"></span><span class="season-pill">✦ SAISON 2027</span></div>
     <section class="mq-launch-promo" id="homePromoLaunch" aria-live="polite">
       <div><span class="mq-launch-kicker">✦ OFFRE DE LANCEMENT 2026</span>
       <h2>Rejoins les 20 premiers membres Premium.</h2>
@@ -1302,6 +1322,18 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
         <a class="experience-card exp-arena" href="#parties"><span class="exp-number">03</span><span class="exp-symbol">◎</span><span class="exp-copy"><strong>Arène multijoueur</strong><small>Défie tes amis et compare tes scores.</small></span><span class="exp-arrow">↗</span></a>
       </div>
     </div>
+<section class="mq27" id="mq27" aria-label="Tableau de bord 2027">
+  <div class="mq27-head"><strong>📈 Ton tableau de bord 2027</strong><span>✦ MISE À JOUR 2027</span></div>
+  <div class="mq27-grid">
+    <div class="mq27-cell"><b id="mq27Streak">0</b><small>🔥 jours d'affilée</small></div>
+    <div class="mq27-cell"><b id="mq27Best">0</b><small>🏆 meilleure série</small></div>
+    <div class="mq27-cell"><b id="mq27Week">0/5</b><small>🎯 sessions cette semaine</small></div>
+    <div class="mq27-cell"><b id="mq27Total">0</b><small>🧠 sessions au total</small></div>
+  </div>
+  <div class="mq27-bar"><i id="mq27Bar"></i></div>
+  <small id="mq27Msg" style="color:#a9bacb"></small>
+  <div class="mq27-actions"><button class="btn btn-gold" type="button" id="mq27Defi">🔥 Défi du jour</button><a class="btn btn-secondary" href="#classement">🏆 Voir le classement</a><button class="btn btn-secondary" type="button" id="mq27Rand">🎲 Quiz surprise</button></div>
+</section>
     <div class="home-footerline"><span>APPRENDRE · COMPRENDRE · PROGRESSER</span><span>MEDQUIZ <b>©</b> — TON SAVOIR, TON AVENIR</span></div>
   </div>
 </section>
@@ -1337,6 +1369,24 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
 <option value="culture">Culture générale</option>
 </select>
 </div>
+<div class="field" id="anneeQuizField">
+<label for="anneeQuiz">Année d’études</label>
+<select id="anneeQuiz">
+<option value="">Toutes les années</option>
+<option value="1">1re année — Licence 1</option>
+<option value="2">2e année — Licence 2</option>
+<option value="3">3e année — Licence 3</option>
+<option value="4">4e année — Master 1</option>
+<option value="5">5e année — Master 2</option>
+<option value="6">6e année — Doctorat 1</option>
+<option value="7">7e année — Doctorat 2</option>
+<option value="8">8e année — Doctorat 3</option>
+</select>
+</div>
+<div class="field">
+<label for="themeQuiz">Matière</label>
+<select id="themeQuiz"><option value="">Toutes les matières</option></select>
+</div>
 <div class="field">
 <label for="niveauQuiz">Niveau</label>
 <select id="niveauQuiz">
@@ -1344,10 +1394,6 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
 <option value="moyen">Moyen</option>
 <option value="difficile">Difficile</option>
 </select>
-</div>
-<div class="field">
-<label for="themeQuiz">Thème</label>
-<select id="themeQuiz"><option value="">Tous les thèmes</option></select>
 </div>
 <div class="field">
 <label for="nombreQuiz">Nombre de questions</label>
@@ -3905,6 +3951,70 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
       {"categorie":"medecine","niveau":"difficile","theme":"Orthopédie-traumatologie","question":"Pour éviter un piège classique d’examen, quelle réponse est exacte : quel principe est essentiel devant une fracture déplacée avec menace cutanée ? Une seule réponse est attendue.","choix":["Massages vigoureux","Appui complet immédiat","Évaluation urgente et réduction/prise en charge spécialisée","Attendre plusieurs semaines sans surveillance"],"reponse":"Évaluation urgente et réduction/prise en charge spécialisée","explication":"Une fracture déplacée avec menace cutanée (la peau est tendue par un fragment osseux, risque d’ouverture) ou vasculaire impose une évaluation urgente et une réduction/prise en charge spécialisée pour prévenir les complications : ouverture cutanée, nécrose cutanée, ischémie. Le retard expose à une fracture ouverte et à ses complications infectieuses."},
       {"categorie":"medecine","niveau":"moyen","theme":"Orthopédie-traumatologie","question":"Quel choix correspond à la donnée essentielle à connaître : quel principe est essentiel devant une fracture déplacée avec menace cutanée ? Sélectionnez la proposition exacte.","choix":["Évaluation urgente et réduction/prise en charge spécialisée","Attendre plusieurs semaines sans surveillance","Massages vigoureux","Appui complet immédiat"],"reponse":"Évaluation urgente et réduction/prise en charge spécialisée","explication":"Une fracture déplacée avec menace cutanée (la peau est tendue par un fragment osseux, risque d’ouverture) ou vasculaire impose une évaluation urgente et une réduction/prise en charge spécialisée pour prévenir les complications : ouverture cutanée, nécrose cutanée, ischémie. Le retard expose à une fracture ouverte et à ses complications infectieuses."},
 
+      // MISE À JOUR 2027 — NOUVELLES QUESTIONS
+      {"categorie": "medecine", "niveau": "facile", "theme": "Cardiologie", "question": "Quel examen est le premier à réaliser devant une douleur thoracique suspecte de syndrome coronarien ?", "choix": ["Électrocardiogramme (ECG)", "Scanner cérébral", "Échographie abdominale", "Spirométrie"], "reponse": "Électrocardiogramme (ECG)", "explication": "L'ECG est réalisé en urgence (idéalement dans les 10 minutes) : il recherche un sus-décalage du segment ST ou d'autres anomalies ischémiques. Il oriente immédiatement la prise en charge, avant même le dosage de la troponine."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Cardiologie", "question": "Quel est le traitement de référence d'un infarctus avec sus-décalage du ST ?", "choix": ["Reperfusion en urgence (angioplastie primaire)", "Repos simple à domicile", "Antibiotiques IV", "Corticoïdes"], "reponse": "Reperfusion en urgence (angioplastie primaire)", "explication": "L'objectif est de rouvrir l'artère coronaire occluse le plus vite possible, de préférence par angioplastie primaire, sinon par thrombolyse. « Le temps, c'est du muscle »."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Cardiologie", "question": "Quelle valeur de pression artérielle en consultation définit l'hypertension artérielle (HTA) ?", "choix": ["≥ 140/90 mmHg", "≥ 120/70 mmHg", "≥ 130/60 mmHg", "≥ 100/60 mmHg"], "reponse": "≥ 140/90 mmHg", "explication": "L'HTA est définie par une PA systolique ≥ 140 mmHg et/ou diastolique ≥ 90 mmHg, mesurée à plusieurs reprises, au repos et en consultation. La confirmation par automesure ou MAPA est recommandée."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Pneumologie", "question": "Quel signe est typique d'une crise d'asthme ?", "choix": ["Sifflements expiratoires et dyspnée", "Douleur abdominale", "Jaunisse", "Céphalée pulsatile"], "reponse": "Sifflements expiratoires et dyspnée", "explication": "L'asthme associe dyspnée, toux, oppression thoracique et sibilants (sifflements) expiratoires liés à une obstruction bronchique réversible."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pneumologie", "question": "Quel traitement de première intention soulage rapidement une crise d'asthme ?", "choix": ["β2-mimétique inhalé de courte durée d'action", "Antibiotique oral", "Antitussif", "Diurétique"], "reponse": "β2-mimétique inhalé de courte durée d'action", "explication": "Les β2-mimétiques de courte durée (salbutamol) provoquent une bronchodilatation rapide. Ils sont le traitement de la crise, à côté du traitement de fond (corticoïdes inhalés)."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Pneumologie", "question": "Quel examen confirme un syndrome obstructif en pneumologie ?", "choix": ["Les explorations fonctionnelles respiratoires (spirométrie)", "L'électroencéphalogramme", "La coloscopie", "L'audiométrie"], "reponse": "Les explorations fonctionnelles respiratoires (spirométrie)", "explication": "La spirométrie mesure notamment le VEMS et la capacité vitale. Un rapport VEMS/CV abaissé (< 0,7) traduit un syndrome obstructif (asthme, BPCO)."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Infectiologie", "question": "Quel geste simple réduit le plus la transmission croisée des infections à l'hôpital ?", "choix": ["L'hygiène des mains (friction hydro-alcoolique)", "Le port de bijoux", "L'ouverture des fenêtres", "Le partage du matériel"], "reponse": "L'hygiène des mains (friction hydro-alcoolique)", "explication": "L'hygiène des mains est la mesure la plus efficace pour prévenir les infections associées aux soins. La friction hydro-alcoolique est préférée si les mains ne sont pas souillées."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Infectiologie", "question": "Quel est l'agent responsable du paludisme ?", "choix": ["Plasmodium", "Staphylococcus aureus", "Escherichia coli", "Mycobacterium tuberculosis"], "reponse": "Plasmodium", "explication": "Le paludisme est dû à un parasite du genre Plasmodium (P. falciparum, le plus grave), transmis par la piqûre de l'anophèle femelle. Il se manifeste par une fièvre, parfois avec des complications graves."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Infectiologie", "question": "Quelle est la principale mesure de prévention individuelle du paludisme ?", "choix": ["Moustiquaire imprégnée d'insecticide", "Vaccin contre la grippe", "Régime sans sel", "Port d'un masque chirurgical"], "reponse": "Moustiquaire imprégnée d'insecticide", "explication": "La moustiquaire imprégnée limite les piqûres d'anophèles, actives surtout la nuit. Elle s'ajoute à la lutte antivectorielle et, selon le contexte, à la chimioprévention."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Infectiologie", "question": "Quel est le principal risque d'une antibiothérapie inutile ou mal conduite ?", "choix": ["La sélection de bactéries résistantes", "L'immunité définitive", "La fièvre guérie plus vite", "La disparition du microbiote pour toujours"], "reponse": "La sélection de bactéries résistantes", "explication": "Chaque exposition aux antibiotiques exerce une pression de sélection favorisant les bactéries résistantes. D'où la règle : bon antibiotique, bonne dose, bonne durée, seulement si nécessaire."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Endocrinologie", "question": "Quel examen sanguin sert à dépister un diabète ?", "choix": ["La glycémie à jeun", "La numération plaquettaire", "Le dosage de la bilirubine", "L'ionogramme seul"], "reponse": "La glycémie à jeun", "explication": "Un diabète est défini notamment par une glycémie à jeun ≥ 1,26 g/L (7 mmol/L) à deux reprises, ou ≥ 2 g/L à toute heure avec symptômes."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Endocrinologie", "question": "Quelle hormone augmente la glycémie en cas d'hypoglycémie ?", "choix": ["Le glucagon", "L'insuline", "La TSH", "L'ocytocine"], "reponse": "Le glucagon", "explication": "Le glucagon, sécrété par les cellules alpha du pancréas, stimule la production hépatique de glucose. Il agit à l'inverse de l'insuline."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Endocrinologie", "question": "Quelle complication aiguë menace un patient diabétique de type 1 en carence en insuline ?", "choix": ["L'acidocétose diabétique", "Le scorbut", "L'hypercalcémie familiale", "Le rachitisme"], "reponse": "L'acidocétose diabétique", "explication": "Sans insuline, l'organisme produit des corps cétoniques : acidose métabolique, hyperglycémie, déshydratation et haleine acétonique. C'est une urgence nécessitant insuline et réhydratation."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Urgences", "question": "Quel numéro d'urgence médicale appeler en France ?", "choix": ["Le 15 (SAMU)", "Le 118", "Le 25", "Le 40"], "reponse": "Le 15 (SAMU)", "explication": "Le 15 est le numéro du SAMU. Le 112 est le numéro européen d'urgence, le 18 celui des pompiers."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Urgences", "question": "Quelle est la première action devant une personne inconsciente qui ne respire pas ?", "choix": ["Appeler les secours et débuter le massage cardiaque", "Lui donner à boire", "La laisser dormir", "Lui faire faire des mouvements"], "reponse": "Appeler les secours et débuter le massage cardiaque", "explication": "En l'absence de respiration normale, on alerte (15 ou 112), on commence les compressions thoraciques (environ 100 à 120 par minute) et on utilise un défibrillateur dès qu'il est disponible."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Urgences", "question": "Que signifie l'acronyme FAST pour reconnaître un AVC ?", "choix": ["Face, Arm, Speech, Time", "Fièvre, Asthénie, Soif, Toux", "Fracture, Artère, Sang, Test", "Fréquence, Amplitude, Son, Temps"], "reponse": "Face, Arm, Speech, Time", "explication": "Visage paralysé, faiblesse d'un bras, trouble de la parole, et il faut agir vite : le temps conditionne la reperfusion (thrombolyse ou thrombectomie) et le pronostic."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Pharmacologie", "question": "Que signifie « DCI » pour un médicament ?", "choix": ["Dénomination commune internationale", "Dose certifiée interne", "Délai de conservation immédiat", "Diagnostic clinique initial"], "reponse": "Dénomination commune internationale", "explication": "La DCI est le nom de la substance active (ex. paracétamol), commun à tous les pays, par opposition au nom commercial de la spécialité."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pharmacologie", "question": "Quel antalgique est contre-indiqué en cas d'insuffisance hépatique sévère ?", "choix": ["Le paracétamol", "L'eau", "Le sérum physiologique", "Le glucose"], "reponse": "Le paracétamol", "explication": "Le paracétamol est métabolisé par le foie. À forte dose ou en cas d'insuffisance hépatique, il provoque une hépatotoxicité ; l'antidote d'une intoxication est la N-acétylcystéine."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Pharmacologie", "question": "Quelle est la définition de la demi-vie d'un médicament ?", "choix": ["Le temps nécessaire pour que sa concentration plasmatique diminue de moitié", "Le temps avant le début de l'effet", "La moitié de la dose maximale", "La durée de conservation en pharmacie"], "reponse": "Le temps nécessaire pour que sa concentration plasmatique diminue de moitié", "explication": "La demi-vie (t1/2) détermine le rythme d'administration et le temps pour atteindre l'état d'équilibre (environ 4 à 5 demi-vies)."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Santé publique", "question": "Quel est l'objectif principal de la vaccination ?", "choix": ["Protéger contre une maladie infectieuse", "Guérir une maladie en cours", "Remplacer l'alimentation", "Soigner les fractures"], "reponse": "Protéger contre une maladie infectieuse", "explication": "Le vaccin entraîne le système immunitaire à reconnaître un agent infectieux avant la rencontre réelle. À grande échelle, il protège aussi les non vaccinés (immunité collective)."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Santé publique", "question": "Que mesure l'incidence d'une maladie ?", "choix": ["Le nombre de nouveaux cas sur une période", "Le nombre total de cas existants à un instant donné", "Le taux de guérison", "Le coût des soins"], "reponse": "Le nombre de nouveaux cas sur une période", "explication": "L'incidence compte les nouveaux cas apparus pendant une période donnée dans une population. La prévalence compte tous les cas existants (anciens et nouveaux)."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Santé publique", "question": "Parmi ces niveaux de prévention, lequel consiste à dépister une maladie à un stade précoce ?", "choix": ["La prévention secondaire", "La prévention primaire", "La prévention tertiaire", "La prévention quaternaire"], "reponse": "La prévention secondaire", "explication": "La prévention primaire évite l'apparition de la maladie, la secondaire la détecte tôt (dépistage), la tertiaire limite les complications et les séquelles, la quaternaire évite le surtraitement."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Neurologie", "question": "Quel est le signe classique d'une méningite bactérienne ?", "choix": ["Fièvre, céphalées et raideur de la nuque", "Toux grasse isolée", "Douleur du talon", "Prurit de la paume"], "reponse": "Fièvre, céphalées et raideur de la nuque", "explication": "La triade fièvre, céphalées et raideur méningée est évocatrice. En cas de suspicion, la ponction lombaire et l'antibiothérapie en urgence sont essentielles."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Gynécologie-obstétrique", "question": "Quelle supplémentation est recommandée avant et au début de la grossesse pour prévenir les anomalies du tube neural ?", "choix": ["L'acide folique (vitamine B9)", "La vitamine K", "Le fer seul", "La vitamine C"], "reponse": "L'acide folique (vitamine B9)", "explication": "La supplémentation en acide folique, idéalement dès le projet de grossesse, réduit le risque d'anomalies de fermeture du tube neural comme le spina bifida."},
+
+      // MISE À JOUR 2027 — PACK 2 (hors gynécologie)
+      {"categorie": "medecine", "niveau": "facile", "theme": "Pédiatrie", "question": "À quel âge environ un nourrisson tient-il sa tête de façon stable ?", "choix": ["8 mois", "12 mois", "1 mois", "3 à 4 mois"], "reponse": "3 à 4 mois", "explication": "Le contrôle de la tête s'acquiert vers 3 à 4 mois, la station assise sans appui vers 6 à 8 mois et la marche vers 12 à 15 mois."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pédiatrie", "question": "Quel est l'aliment recommandé exclusivement pendant les 6 premiers mois de vie ?", "choix": ["L'eau sucrée", "Le lait de vache", "Les bouillies de céréales", "Le lait maternel (ou à défaut un lait infantile)"], "reponse": "Le lait maternel (ou à défaut un lait infantile)", "explication": "L'OMS recommande l'allaitement exclusif jusqu'à 6 mois, puis une diversification alimentaire en poursuivant le lait."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pédiatrie", "question": "Quel est le premier geste devant une déshydratation modérée par diarrhée chez l'enfant ?", "choix": ["Antibiotique systématique", "Solution de réhydratation orale (SRO)", "Jeûne complet", "Antidiarrhéique chez le nourrisson"], "reponse": "Solution de réhydratation orale (SRO)", "explication": "La SRO corrige les pertes en eau et en électrolytes. Les antidiarrhéiques ne sont pas recommandés chez le jeune enfant, et l'alimentation doit être maintenue."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Pédiatrie", "question": "Quelle vaccination est recommandée en première intention pour prévenir les formes graves de rougeole ?", "choix": ["Le vaccin contre le tétanos seul", "Une seule dose du BCG", "Deux doses du vaccin ROR (rougeole-oreillons-rubéole)", "Aucune, l'infection est bénigne"], "reponse": "Deux doses du vaccin ROR (rougeole-oreillons-rubéole)", "explication": "La rougeole peut donner pneumonie, encéphalite et décès. Deux doses de vaccin à virus vivant atténué protègent très efficacement ; une couverture ≥ 95 % est nécessaire pour l'immunité collective."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Néphrologie-Urologie", "question": "Quel organe filtre le sang pour produire l'urine ?", "choix": ["Le rein", "La rate", "Le pancréas", "Le foie"], "reponse": "Le rein", "explication": "Le néphron, unité fonctionnelle du rein, filtre le sang au niveau du glomérule puis ajuste la composition de l'urine."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Néphrologie-Urologie", "question": "Quel est le principal signe d'une colique néphrétique ?", "choix": ["Céphalée en casque", "Toux productive", "Jaunisse", "Douleur lombaire intense irradiant vers les organes génitaux"], "reponse": "Douleur lombaire intense irradiant vers les organes génitaux", "explication": "Elle est causée par l'obstruction de l'uretère, le plus souvent par un calcul. La douleur est brutale, avec agitation, et souvent une hématurie."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Néphrologie-Urologie", "question": "Quel marqueur sanguin est le plus utilisé pour évaluer la fonction rénale ?", "choix": ["La troponine", "La bilirubine", "La créatininémie", "La CRP"], "reponse": "La créatininémie", "explication": "La créatinine permet d'estimer le débit de filtration glomérulaire (DFG). Son élévation traduit une baisse de la fonction rénale."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Néphrologie-Urologie", "question": "Quelle est la cause la plus fréquente de maladie rénale chronique dans le monde ?", "choix": ["Le port de lunettes", "Le diabète et l'hypertension artérielle", "Les calculs rénaux isolés", "Les infections urinaires basses"], "reponse": "Le diabète et l'hypertension artérielle", "explication": "Néphropathie diabétique et néphroangiosclérose hypertensive dominent les causes. Le dépistage repose sur la créatinine, le DFG estimé et la protéinurie/albuminurie."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Dermatologie", "question": "Quel facteur augmente le plus le risque de cancer cutané ?", "choix": ["L'exposition solaire excessive (UV)", "Le sommeil insuffisant", "L'eau froide", "Le port de chaussures"], "reponse": "L'exposition solaire excessive (UV)", "explication": "Les UV sont le principal facteur de risque des carcinomes et du mélanome. Protection : ombre, vêtements, chapeau et écran solaire."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Dermatologie", "question": "Que signifie la règle « ABCDE » du dépistage du mélanome ?", "choix": ["Aucune, ce n'est pas une règle", "Allergie, Brûlure, Croûte, Douleur, Eczéma", "Asymétrie, Bords irréguliers, Couleur, Diamètre, Évolution", "Acné, Bouton, Cicatrice, Démangeaison, Érythème"], "reponse": "Asymétrie, Bords irréguliers, Couleur, Diamètre, Évolution", "explication": "Ces critères aident à repérer un grain de beauté suspect. Toute lésion qui change d'aspect doit être montrée à un médecin."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Dermatologie", "question": "Quelle maladie cutanée contagieuse est due à un acarien et provoque des démangeaisons surtout nocturnes ?", "choix": ["L'urticaire", "La gale", "Le psoriasis", "Le vitiligo"], "reponse": "La gale", "explication": "La gale (Sarcoptes scabiei) cause un prurit à recrudescence nocturne avec sillons, notamment entre les doigts. Elle impose un traitement du malade et de son entourage."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Dermatologie", "question": "Quelle est la caractéristique typique d'une lésion de psoriasis en plaques ?", "choix": ["Plaque érythémateuse bien limitée recouverte de squames épaisses", "Papules ombiliquées isolées", "Vésicules groupées sur base érythémateuse", "Taches blanches dépigmentées"], "reponse": "Plaque érythémateuse bien limitée recouverte de squames épaisses", "explication": "Le psoriasis touche surtout coudes, genoux et cuir chevelu. C'est une maladie inflammatoire chronique, non contagieuse, à composante auto-immune."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Psychiatrie", "question": "Quel est un symptôme très fréquent de la dépression ?", "choix": ["Fièvre élevée", "Éruption cutanée", "Douleur thoracique à l'effort", "Tristesse persistante et perte d'intérêt"], "reponse": "Tristesse persistante et perte d'intérêt", "explication": "L'épisode dépressif associe humeur triste, perte d'intérêt ou de plaisir, fatigue, troubles du sommeil et de l'appétit, pendant au moins deux semaines."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Psychiatrie", "question": "Quelle est la conduite devant un patient exprimant des idées suicidaires ?", "choix": ["L'écouter, évaluer le risque et organiser une prise en charge urgente", "Attendre que cela passe", "Minimiser et changer de sujet", "Le laisser seul"], "reponse": "L'écouter, évaluer le risque et organiser une prise en charge urgente", "explication": "Poser la question directement ne provoque pas le geste. On évalue le risque (plan, moyens, urgence) et on oriente vers une prise en charge rapide."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Psychiatrie", "question": "Quel trouble associe des obsessions et des compulsions ?", "choix": ["L'anorexie mentale", "Le trouble bipolaire", "La schizophrénie", "Le trouble obsessionnel compulsif (TOC)"], "reponse": "Le trouble obsessionnel compulsif (TOC)", "explication": "Les obsessions sont des pensées intrusives, les compulsions des rituels destinés à réduire l'angoisse. Le traitement associe TCC et, selon les cas, ISRS."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Psychiatrie", "question": "Quel traitement est de référence pour la prévention des rechutes du trouble bipolaire ?", "choix": ["Un antibiotique", "Un thymorégulateur (par ex. lithium)", "Un antihistaminique", "Un antalgique"], "reponse": "Un thymorégulateur (par ex. lithium)", "explication": "Le lithium, la lamotrigine ou le valproate (non utilisé chez la femme en âge de procréer sauf nécessité) stabilisent l'humeur. Le lithium nécessite un suivi de la lithémie."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Ophtalmologie-ORL", "question": "Quel organe permet l'audition, avec le nerf auditif ?", "choix": ["Le larynx", "L'oreille interne (cochlée)", "Le sinus frontal", "La trachée"], "reponse": "L'oreille interne (cochlée)", "explication": "La cochlée transforme les vibrations sonores en influx nerveux transmis au cerveau par le nerf cochléaire."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Ophtalmologie-ORL", "question": "Quel est le premier geste devant une projection de produit chimique dans l'œil ?", "choix": ["Attendre un rendez-vous", "Frotter l'œil", "Mettre un pansement sec sans rincer", "Rincer abondamment à l'eau pendant plusieurs minutes"], "reponse": "Rincer abondamment à l'eau pendant plusieurs minutes", "explication": "Le lavage immédiat et prolongé limite les brûlures cornéennes. On consulte ensuite en urgence."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Ophtalmologie-ORL", "question": "Quelle pathologie oculaire est liée à une hypertension intra-oculaire et peut abolir la vision périphérique ?", "choix": ["La myopie", "Le strabisme", "La cataracte", "Le glaucome"], "reponse": "Le glaucome", "explication": "Le glaucome altère le nerf optique, souvent sans symptôme au début. Il se dépiste par la mesure de la pression oculaire et l'examen du fond d'œil."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Ophtalmologie-ORL", "question": "Quel signe doit faire redouter une otite moyenne aiguë purulente ?", "choix": ["Vertige positionnel isolé", "Surdité brutale bilatérale", "Otalgie fébrile avec tympan bombé et inflammatoire", "Acouphène isolé sans fièvre"], "reponse": "Otalgie fébrile avec tympan bombé et inflammatoire", "explication": "L'otoscopie montre un tympan rouge, bombé, parfois avec otorrhée. L'antibiotique n'est pas systématique selon l'âge et la gravité."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Urgences", "question": "Que faire devant un saignement abondant d'une plaie ?", "choix": ["Retirer tout corps étranger profondément", "Comprimer directement la plaie et alerter les secours", "Poser un garrot sans raison", "Faire boire de l'alcool"], "reponse": "Comprimer directement la plaie et alerter les secours", "explication": "La compression directe est le geste de première intention. Le garrot est réservé aux hémorragies d'un membre non contrôlables par compression."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Urgences", "question": "Quelle est la position d'attente d'une personne inconsciente qui respire ?", "choix": ["Sur le dos, tête surélevée", "Debout", "Assise", "La position latérale de sécurité (PLS)"], "reponse": "La position latérale de sécurité (PLS)", "explication": "La PLS maintient les voies aériennes libres et évite l'inhalation de vomissements, en attendant les secours."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Urgences", "question": "Quelle est la conduite devant une brûlure thermique limitée ?", "choix": ["Refroidir à l'eau tempérée environ 10 minutes", "Percer les cloques", "Mettre de la glace directement", "Appliquer du beurre"], "reponse": "Refroidir à l'eau tempérée environ 10 minutes", "explication": "Le refroidissement limite la profondeur de la brûlure. On évite les corps gras, la glace directe et la rupture des phlyctènes."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Urgences", "question": "Quel signe définit un choc anaphylactique ?", "choix": ["Fièvre isolée", "Toux sèche sans signe général", "Douleur abdominale chronique", "Détresse respiratoire ou hypotension après exposition à un allergène"], "reponse": "Détresse respiratoire ou hypotension après exposition à un allergène", "explication": "Le traitement immédiat est l'adrénaline intramusculaire, avec appel des secours, avant toute autre mesure."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Pharmacologie", "question": "Que faut-il toujours vérifier avant de donner un médicament ?", "choix": ["La marque", "La couleur de la boîte", "Le prix", "Allergies connues et contre-indications"], "reponse": "Allergies connues et contre-indications", "explication": "Les allergies, les interactions, la fonction rénale/hépatique et la dose conditionnent la sécurité du traitement."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pharmacologie", "question": "Quelle classe de médicaments traite l'hypertension artérielle ?", "choix": ["Les IEC, ARA2, inhibiteurs calciques et diurétiques thiazidiques", "Les anxiolytiques seuls", "Les antihistaminiques", "Les antifongiques"], "reponse": "Les IEC, ARA2, inhibiteurs calciques et diurétiques thiazidiques", "explication": "Ces classes de première intention réduisent la pression artérielle et le risque cardiovasculaire."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Pharmacologie", "question": "Quel est l'antidote d'une intoxication aux opioïdes ?", "choix": ["La naloxone", "L'atropine", "Le flumazénil", "La N-acétylcystéine"], "reponse": "La naloxone", "explication": "La naloxone antagonise les récepteurs opioïdes. Le flumazénil est l'antidote des benzodiazépines et la N-acétylcystéine celui du paracétamol."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Pharmacologie", "question": "Quelle est la principale précaution avec les AINS en cas d'insuffisance rénale ?", "choix": ["Les éviter, car ils peuvent aggraver la fonction rénale", "Les associer systématiquement", "Les prendre à jeun", "Doubler la dose"], "reponse": "Les éviter, car ils peuvent aggraver la fonction rénale", "explication": "Les AINS réduisent la perfusion rénale (inhibition des prostaglandines vasodilatatrices). Ils exposent aussi à des risques digestifs et cardiovasculaires."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Endocrinologie", "question": "Quelle glande est située à la base du cou et régule le métabolisme ?", "choix": ["La thyroïde", "La parotide", "L'hypophyse", "Le thymus"], "reponse": "La thyroïde", "explication": "La thyroïde sécrète T3 et T4 sous le contrôle de la TSH hypophysaire."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Endocrinologie", "question": "Quel est un symptôme classique d'une hyperthyroïdie ?", "choix": ["Constipation majeure", "Amaigrissement, tachycardie et thermophobie", "Bradycardie isolée", "Prise de poids et frilosité"], "reponse": "Amaigrissement, tachycardie et thermophobie", "explication": "L'excès d'hormones thyroïdiennes accélère le métabolisme. À l'inverse, l'hypothyroïdie donne frilosité, prise de poids et bradycardie."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Endocrinologie", "question": "Quelle valeur glycémique à jeun définit une hypoglycémie ?", "choix": ["Inférieure à 0,70 g/L (3,9 mmol/L) chez le diabétique traité", "Supérieure à 1,26 g/L", "Entre 0,90 et 1,10 g/L", "Supérieure à 2 g/L"], "reponse": "Inférieure à 0,70 g/L (3,9 mmol/L) chez le diabétique traité", "explication": "On resucre rapidement (15 g de glucides) si le patient est conscient ; en cas de malaise, glucagon ou glucose IV."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Endocrinologie", "question": "Quel est le mécanisme du diabète de type 2 ?", "choix": ["Excès de glucagon isolé", "Absence de récepteurs au glucose", "Insulinorésistance associée à un déficit relatif de sécrétion d'insuline", "Destruction auto-immune totale des cellules bêta"], "reponse": "Insulinorésistance associée à un déficit relatif de sécrétion d'insuline", "explication": "Il est favorisé par l'obésité abdominale et la sédentarité. Le traitement associe mesures hygiéno-diététiques, metformine, puis autres classes selon le profil."},
+      {"categorie": "medecine", "niveau": "facile", "theme": "Neurologie", "question": "Quel organe est protégé par la boîte crânienne ?", "choix": ["Le rein", "Le foie", "Le cerveau", "Le cœur"], "reponse": "Le cerveau", "explication": "Le crâne protège l'encéphale, entouré des méninges et du liquide cérébrospinal."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Neurologie", "question": "Quel examen d'imagerie est à réaliser en urgence pour confirmer un AVC ?", "choix": ["IRM ou scanner cérébral", "Mammographie", "Radiographie du pied", "Échographie thyroïdienne"], "reponse": "IRM ou scanner cérébral", "explication": "L'imagerie distingue AVC ischémique et hémorragique, ce qui conditionne le traitement (thrombolyse ou thrombectomie dans l'ischémique)."},
+      {"categorie": "medecine", "niveau": "moyen", "theme": "Neurologie", "question": "Quel est le tableau typique d'une crise d'épilepsie généralisée tonico-clonique ?", "choix": ["Perte de connaissance avec raideur puis secousses, suivie d'une confusion", "Toux quinteuse", "Éruption cutanée", "Douleur thoracique isolée"], "reponse": "Perte de connaissance avec raideur puis secousses, suivie d'une confusion", "explication": "Après la crise, la confusion post-critique peut durer plusieurs minutes. On protège le patient, on chronomètre, et on appelle les secours si la crise dépasse 5 minutes."},
+      {"categorie": "medecine", "niveau": "difficile", "theme": "Neurologie", "question": "Quelle maladie neurodégénérative associe tremblement de repos, rigidité et bradykinésie ?", "choix": ["La sclérose en plaques", "La maladie de Parkinson", "La migraine", "La myasthénie"], "reponse": "La maladie de Parkinson", "explication": "Elle est liée à la perte de neurones dopaminergiques de la substance noire. Le traitement repose sur la L-dopa et les agonistes dopaminergiques."},
+
     ];
 
     (function genererQuestions() {
@@ -4920,6 +5030,58 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
       ajouterQcmWeb("moyen", "Quel signe postopératoire doit faire suspecter une infection du site opératoire ?", ["Une rougeur croissante avec douleur, chaleur et écoulement purulent", "Une cicatrice sèche et indolore", "Une reprise normale de l’appétit", "Une fatigue légère isolée le premier jour"], "Une rougeur croissante avec douleur, chaleur et écoulement purulent", "La douleur croissante, l’érythème, la chaleur, la désunion ou un écoulement purulent évoquent une infection de site opératoire.", "https://www.cdc.gov/surgical-site-infections/about/index.html", "Chirurgie");
 
           questionsMedQuiz.forEach(q => { if (!q.theme) q.theme = q.categorie === "medecine" ? "Médecine générale" : "Autres"; });
+
+          // Programme des 8 années de médecine UFR 2S/UASZ. Les matières sont
+          // des choix directs : aucun sous-thème ni chapitre n'est créé.
+          window.PROGRAMME_MEDQUIZ = {
+            1: ["Anatomie", "Biologie cellulaire-Génétique", "Mathématiques-Statistiques-Informatique", "Anglais", "Physique-Biophysique", "Chimie-Biochimie", "Histologie-Embryologie", "Physiologie"],
+            2: ["Biochimie-Biologie moléculaire", "Anatomie", "Biophysique", "Sciences humaines et sociales", "Informatique-Anglais", "Physiologie", "Histologie-Embryologie", "Soins infirmiers-Secourisme", "Sémiologie"],
+            3: ["Bactériologie-Virologie", "Pharmacologie-Botanique", "Hématologie biologique-Immunologie-Biochimie clinique", "Sémiologie médicale", "Anatomie pathologique générale", "Parasitologie-Mycologie", "Sémiologie chirurgicale", "Anglais"],
+            4: ["Cardiologie-Pneumologie", "Hépato-Gastro-Entérologie-Chirurgie digestive", "Rhumatologie-Traumatologie-Orthopédie", "Anglais", "Maladies infectieuses", "Urgences et réanimation", "Hématologie clinique-Maladies de système", "Oncologie"],
+            5: ["Gynécologie-obstétrique", "Neurologie-Neurochirurgie-Psychiatrie", "Dermatologie-Vénérologie", "Imagerie médicale", "Pédiatrie", "Endocrinologie-Métabolisme-Nutrition", "Urologie-Néphrologie", "Anglais"],
+            6: ["Médecine légale-Déontologie-Éthique", "Médecine du travail-Toxicologie", "Santé publique-Santé communautaire-Économie de la santé", "Synthèse clinique et thérapeutique", "Anglais-Communication scientifique et médicale", "Ophtalmologie-ORL-Stomatologie", "Gériatrie-Gérontologie", "Méthodologie de la recherche", "Management des services de santé-Entrepreneuriat", "Stages"],
+            7: ["Stage hospitalier : Médecine interne et spécialités", "Stage hospitalier : Chirurgie générale et spécialités", "Stage hospitalier : Gynécologie-obstétrique", "Stage hospitalier : Pédiatrie et puériculture"],
+            8: ["Stage extrahospitalier", "Thèse : rédaction et soutenance"]
+          };
+          window.MATIERE_CANONIQUE = {
+            "Cardiologie": "Cardiologie-Pneumologie", "Pneumologie": "Cardiologie-Pneumologie",
+            "Gastro-entérologie": "Hépato-Gastro-Entérologie-Chirurgie digestive",
+            "Orthopédie-traumatologie": "Rhumatologie-Traumatologie-Orthopédie",
+            "Infectiologie": "Maladies infectieuses",
+            "Hématologie": "Hématologie clinique-Maladies de système",
+            "Urgences": "Urgences et réanimation",
+            "Pharmacologie": "Pharmacologie-Botanique",
+            "Neuromed": "Neurologie-Neurochirurgie-Psychiatrie",
+            "Neurologie": "Neurologie-Neurochirurgie-Psychiatrie",
+            "Psychiatrie": "Neurologie-Neurochirurgie-Psychiatrie",
+            "Dermatologie": "Dermatologie-Vénérologie",
+            "Endocrinologie": "Endocrinologie-Métabolisme-Nutrition",
+            "Pédiatrie": "Pédiatrie",
+            "Néphrologie-Urologie": "Urologie-Néphrologie",
+            "Gynécologie-obstétrique": "Gynécologie-obstétrique",
+            "Ophtalmologie-ORL": "Ophtalmologie-ORL-Stomatologie",
+            "Santé publique": "Santé publique-Santé communautaire-Économie de la santé",
+            "Chirurgie": "Stage hospitalier : Chirurgie générale et spécialités"
+          };
+          window.matiereMedQuiz = q => window.MATIERE_CANONIQUE[q?.theme] || q?.theme || "Autres";
+          // Chaque matière du programme reçoit son année, y compris celles
+          // pour lesquelles le site n'a pas encore de QCM : les futurs imports
+          // seront ainsi classés automatiquement avec le nom exact de la matière.
+          window.ANNEE_PAR_THEME_EXISTANT = Object.fromEntries(
+            Object.entries(window.PROGRAMME_MEDQUIZ).flatMap(([annee, matieres]) => matieres.map(m => [m, Number(annee)]))
+          );
+          Object.assign(window.ANNEE_PAR_THEME_EXISTANT, {
+            "Cardiologie-Pneumologie": 4, "Hépato-Gastro-Entérologie-Chirurgie digestive": 4,
+            "Rhumatologie-Traumatologie-Orthopédie": 4, "Maladies infectieuses": 4,
+            "Hématologie clinique-Maladies de système": 4, "Urgences et réanimation": 4,
+            "Pharmacologie-Botanique": 3, "Neurologie-Neurochirurgie-Psychiatrie": 5,
+            "Dermatologie-Vénérologie": 5, "Endocrinologie-Métabolisme-Nutrition": 5,
+            "Pédiatrie": 5, "Urologie-Néphrologie": 5, "Gynécologie-obstétrique": 5,
+            "Ophtalmologie-ORL-Stomatologie": 6,
+            "Santé publique-Santé communautaire-Économie de la santé": 6,
+            "Stage hospitalier : Chirurgie générale et spécialités": 7
+          });
+          questionsMedQuiz.forEach(q => { q.anneeMedQuiz = window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)] || null; });
     })();
 
     let sonUrgenceActif = true;
@@ -4946,28 +5108,42 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
     let premium = { actif: false, plan: null, fin: null }, historiqueCache = [];
     function majOptionsNombre() {
       const cat = $("categorieQuiz").value, niv = $("niveauQuiz").value;
-      const base = questionsMedQuiz.filter(q => q.categorie === cat && q.niveau === niv);
-      const themes = [...new Set(base.map(q => q.theme))];
+      const anneeSelect = $("anneeQuiz"), annee = anneeSelect ? anneeSelect.value : "";
+      const champAnnee = $("anneeQuizField");
+      if (champAnnee) champAnnee.style.display = cat === "medecine" ? "" : "none";
+      const base = questionsMedQuiz.filter(q => q.categorie === cat && q.niveau === niv && (!annee || cat !== "medecine" || (q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]) === Number(annee)));
       const selTheme = $("themeQuiz"), ancienTheme = selTheme.value;
-      selTheme.replaceChildren(new Option("Tous les thèmes", ""), ...themes.map(t => new Option(t, t)));
-      selTheme.value = themes.includes(ancienTheme) ? ancienTheme : "";
-      const dispo = selTheme.value ? base.filter(q => q.theme === selTheme.value).length : base.length;
+      const matieresDisponibles = annee && cat === "medecine" ? window.PROGRAMME_MEDQUIZ[annee] || [] : [...new Set(base.map(window.matiereMedQuiz))].sort((a,b)=>a.localeCompare(b,"fr"));
+      const optionsMatieres = matieresDisponibles.map(m => {
+        const count = base.filter(q => window.matiereMedQuiz(q) === m).length;
+        const opt = new Option(`${m} (${count} question${count > 1 ? "s" : ""})`, m);
+        opt.disabled = count === 0;
+        return opt;
+      });
+      selTheme.replaceChildren(new Option("Toutes les matières", ""), ...optionsMatieres);
+      selTheme.value = matieresDisponibles.includes(ancienTheme) && base.some(q => window.matiereMedQuiz(q) === ancienTheme) ? ancienTheme : "";
+      const dispo = selTheme.value ? base.filter(q => window.matiereMedQuiz(q) === selTheme.value).length : base.length;
       const select = $("nombreQuiz");
       const ancien = select.value;
       const valeurs = [5, 10, 20, 30, 50].filter(n => n <= dispo && (premium.actif || niv !== "difficile" || n <= LIMITE_DIFFICILE));
-      if (!valeurs.length || (valeurs[valeurs.length - 1] < dispo && (premium.actif || niv !== "difficile"))) valeurs.push(Math.min(dispo, premium.actif || niv !== "difficile" ? dispo : LIMITE_DIFFICILE));
+      if (dispo > 0 && (!valeurs.length || (valeurs[valeurs.length - 1] < dispo && (premium.actif || niv !== "difficile")))) valeurs.push(Math.min(dispo, premium.actif || niv !== "difficile" ? dispo : LIMITE_DIFFICILE));
       select.replaceChildren();
-      valeurs.forEach(n => {
-        const opt = document.createElement("option");
-        opt.value = String(n);
-        opt.textContent = n === dispo && ![5, 10, 20, 30, 50].includes(n) ? `Toutes (${n} questions)` : `${n} questions`;
-        select.append(opt);
-      });
-      select.value = valeurs.map(String).includes(ancien) ? ancien : String(valeurs[0]);
+      if (!dispo) {
+        const opt = new Option("Aucune question disponible", "0"); opt.disabled = true; select.append(opt);
+      } else {
+        valeurs.forEach(n => {
+          const opt = document.createElement("option");
+          opt.value = String(n);
+          opt.textContent = n === dispo && ![5, 10, 20, 30, 50].includes(n) ? `Toutes (${n} questions)` : `${n} questions`;
+          select.append(opt);
+        });
+        select.value = valeurs.map(String).includes(ancien) ? ancien : String(valeurs[0]);
+      }
     }
     $("themeQuiz").addEventListener("change", majOptionsNombre);
     $("categorieQuiz").addEventListener("change", majOptionsNombre);
     $("niveauQuiz").addEventListener("change", majOptionsNombre);
+    $("anneeQuiz").addEventListener("change", majOptionsNombre);
     majOptionsNombre();
 
     // ---------- Barème : facile = 1 point, moyen = 5 points, difficile = 10 points ----------
@@ -5010,10 +5186,25 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
       };
     }
     function choisirQuestions(pool, n, graine) {
+      // 2027 : tirage équilibré — chaque thème est représenté à tour de rôle
       const r = prng(graine);
-      return pool.map(q => ({ q, k: r() })).sort((x, y) => x.k - y.k).slice(0, n).map(x => x.q);
+      const groupes = new Map();
+      pool.map(q => ({ q, k: r() })).sort((x, y) => x.k - y.k).forEach(({ q }) => {
+        const t = q.theme || "Autres";
+        if (!groupes.has(t)) groupes.set(t, []);
+        groupes.get(t).push(q);
+      });
+      const listes = [...groupes.values()].map(l => ({ l, k: r() })).sort((x, y) => x.k - y.k).map(x => x.l);
+      const out = [];
+      for (let i = 0; out.length < n && listes.some(l => i < l.length); i++) {
+        listes.forEach(l => { if (i < l.length && out.length < n) out.push(l[i]); });
+      }
+      return out;
     }
-    const filtrer = (c, n, t) => questionsMedQuiz.filter(q => q.categorie === c && q.niveau === n && (!t || q.theme === t));
+    const filtrer = (c, n, t) => {
+      const annee = $("anneeQuiz")?.value || "";
+      return questionsMedQuiz.filter(q => q.categorie === c && q.niveau === n && (!annee || c !== "medecine" || (q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]) === Number(annee)) && (!t || window.matiereMedQuiz(q) === t));
+    };
     const cleDefi = () => "medquiz_defi_" + new Date().toISOString().slice(0, 10);
     const lireLocal = k => { try { return localStorage.getItem(k); } catch { return null; } };
     const ecrireLocal = (k, v) => { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } };
@@ -5419,7 +5610,7 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
     function lancerSurvie() {
       const categorie = $("categorieQuiz").value, niveau = $("niveauQuiz").value, theme = $("themeQuiz").value;
       const pool = filtrer(categorie, niveau, theme);
-      if (!pool.length) { alert("Aucune question disponible pour ces filtres. Choisis un autre thème."); return; }
+      if (!pool.length) { alert("Aucune question disponible pour ces filtres. Choisis une autre matière."); return; }
       const n = Math.min(20, pool.length);
       const seed = Math.floor(Math.random() * 1e9);
       lancerQuiz({ titre: "☠️ Mode Survie", mode: "survie", categorie, niveau, theme, seed, chrono: 15, selection: choisirQuestions(pool, n, seed) });
@@ -7263,10 +7454,10 @@ function lignesDePage(items) {
     async function mqGroupeRpc(name,args={}){const {data,error}=await supabase.rpc(name,args);if(error)throw error;return data;}
     async function mqGroupeCreerDepuisAmis(friends,zone){
       const panel=el("div","notice"),title=el("strong","","⚔️ Duel jusqu’à 4 joueurs"),hint=el("p","muted","Sélectionne de 1 à 3 amis, puis choisis le thème et le nombre de questions."),choices=el("div","social-tournament-choices");
-      const themeField=el("div","field"),themeLabel=el("label","","Thème des questions"),themeSelect=$("themeQuiz").cloneNode(true);themeSelect.removeAttribute("id");themeSelect.value=$("themeQuiz").value;themeField.append(themeLabel,themeSelect);
+      const themeField=el("div","field"),themeLabel=el("label","","Matière des questions"),themeSelect=$("themeQuiz").cloneNode(true);themeSelect.removeAttribute("id");themeSelect.value=$("themeQuiz").value;themeField.append(themeLabel,themeSelect);
       const countField=el("div","field"),countLabel=el("label","","Nombre de questions"),countSelect=$("nombreQuiz").cloneNode(true);countSelect.removeAttribute("id");countSelect.value=$("nombreQuiz").value||"5";countField.append(countLabel,countSelect);
       const selected=new Set();friends.forEach(f=>{const label=el("label","social-tournament-choice"),cb=el("input");cb.type="checkbox";cb.addEventListener("change",()=>{if(cb.checked){if(selected.size>=3){cb.checked=false;socialNotice("Maximum 3 amis (4 joueurs avec toi).",true);return;}selected.add(f.id);}else selected.delete(f.id);});label.append(cb,document.createTextNode(" "+(f.pseudonyme||"Étudiant")));choices.append(label);});
-      const launch=socialBtn("🚀 Créer le duel multijoueur",async()=>{if(!selected.size){socialNotice("Sélectionne au moins un ami.",true);return;}launch.disabled=true;try{const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,themeSelect.value);if(!pool.length)throw new Error("Aucune question disponible pour ce thème.");const seed=Math.floor(Math.random()*1e9),n=Math.min(Math.max(Number(countSelect.value)||5,1),pool.length,20);const questions=choisirQuestions(pool,n,seed).map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));const chrono=Math.min(60,Math.max(10,Number($("chronoQuiz").value)||20));const id=await mqGroupeRpc("mq_duel_group_create",{p_opponents:[...selected],p_questions:questions,p_chrono:chrono});mqPushNotifier([...selected],"Invitation à un duel MedQuiz","Un ami t’invite à un duel multijoueur !","/#social");mqDuelGroupeActif=id;mqGroupeAttente(id,true); }catch(e){socialNotice("Création impossible : "+e.message,true);launch.disabled=false;}} ,"btn btn-primary");
+      const launch=socialBtn("🚀 Créer le duel multijoueur",async()=>{if(!selected.size){socialNotice("Sélectionne au moins un ami.",true);return;}launch.disabled=true;try{const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,themeSelect.value);if(!pool.length)throw new Error("Aucune question disponible pour cette matière.");const seed=Math.floor(Math.random()*1e9),n=Math.min(Math.max(Number(countSelect.value)||5,1),pool.length,20);const questions=choisirQuestions(pool,n,seed).map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));const chrono=Math.min(60,Math.max(10,Number($("chronoQuiz").value)||20));const id=await mqGroupeRpc("mq_duel_group_create",{p_opponents:[...selected],p_questions:questions,p_chrono:chrono});mqPushNotifier([...selected],"Invitation à un duel MedQuiz","Un ami t’invite à un duel multijoueur !","/#social");mqDuelGroupeActif=id;mqGroupeAttente(id,true); }catch(e){socialNotice("Création impossible : "+e.message,true);launch.disabled=false;}} ,"btn btn-primary");
       panel.append(title,hint,themeField,countField,choices,launch);zone.append(panel);
     }
     function mqGroupeAttente(id,createur=false){const z=mqDuelEcran("⚔️ Duel multijoueur",id);mqDuelGroupeActif=id;mqDuelGroupeCreateur=createur;z.replaceChildren(el("h3","","⚔️ Salle d’attente du duel"),el("p","muted",createur?"Les invitations sont envoyées. Attends que tes amis rejoignent, puis appuie sur « Commencer la partie ».":"En attente du lancement par l’organisateur…"));mqGroupeRefresh(id);mqDuelGroupeTimer=setInterval(()=>mqGroupeRefresh(id),900);}
@@ -7287,7 +7478,7 @@ const revanche=socialBtn("🔁 Revanche",async()=>{
 revanche.disabled=true;
 try{
 const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,$("themeQuiz").value);
-if(!pool.length)throw new Error("Aucune question disponible pour ce thème.");
+if(!pool.length)throw new Error("Aucune question disponible pour cette matière.");
 const candidates=pool.map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));
 const newGroupId=await mqGroupeRpc("mq_duel_group_rematch",{p_group:id,p_candidates:candidates});
 const opponents=classement.filter(p=>p.user_id!==utilisateurActuel.id).map(p=>p.user_id);
@@ -7417,912 +7608,4 @@ z.append(revanche,retour);mqGroupeNettoyer();return;}if(st.status!=="playing")re
             const ids=(pr.data||[]).map(x=>x.id);
             let likes=[],comments=[];
             if(ids.length){const [lr,cr]=await Promise.all([supabase.from("mq_social_likes").select("post_id,user_id").in("post_id",ids),supabase.from("mq_social_comments").select("id,post_id,user_id,author,body,created_at").in("post_id",ids).order("created_at",{ascending:true})]);if(lr.error)throw lr.error;if(cr.error)throw cr.error;likes=lr.data||[];comments=cr.data||[];}
-            stories=sr.data||[];savedIds=new Set((sv.data||[]).map(x=>x.post_id));
-            posts=(pr.data||[]).map(p=>({...p,likes:likes.filter(x=>x.post_id===p.id),comments:comments.filter(x=>x.post_id===p.id)}));
-            try{const uids=[...new Set([uid,...posts.map(x=>x.user_id),...stories.map(x=>x.user_id),...comments.map(x=>x.user_id)])].filter(Boolean);const {data:pf}=await supabase.from("profiles").select("id,pseudonyme,avatar_url").in("id",uids);(pf||[]).forEach(p=>{profs[p.id]=p});await chargerBadges((pf||[]).map(p=>p.pseudonyme));}catch(e){console.warn("Badges Premium du fil social indisponibles :",e.message)}
-          };
-          const seenStories=new Set();
-          const openStory=story=>{seenStories.add(story.id);const overlay=el("div","mq-story-viewer"),panel=el("div","mq-story-viewer-panel"),bar=el("div","mq-story-progress"),fill=el("i"),top=el("div","mq-story-viewer-top");bar.append(fill);let timer=null;const close=()=>{clearTimeout(timer);overlay.remove();document.removeEventListener("keydown",onKey);renderStories();};const onKey=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",onKey);const who=el("div","mq-story-who");who.append(nomSocial(story.user_id,story.author),el("small","",new Date(story.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})));const x=socialBtn("✕",close,"mq-story-close");x.setAttribute("aria-label","Fermer la story");top.append(socialAvatar(avOf(story.user_id),nameOf(story.user_id,story.author)),who,x);const im=el("img");im.src=story.image_url;im.alt="Story de "+nameOf(story.user_id,story.author);panel.append(bar,top,im);if(story.caption)panel.append(el("p","mq-story-caption",story.caption));overlay.append(panel);overlay.addEventListener("click",e=>{if(e.target===overlay)close()});document.body.append(overlay);timer=setTimeout(close,6000);};
-          const renderStories=()=>{storyRail.replaceChildren();const add=el("button","mq-ig-story mq-ig-story-add");add.type="button";const wrapAv=el("span","mq-ig-story-mine"),av=socialAvatar(avOf(uid),pseudo);av.classList.add("mq-ig-story-avatar");wrapAv.append(av,el("b","","+"));add.append(wrapAv,el("span","","Ta story"));add.addEventListener("click",()=>{fileInput.dataset.kind="story";fileInput.click()});storyRail.append(add);stories.forEach(st=>{const b=el("button","mq-ig-story");b.type="button";const ring=el("span","mq-ig-ring"+(seenStories.has(st.id)?" seen":"")),im=el("img");im.src=avOf(st.user_id)||st.image_url;im.alt="";ring.append(im);b.append(ring,nomSocial(st.user_id,st.author));b.addEventListener("click",()=>openStory(st));storyRail.append(b);});if(!stories.length)storyRail.append(el("p","mq-ig-story-hint","Les stories de la communauté apparaîtront ici pendant 24 h."));};
-          fileInput.addEventListener("change",async()=>{const file=fileInput.files?.[0];if(!file)return;try{const url=await uploadMedia(file,fileInput.dataset.kind||"post");if(fileInput.dataset.kind==="story"){const caption=prompt("Une légende pour ta story ?")||"";const {error}=await supabase.from("mq_social_stories").insert({user_id:uid,author:pseudo,caption:caption.slice(0,180),image_url:url});if(error)throw error;await loadAll();renderStories();socialNotice("Story publiée pour 24 heures !");}else{pendingFile={url};const im=el("img");im.src=url;im.alt="Aperçu";preview.replaceChildren(im,socialBtn("Retirer",()=>{pendingFile=null;preview.replaceChildren();preview.hidden=true;}));preview.hidden=false;}}catch(e){socialNotice("Envoi impossible : "+e.message,true);}finally{fileInput.value="";}});
-          renderStories();
-          const composer=el("section","mq-ig-composer"),composeTop=el("div","mq-ig-compose-top");const area=el("textarea","mq-ig-textarea");area.placeholder="Partage une fiche, une question, une victoire…";area.maxLength=1200;area.rows=2;area.setAttribute("aria-label","Écrire une publication");area.addEventListener("input",()=>{area.style.height="auto";area.style.height=Math.min(area.scrollHeight,220)+"px";});const meAv=socialAvatar(avOf(uid),pseudo);meAv.classList.add("mq-ig-mine-av");composeTop.append(meAv,area);
-          const preview=el("div","mq-ig-preview");preview.hidden=true;
-          let catValue="Révision";const category={get value(){return catValue}};const chips=el("div","mq-ig-chips");["Révision","Question","Réussite","Conseil","Humour"].forEach(x=>{const b=socialBtn(x,()=>{catValue=x;chips.querySelectorAll("button").forEach(y=>y.classList.toggle("active",y===b))},"mq-ig-chip"+(x===catValue?" active":""));chips.append(b)});
-          const composeFoot=el("div","mq-ig-compose-foot");
-          const photo=socialBtn("",()=>{fileInput.dataset.kind="post";fileInput.click()},"mq-ig-soft-btn");photo.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>Photo</span>';
-          const publish=socialBtn("Publier",async()=>{const body=area.value.trim();if(body.length<2&&!pendingFile){socialNotice("Ajoute un texte ou une photo.",true);return;}publish.disabled=true;try{const {error}=await supabase.from("mq_social_posts").insert({user_id:uid,author:pseudo,body,category:category.value,image_url:pendingFile?.url||null});if(error)throw error;area.value="";area.style.height="auto";pendingFile=null;preview.replaceChildren();preview.hidden=true;await loadAll();renderPosts();socialNotice("Publié !");}catch(e){socialNotice("Publication impossible : "+e.message,true);}finally{publish.disabled=false;}},"mq-ig-publish");
-          composeFoot.append(photo,publish);composer.append(composeTop,preview,chips,composeFoot);mainCol.append(composer);
-          const feedHead=el("div","mq-ig-feed-head"),feedTitle=el("div");feedTitle.append(el("h3","","Fil d’actualité"));feedHead.append(feedTitle);const tabs=el("div","mq-ig-tabs");[["feed","Pour toi"],["mine","Mes posts"],["saved","Enregistrés"]].forEach(([id,label])=>{const b=socialBtn(label,()=>{view=id;tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));renderPosts()},"mq-ig-tab"+(id==="feed"?" active":""));b.dataset.view=id;tabs.append(b)});feedHead.append(tabs);mainCol.append(feedHead);
-          const filters=el("div","mq-ig-filters");["Tous","Révision","Question","Réussite","Conseil","Humour"].forEach(c=>{const b=socialBtn(c,()=>{filter=c;filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.cat===c));renderPosts()},"mq-ig-filter"+(c==="Tous"?" active":""));b.dataset.cat=c;filters.append(b)});mainCol.append(filters);const list=el("div","mq-ig-post-list");mainCol.append(list);
-          const ICON={
-            heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.5 4.8 6.8 4.8c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.3 0 5.3 3.200 4.100 6.400-1.800 4.700-9.300 9.300-9.300 9.300z"/></svg>',
-            comment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.200 8.200 0 0 1-12 7.300L3.500 20.500l1.500-4.600A8.200 8.200 0 1 1 20.500 11.700z"/></svg>',
-            save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500h12a1 1 0 0 1 1 1v16.500l-7-4.800-7 4.800V4.500a1 1 0 0 1 1-1z"/></svg>',
-            more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg>'
-          };
-          const ago=d=>{const s=Math.max(1,Math.floor((Date.now()-new Date(d))/1000));if(s<60)return"à l’instant";const m=Math.floor(s/60);if(m<60)return m+" min";const h=Math.floor(m/60);if(h<24)return h+" h";const j=Math.floor(h/24);if(j<7)return j+" j";return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});};
-          const iconBtn=(name,label,fn,cls)=>{const b=el("button","mq-ig-iconbtn"+(cls?" "+cls:""));b.type="button";b.setAttribute("aria-label",label);const sp=el("span","mq-ig-ico");sp.innerHTML=ICON[name];b.append(sp);b.addEventListener("click",fn);return b;};
-          const plural=(n,a,b)=>n+" "+(n>1?b:a);
-          const paintLike=post=>{const ui=post._ui;if(!ui)return;const liked=post.likes.some(x=>x.user_id===uid);ui.like.classList.toggle("liked",liked);ui.like.setAttribute("aria-pressed",liked);ui.count.textContent=post.likes.length?plural(post.likes.length,"J’aime","J’aime"):"Sois le premier à aimer";ui.count.classList.toggle("empty",!post.likes.length);};
-          const paintSave=post=>{const ui=post._ui;if(!ui)return;const on=savedIds.has(post.id);ui.save.classList.toggle("saved",on);ui.save.setAttribute("aria-pressed",on);};
-          const toggleSave=async post=>{const was=savedIds.has(post.id);if(was)savedIds.delete(post.id);else savedIds.add(post.id);paintSave(post);try{if(was){const {error}=await supabase.from("mq_social_saves").delete().eq("post_id",post.id).eq("user_id",uid);if(error)throw error}else{const {error}=await supabase.from("mq_social_saves").insert({post_id:post.id,user_id:uid});if(error)throw error}if(view==="saved"&&was)renderPosts();}catch(e){if(was)savedIds.add(post.id);else savedIds.delete(post.id);paintSave(post);socialNotice(e.message,true)}};
-          const toggleLike=async post=>{const i=post.likes.findIndex(x=>x.user_id===uid),was=i>=0;if(was)post.likes.splice(i,1);else post.likes.push({post_id:post.id,user_id:uid});paintLike(post);try{if(was){const {error}=await supabase.from("mq_social_likes").delete().eq("post_id",post.id).eq("user_id",uid);if(error)throw error}else{const {error}=await supabase.from("mq_social_likes").insert({post_id:post.id,user_id:uid});if(error)throw error}}catch(e){socialNotice(e.message,true);try{await loadAll();renderPosts()}catch(_){}}};
-          const burst=host=>{const h=el("span","mq-ig-burst");h.innerHTML=ICON.heart;host.append(h);setTimeout(()=>h.remove(),800);};
-          const likeFromDouble=(post,host)=>{if(!post.likes.some(x=>x.user_id===uid))toggleLike(post);burst(host);};
-          const renderPosts=()=>{list.replaceChildren();let rows=[...posts];if(view==="mine")rows=rows.filter(p=>p.user_id===uid);if(view==="saved")rows=rows.filter(p=>savedIds.has(p.id));if(filter!=="Tous")rows=rows.filter(p=>p.category===filter);if(!rows.length){const em=el("div","mq-ig-empty");em.append(el("strong","",view==="saved"?"Aucune publication enregistrée":view==="mine"?"Tu n’as encore rien publié":"Rien à voir pour le moment"),el("span","",view==="saved"?"Touche le marque-page sous une publication pour la retrouver ici.":"Utilise le champ ci-dessus pour partager le premier post."));list.append(em);return;}
-            rows.forEach(post=>{
-              const card=el("article","mq-ig-post"),head=el("div","mq-ig-post-head"),ring=el("span","mq-ig-post-ring");ring.append(socialAvatar(avOf(post.user_id),nameOf(post.user_id,post.author)));
-              const who=el("div","mq-ig-who"),line=el("div","mq-ig-who-line");line.append(nomSocial(post.user_id,post.author),el("span","mq-ig-dot","•"),el("time","",ago(post.created_at)));who.append(line,el("small","","#"+(post.category||"Révision")));head.append(ring,who);
-              if(post.user_id===uid)head.append(iconBtn("more","Supprimer la publication",async()=>{if(!confirm("Supprimer cette publication ?"))return;const {error}=await supabase.from("mq_social_posts").delete().eq("id",post.id);if(error){socialNotice(error.message,true);return;}await loadAll();renderPosts()},"mq-ig-more"));
-              card._uid=post.user_id;card.append(head);
-              let hasMedia=false;
-              if(post.image_url){hasMedia=true;const media=el("div","mq-ig-media"),im=el("img");im.src=post.image_url;im.alt="Publication de "+nameOf(post.user_id,post.author);im.loading="lazy";media.append(im);media.addEventListener("dblclick",()=>likeFromDouble(post,media));card.append(media);}
-              else if(post.body&&post.body.length<=220){hasMedia=true;const tc=el("div","mq-ig-textcard t"+(([...String(post.id)].reduce((a,c)=>a+c.charCodeAt(0),0))%5));tc.append(el("p","",post.body));tc.addEventListener("dblclick",()=>likeFromDouble(post,tc));card.append(tc);}
-              const actions=el("div","mq-ig-actions"),like=iconBtn("heart","J’aime",()=>toggleLike(post),"mq-ig-like"),cBtn=iconBtn("comment","Commenter",()=>{form.querySelector("input").focus()}),save=iconBtn("save","Enregistrer",()=>toggleSave(post),"mq-ig-save");actions.append(like,cBtn,save);card.append(actions);
-              const count=el("div","mq-ig-likes");card.append(count);
-              post._ui={like,save,count};paintLike(post);paintSave(post);
-              if(post.body&&!(hasMedia&&!post.image_url)){const cap=el("p","mq-ig-caption");cap.append(nomSocial(post.user_id,post.author),document.createTextNode(" "+post.body));card.append(cap);}
-              const box=el("div","mq-ig-comments");let expanded=false;
-              const paintComments=()=>{box.replaceChildren();const all=post.comments,shown=expanded?all:all.slice(-2);if(!expanded&&all.length>2){const more=el("button","mq-ig-viewall","Voir les "+all.length+" commentaires");more.type="button";more.addEventListener("click",()=>{expanded=true;paintComments()});box.append(more);}shown.forEach(c=>{const p=el("p");p.append(nomSocial(c.user_id,c.author),document.createTextNode(" "+c.body));box.append(p)});};paintComments();card.append(box);
-              const form=el("form","mq-ig-comment-form"),input=el("input");input.placeholder="Ajouter un commentaire…";input.maxLength=400;input.setAttribute("aria-label","Ajouter un commentaire");const send=el("button","","Publier");send.type="submit";send.disabled=true;input.addEventListener("input",()=>{send.disabled=!input.value.trim()});form.append(input,send);
-              form.addEventListener("submit",async e=>{e.preventDefault();const body=input.value.trim();if(!body)return;const local={id:"tmp"+Date.now(),post_id:post.id,user_id:uid,author:pseudo,body,created_at:new Date().toISOString()};post.comments.push(local);expanded=true;paintComments();input.value="";send.disabled=true;try{const {error}=await supabase.from("mq_social_comments").insert({post_id:post.id,user_id:uid,author:pseudo,body});if(error)throw error}catch(err){post.comments=post.comments.filter(c=>c!==local);paintComments();socialNotice(err.message,true)}});
-              card.append(form);list.append(card);
-            });};
-          const me=el("div","mq-ig-side-me");const meInfo=el("div");meInfo.append(el("strong","",pseudo),el("small","","Étudiant MedQuiz"));const meAv2=socialAvatar(avOf(uid),pseudo);meAv2.classList.add("mq-ig-mine-av");me.append(meAv2,meInfo);side.append(me);
-          const tips=el("div","mq-ig-side-card");tips.append(el("strong","","Idées de publication"),el("p","","Une fiche claire"),el("p","","Un QCM qui t’a piégé"),el("p","","Ta progression de la semaine"),el("p","","Une astuce de révision"));side.append(tips);
-          try{await loadAll();wrap.querySelectorAll(".mq-ig-mine-av").forEach(a=>{const n=socialAvatar(avOf(uid),nameOf(uid,pseudo));n.className=a.className;a.replaceWith(n)});renderStories();renderPosts();}catch(e){list.replaceChildren(el("div","mq-ig-empty","Le fil partagé n’est pas encore configuré. Exécute le fichier SQL MedQuiz Social fourni avec cette version. Détail : "+e.message));}
-        } else if(tab==="challenges"){
-          zone.replaceChildren(el("h3","","⚔️ Défis entre amis"),el("p","muted","Duel classique à 2 ou nouvelle manche multijoueur jusqu’à 4 participants."));const friends=await socialRpc("mq_list_friends");if(!friends.length){zone.append(el("div","social-empty","Ajoute des amis pour pouvoir lancer un duel."),socialBtn("Découvrir les joueurs",()=>chargerSocial("search"),"btn btn-primary"));return;}await mqGroupeInvitations(zone);await mqGroupeCreerDepuisAmis(friends,zone);zone.append(el("h3","","Duel classique"));friends.forEach(f=>zone.append(socialRow(f,(f.is_online?"● En ligne":"○ Hors ligne")+" · "+(f.points||0)+" points",[socialBtn("⚔️ Lancer un duel",async()=>{socialFriendActif=f;await mqCreerDuel(f);},"btn btn-primary")])));
-        } else if(tab==="friends"){
-          zone.replaceChildren(el("h3","","Mes amis"));const data=await socialRpc("mq_list_friends");$("socialFriendTotal").textContent=data.length;
-          if(!data.length)zone.append(el("div","social-empty","👥"),el("p","social-empty","Tu n'as pas encore d'amis. Recherche des étudiants pour commencer !"),socialBtn("Découvrir les joueurs",()=>chargerSocial("search"),"btn btn-primary"));
-          data.forEach(f=>zone.append(socialRow(f,(f.is_online?"● En ligne":"○ Hors ligne")+" · "+(f.points||0)+" points",[socialBtn("Message",()=>{socialFriendActif=f;chargerSocial("chat")},"btn btn-secondary"),socialBtn("Défier",async()=>{socialFriendActif=f;await mqCreerDuel(f);},"btn btn-primary")] )));
-        } else if(tab==="search"){
-          zone.replaceChildren(el("h3","","Découvrir les joueurs"),el("p","muted","Retrouve les membres de MedQuiz et invite-les à rejoindre tes amis."));
-          const form=el("div","social-search"),input=el("input");input.placeholder="Rechercher un joueur par pseudo…";input.setAttribute("aria-label","Rechercher un joueur par pseudonyme");
-          const go=socialBtn("Rechercher",async()=>{await socialSearch(input.value.trim())},"btn btn-primary");
-          input.addEventListener("keydown",e=>{if(e.key==="Enter")go.click()});
-          form.append(input,go);zone.append(form,el("div","muted","Tous les joueurs sont affichés. Utilise la recherche pour retrouver un pseudo précis."));
-          await socialSearch("");
-        } else if(tab==="requests"){
-          zone.replaceChildren(el("h3","","Invitations reçues"));const data=await socialRpc("mq_friend_requests_inbox");$("socialRequestCount").textContent=data.length?"· "+data.length:"";if(!data.length)zone.append(el("p","social-empty","Aucune nouvelle invitation pour le moment."));data.forEach(r=>zone.append(socialRow(r,"Souhaite rejoindre ta liste d'amis",[socialBtn("Accepter",async()=>{await socialRpc("mq_respond_friend_request",{p_request:r.request_id,p_accept:true});socialNotice("Invitation acceptée !");chargerSocial("requests")},"btn btn-primary"),socialBtn("Refuser",async()=>{await socialRpc("mq_respond_friend_request",{p_request:r.request_id,p_accept:false});chargerSocial("requests")})])));
-        } else if(tab==="tournaments"){
-          zone.replaceChildren(el("h3","","🏆 Tournois entre amis"),el("p","muted","Crée un tournoi privé et invite jusqu'à 7 amis. Les invitations et inscriptions sont synchronisées avec Supabase."));
-          const friends=await socialRpc("mq_list_friends");
-          if(!friends.length){zone.append(el("p","social-empty","Ajoute des amis avant de créer un tournoi."));return;}
-          const title=el("input");title.placeholder="Nom du tournoi (ex. Coupe MedQuiz)";title.maxLength=60;zone.append(title,el("p","muted","Sélectionne 1 à 7 amis (8 joueurs maximum avec toi)."));
-          const choices=el("div","social-tournament-choices");const selected=new Set();friends.forEach(f=>{const label=el("label","social-tournament-choice");const cb=el("input");cb.type="checkbox";cb.addEventListener("change",()=>{if(cb.checked){if(selected.size>=7){cb.checked=false;socialNotice("Maximum 7 amis par tournoi.",true);return;}selected.add(f.id);}else selected.delete(f.id);});label.append(cb,document.createTextNode(" "+f.pseudonyme));choices.append(label);});zone.append(choices);
-          const create=socialBtn("Créer le tournoi",async()=>{if(!selected.size){socialNotice("Sélectionne au moins un ami.",true);return;}create.disabled=true;try{await socialRpc("mq_tournament_create",{p_title:title.value.trim()||"Tournoi MedQuiz",p_players:Array.from(selected)});mqPushNotifier(Array.from(selected),"Invitation à un tournoi",(title.value.trim()||"Un tournoi MedQuiz")+" : tu as reçu une invitation.","/#social");socialNotice("Tournoi créé ! Les invitations ont été envoyées.");await chargerSocial("tournaments");}catch(e){socialNotice(e.message,true);create.disabled=false;}},"btn btn-primary");zone.append(create);
-          const inbox=await socialRpc("mq_tournament_inbox");zone.append(el("h3","","Invitations reçues"));if(!inbox.length)zone.append(el("p","muted","Aucune invitation en attente."));inbox.forEach(t=>zone.append(socialRow({pseudonyme:t.title,avatar_url:null},"Tournoi proposé par "+t.creator_name,[socialBtn("Accepter",async()=>{try{await socialRpc("mq_tournament_respond",{p_tournament:t.id,p_accept:true});socialNotice("Tu as rejoint le tournoi !");await chargerSocial("tournaments");}catch(e){socialNotice(e.message,true);}},"btn btn-primary"),socialBtn("Refuser",async()=>{try{await socialRpc("mq_tournament_respond",{p_tournament:t.id,p_accept:false});await chargerSocial("tournaments");}catch(e){socialNotice(e.message,true);}})])));
-          const mine=await socialRpc("mq_tournament_mine_details");zone.append(el("h3","","Mes tournois"));if(!mine.length)zone.append(el("p","social-empty","Tu n'as pas encore de tournoi."));
-          for(const t of mine){
-            const card=el("div","notice"),statusLabel={registration:"Inscriptions ouvertes",ready:"Prêt à démarrer",active:"En cours",finished:"Terminé",cancelled:"Annulé"}[t.status]||t.status;
-            card.append(el("strong","", "🏆 "+t.title),el("p","muted",`${t.accepted_count} joueurs inscrits · ${statusLabel}`));
-            if(t.creator_id===utilisateurActuel.id&&["registration","ready"].includes(t.status))card.append(socialBtn("🚀 Démarrer le tournoi QCM",async()=>{try{const pool=questionsMedQuiz.filter(q=>Array.isArray(q.choix)&&q.choix.length>=2&&q.reponse);const needed=5*Math.ceil(Math.log2(Math.max(2,Number(t.accepted_count)||2)));if(pool.length<needed)throw new Error(`Il faut au moins ${needed} QCM pour le nombre de joueurs inscrits.`);const questions=[...pool].sort(()=>Math.random()-.5).slice(0,needed).map(q=>({question:q.question,choix:q.choix,reponse:q.reponse}));await socialRpc("mq_tournament_qcm_start",{p_tournament:t.id,p_questions:questions});location.href=location.pathname+"?mq-tournoi="+encodeURIComponent(t.id);}catch(e){socialNotice(e.message,true);}},"btn btn-primary"));
-            if(["active","finished"].includes(t.status)){card.append(socialBtn(t.status==="finished"?"🏁 Voir le classement":"▶ Ouvrir le QCM",()=>{location.href=location.pathname+"?mq-tournoi="+encodeURIComponent(t.id);},"btn btn-primary"));}
-            if(t.creator_id===utilisateurActuel.id&&!["cancelled","finished"].includes(t.status))card.append(socialBtn("Annuler le tournoi",async()=>{if(!confirm("Annuler définitivement ce tournoi ?"))return;try{await socialRpc("mq_tournament_cancel",{p_tournament:t.id});socialNotice("Tournoi annulé.");await chargerSocial("tournaments");}catch(e){socialNotice(e.message,true);}},"btn btn-secondary"));
-            zone.append(card);
-          }
-        } else if(tab==="chat"){
-          zone.replaceChildren(el("h3","","Messages privés"));const friends=await socialRpc("mq_list_friends");if(!socialFriendActif&&friends.length)socialFriendActif=friends[0];if(!socialFriendActif){zone.append(el("p","social-empty","Ajoute d'abord un ami pour démarrer une conversation."));return;}
-          const pick=el("select");pick.setAttribute("aria-label","Choisir un ami");friends.forEach(f=>{const o=el("option","",f.pseudonyme);o.value=f.id;pick.append(o)});pick.value=socialFriendActif.id;pick.addEventListener("change",()=>{socialFriendActif=friends.find(f=>f.id===pick.value);chargerSocial("chat")});zone.append(el("p","muted","Conversation avec"),pick);
-          const chat=el("div","social-chat"),list=el("div","social-chat-list");list.id="socialChatList";chat.append(list);const send=el("div","social-search"),input=el("input","social-chat-input");input.placeholder="Écris un message…";input.setAttribute("aria-label","Écrire un message privé");input.maxLength=2000;let sending=false;const envoyer=async()=>{const body=input.value.trim();if(!body||sending)return;sending=true;btn.disabled=true;try{await socialRpc("mq_send_message",{p_friend:socialFriendActif.id,p_body:body});input.value="";await socialLoadMessages()}catch(e){socialNotice(e.message,true)}finally{sending=false;btn.disabled=false;input.focus()}};const btn=socialBtn("Envoyer",envoyer,"btn btn-primary");input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();envoyer()}});send.append(input,btn);chat.append(send);zone.append(chat);await socialLoadMessages();
-        }
-      }catch(e){zone.replaceChildren(el("h3","","MedQuiz Social"),el("p","error","Le module social n'est pas encore configuré dans Supabase. Exécute le fichier SQL fourni avec cette version. Détail : "+(e.message||"erreur inconnue")));}
-    }
-    const mqTournoiTimers=new Map();
-    function mqTournoiAfficherPartie(area,tournamentId){
-      if(mqTournoiTimers.has(tournamentId))clearInterval(mqTournoiTimers.get(tournamentId));
-      let renderedQuestion=0,answeredLocally=false,loading=false,serverOffset=0;
-      const refresh=async()=>{
-        if(!area.isConnected||loading)return;loading=true;
-        try{
-          const st=await socialRpc("mq_tournament_qcm_state",{p_tournament:tournamentId});
-          serverOffset=Date.parse(st.server_now)-Date.now();
-          const idx=Number(st.question_index)||1;
-          if(st.status==="finished"){
-            area.replaceChildren(el("h4","","🏁 Tournoi terminé !"),el("p","notice",`Champion : ${st.champion||"Vainqueur"}`),el("p","muted","Classement de la dernière manche"));
-            (st.scores||[]).forEach((x,i)=>area.append(el("p",i===0?"notice":"social-tournament-choice",`${i+1}. ${x.pseudo} — ${x.points} points${i===0?" 🏆":""}`)));
-            if(mqTournoiTimers.has(tournamentId)){clearInterval(mqTournoiTimers.get(tournamentId));mqTournoiTimers.delete(tournamentId);}return;
-          }
-          if(st.eliminated){area.replaceChildren(el("h3","","⛔ Tu es éliminé"),el("p","muted","Tu peux suivre la suite du tournoi et voir le champion à la fin."),el("p","muted",`Manche ${st.stage_number||1}`));return;}
-          if(idx!==renderedQuestion||area.dataset.mqStage!==String(st.stage_number||1)){
-            renderedQuestion=idx;area.dataset.mqStage=String(st.stage_number||1);answeredLocally=!!st.my_answered;area.replaceChildren(el("p","notice",`🏆 Manche ${st.stage_number||1} · ${st.alive_count||""} joueurs encore en lice`),el("p","muted",`Question ${idx}/${st.total_questions} · 20 secondes`));
-            const q=st.question;if(!q){area.append(el("p","muted","Préparation de la question…"));return;}
-            area.append(el("h3","",q.question));const answers=el("div","social-tournament-choices");
-            (q.choix||[]).forEach(choice=>{const b=socialBtn(choice,async()=>{if(answeredLocally)return;answeredLocally=true;answers.querySelectorAll("button").forEach(x=>x.disabled=true);try{const result=await socialRpc("mq_tournament_qcm_submit",{p_tournament:tournamentId,p_answer:choice});area.append(el("p",result.correct?"notice":"muted",result.correct?`Bonne réponse ! +${result.points} points`:"Réponse enregistrée : 0 point"));}catch(e){answeredLocally=false;socialNotice(e.message,true);answers.querySelectorAll("button").forEach(x=>x.disabled=false);}},"btn btn-secondary");b.style.width="100%";answers.append(b);});area.append(answers);
-          }
-          if(st.my_answered||answeredLocally){area.querySelectorAll(".social-tournament-choices button").forEach(b=>b.disabled=true);}
-          let timer=area.querySelector("[data-mq-tournoi-timer]");if(!timer){timer=el("p","chrono-text");timer.dataset.mqTournoiTimer="1";area.prepend(timer);}
-          const left=Math.max(0,Math.ceil((new Date(st.question_ends_at).getTime()-Date.now()+serverOffset)/1000));timer.textContent=`⏱ ${left} s`;
-          let scores=area.querySelector("[data-mq-tournoi-scores]");if(!scores){scores=el("div","muted");scores.dataset.mqTournoiScores="1";area.append(scores);}scores.textContent="Classement de la manche : "+(st.scores||[]).map(x=>`${x.pseudo} ${x.points} pts`).join(" · ");
-        }catch(e){if(!area.dataset.mqError){area.dataset.mqError="1";area.append(el("p","error","Tournoi QCM : "+e.message));}}
-        finally{loading=false;}
-      };
-      refresh();mqTournoiTimers.set(tournamentId,setInterval(refresh,1200));
-    }
-    async function socialSearch(q=""){const zone=socialMain();try{const data=await socialRpc("mq_search_students",{p_term:q||""});const results=el("div","social-discover-results");if(!data.length)results.append(el("p","social-empty",q?"Aucun joueur trouvé pour cette recherche.":"Aucun joueur à découvrir pour le moment."));data.forEach(p=>{const pending=!!p.request_pending;const actions=[socialBtn(pending?"Invitation envoyée":"Inviter",async()=>{if(pending)return;try{await socialRpc("mq_send_friend_request",{p_receiver:p.id});mqPushNotifier([p.id],"Nouvelle demande d’ami","Un joueur souhaite t’ajouter en ami.","/#social");socialNotice("Invitation envoyée à "+p.pseudonyme+" !");await socialSearch(q)}catch(e){socialNotice(e.message,true)}},pending?"btn btn-secondary":"btn btn-primary")];results.append(socialRow(p,p.is_online?"● En ligne":"Membre MedQuiz",actions));});zone.append(results);}catch(e){socialNotice(e.message,true)}}
-    async function socialLoadMessages(){const list=$("socialChatList");if(!list||!socialFriendActif)return;try{const data=await socialRpc("mq_get_messages",{p_friend:socialFriendActif.id});list.replaceChildren();if(!data.length)list.append(el("p","social-empty","Aucun message pour le moment. Envoie le premier message !"));data.forEach(m=>{const b=el("div","social-bubble"+(m.sender_id===utilisateurActuel.id?" mine":""));b.append(el("span","",m.body),el("small","",new Date(m.created_at).toLocaleString()));list.append(b)});list.scrollTop=list.scrollHeight;}catch(e){socialNotice(e.message,true)}}
-    document.querySelectorAll("[data-social-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-social-tab]").forEach(x=>x.className=x===b?"btn btn-primary":"btn btn-secondary");chargerSocial(b.dataset.socialTab)}));
-    $("mqNotifOpen")?.addEventListener("click",async()=>{document.querySelectorAll("[data-social-tab]").forEach(x=>x.className="btn btn-secondary");await mqNotifAfficher();});
-    const mqNotifOpenButton=el("button","btn btn-primary mq-notif-trigger","🔔 Notifications");mqNotifOpenButton.id="mqNotifOpen";mqNotifOpenButton.append(el("span","mq-notif-badge","0"));mqNotifOpenButton.querySelector(".mq-notif-badge").id="mqNotifBadge";mqNotifOpenButton.querySelector(".mq-notif-badge").hidden=true;document.body.append(mqNotifOpenButton);
-    const mqPushButton=el("button","btn btn-secondary","🔔 Activer les notifications");mqPushButton.type="button";mqPushButton.addEventListener("click",mqPushActiver);document.querySelector(".social-tabs")?.append(mqPushButton);
-    $("socialQuickFind")?.addEventListener("click",()=>chargerSocial("search"));
-    const socialOriginalAfficherPage=afficherPage;
-    afficherPage=function(id){socialOriginalAfficherPage(id);if(id==="social")chargerSocial("friends");};
-    window.addEventListener("hashchange",()=>{if(location.hash==="#social")chargerSocial("friends")});
-    setInterval(()=>{if(utilisateurActuel){supabase.rpc("mq_ping_presence").then(()=>{}).catch(()=>{});if(location.hash==="#social"&&socialTab==="chat")socialLoadMessages();mqVerifierInvitations();if(location.hash==="#social")mqNotifCount();}},12000);
-    supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user){mqNotifFriendCount=null;setTimeout(()=>{if(location.hash==="#social")chargerSocial(socialTab);mqNotifCount();},0)}});
-
-    // ===== MEDQUIZ STATISTIQUES =====
-    const mqSqlHint="Exécute d’abord le fichier supabase/medquiz_lives_stats.sql dans Supabase. Détail : ";
-    const mqErr=(zone,msg)=>zone.replaceChildren(el("div","mq-lv-state error",msg));
-
-    const socialPrevLoad=chargerSocial;
-    chargerSocial=async function(tab){
-      if(tab==="stats"){
-        socialTab=tab;const z=socialMain();if(!z)return;
-        if(!utilisateurActuel){z.replaceChildren(el("h3","","Connecte-toi"),socialBtn("Se connecter",()=>afficherPage("compte"),"btn btn-primary"));return;}
-        z.classList.add("mq-wide");try{return await mqStats(30);}catch(e){mqErr(z,mqSqlHint+e.message);}return;
-      }
-      socialMain()?.classList.remove("mq-wide");
-      return socialPrevLoad.apply(this,arguments);
-    };
-
-    // ---------- STATISTIQUES (privées) ----------
-    async function mqStats(days){
-      const zone=socialMain();zone.replaceChildren(el("div","mq-lv-state","Chargement des statistiques…"));
-      const [sr,pr,fr]=await Promise.all([supabase.rpc("mq_my_stats",{p_days:days}),supabase.rpc("mq_my_post_stats"),supabase.rpc("mq_list_friends")]);if(sr.error)throw sr.error;if(pr.error)throw pr.error;
-      const s=sr.data,posts=pr.data||[],sum=a=>a.reduce((x,y)=>x+y.n,0),vTot=sum(s.visits),iTot=sum(s.interactions),root=el("div","mq-st");
-      const head=el("div","mq-lv-head"),t=el("div");t.append(el("h3","","Mes statistiques"),el("p","","Visibles par toi seul. Aucun visiteur n’est identifié."));const per=el("div","mq-ig-tabs");[7,30,90].forEach(d=>{const b=socialBtn(d+" j",()=>mqStats(d).catch(e=>mqErr(zone,e.message)),"mq-ig-tab"+(d===days?" active":""));per.append(b)});head.append(t,per);
-      const cards=el("div","mq-st-cards");const delta=(a,b)=>b?Math.round((a-b)/b*100)+"% vs période préc.":a?"nouveau":"—";
-      [["Visites du profil",vTot,delta(vTot,s.visits_prev)],["Visiteurs uniques",s.unique_visitors,"sur "+days+" j"],["Amis",(fr.data||[]).length,"abonnés : non disponible"],["Publications",s.posts,""],["Likes reçus",s.likes,""],["Commentaires reçus",s.comments,""],["Enregistrements",s.saves,""],["Partages","—","non mesuré"]].forEach(([l,v,n])=>{const c=el("div","mq-st-card");c.append(el("small","",l),el("strong","",String(v)),el("span","",n));cards.append(c)});
-      const chart=(title,arr)=>{const box=el("section","mq-st-chart");box.append(el("h4","",title));const mx=Math.max(1,...arr.map(x=>x.n)),w=Math.max(4,Math.floor(600/arr.length));let svg=`<svg viewBox="0 0 600 140" role="img" aria-label="${title}" preserveAspectRatio="none">`;arr.forEach((x,i)=>{const h=Math.round(x.n/mx*118);svg+=`<rect x="${i*w+1}" y="${130-h}" width="${w-2}" height="${Math.max(h,2)}" rx="2"><title>${x.d} : ${x.n}</title></rect>`});box.insertAdjacentHTML("beforeend",svg+"</svg>");if(!sum(arr))box.append(el("p","mq-lv-empty","Pas encore de données sur cette période."));return box};
-      const grid=el("div","mq-st-charts");grid.append(chart("Visites du profil",s.visits),chart("Interactions (likes + commentaires)",s.interactions));
-      const perf=el("section","mq-st-perf"),ph=el("div","mq-lv-head");ph.append(el("h4","","Publications les plus performantes"));const sel=el("select");[["score","Score total"],["likes","Likes"],["comments","Commentaires"],["saves","Enregistrements"]].forEach(([v,l])=>sel.append(new Option(l,v)));ph.append(sel);const list=el("div");perf.append(ph,list);
-      const draw=()=>{list.replaceChildren();const k=sel.value,sc=p=>k==="score"?+p.likes+ +p.comments+ +p.saves:+p[k];[...posts].sort((a,b)=>sc(b)-sc(a)).slice(0,10).forEach(p=>{const r=el("div","mq-st-post"),th=el("div","mq-st-thumb");if(p.image_url){const im=el("img");im.src=p.image_url;im.alt="";im.loading="lazy";th.append(im)}else th.textContent="Aa";const tx=el("div");tx.append(el("strong","",(p.body||"Photo").slice(0,70)),el("small","",new Date(p.created_at).toLocaleDateString("fr-FR")+" · vues : non mesurées"));const nums=el("div","mq-st-nums");nums.innerHTML="<span>♥ "+p.likes+"</span><span>💬 "+p.comments+"</span><span>🔖 "+p.saves+"</span>";r.append(th,tx,nums);list.append(r)});if(!posts.length)list.append(el("p","mq-lv-empty","Publie ton premier post pour voir ses performances."))};sel.onchange=draw;draw();
-      const priv=el("p","mq-lv-empty","Provenance des visites, vues/impressions et partages ne sont pas encore mesurés : aucune valeur n’est inventée.");root.append(head,cards,grid,perf,priv);zone.replaceChildren(root);
-    }
-    // Visite de profil : enregistrée quand on ouvre l'auteur d'un post
-    document.addEventListener("click",e=>{const a=e.target.closest?.("#social .mq-ig-post-ring");if(!a||!utilisateurActuel)return;const post=a.closest(".mq-ig-post");const id=post?._uid;if(id)supabase.rpc("mq_log_visit",{p_profile:id}).then(()=>{});});
-    // Page de jeu indépendante : uniquement les QCM et le classement du tournoi.
-    const mqTournoiPageId=new URLSearchParams(location.search).get("mq-tournoi");
-    if(mqTournoiPageId){
-      const afficherPageTournoi=()=>{
-        document.body.replaceChildren();
-        document.body.style.cssText="min-height:100vh;background:#071426;color:#f4f8fc;font-family:Inter,system-ui,sans-serif;margin:0;padding:24px 16px;";
-        const shell=el("main");shell.style.cssText="max-width:760px;margin:0 auto;";
-        const title=el("h2","","🏆 MedQuiz Arena · Tournoi QCM");title.style.cssText="text-align:center;margin:12px 0 24px;font-size:1.45rem;";
-        const area=el("section");area.style.cssText="background:#102944;border:1px solid rgba(188,213,232,.18);border-radius:18px;padding:clamp(18px,4vw,30px);min-height:280px;";
-        const back=socialBtn("← Retour à MedQuiz",()=>{location.href=location.pathname+"#social";},"btn btn-secondary");back.style.cssText="display:block;margin:0 auto 18px;";
-        shell.append(back,title,area);document.body.append(shell);
-        if(!utilisateurActuel){area.append(el("p","","Ta session MedQuiz n'est pas active. Retourne à MedQuiz, connecte-toi, puis rouvre le tournoi."));return;}
-        mqTournoiAfficherPartie(area,mqTournoiPageId);
-      };
-      setTimeout(afficherPageTournoi,900);
-    }
-</script>
-<script id="medquiz-theme-controller">(()=>{const root=document.body;let saved='light';try{saved=localStorage.getItem('medquiz-theme')||'light'}catch(e){}root.dataset.theme=saved;const b=document.getElementById('themeToggle');const paint=()=>{if(b){b.textContent=root.dataset.theme==='dark'?'☀':'☾';b.setAttribute('aria-label',root.dataset.theme==='dark'?'Activer le thème clair':'Activer le thème sombre')}};paint();b?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('medquiz-theme',root.dataset.theme)}catch(e){}paint()})})();</script>
-<script id="medquiz-premium-theme-controller">
-(()=> {
- const root=document.body, key="medquiz-premium-skin";
- const names={royal:"Royal",cyber:"Cyber",ocean:"Ocean",emerald:"Emerald",sakura:"Sakura",sunset:"Sunset",graphite:"Graphite",arctic:"Arctic"};
- const choices=[...document.querySelectorAll("[data-skin-choice]")], status=document.getElementById("mqThemeStatus");
- let active=false, selected="";
- try{selected=localStorage.getItem(key)||""}catch(e){}
- const paint=()=>{
-   if(!active || !names[selected]) root.removeAttribute("data-skin");
-   else root.dataset.skin=selected;
-   choices.forEach(btn=>{
-     const on=btn.dataset.skinChoice===selected && active;
-     btn.classList.toggle("is-active",on);
-     btn.classList.toggle("is-locked",!active);
-     btn.setAttribute("aria-pressed",String(on));
-     btn.title=active?"Appliquer le thème "+names[btn.dataset.skinChoice]:"Réservé aux membres Premium";
-     const old=btn.querySelector(".mq-theme-lock"); if(old)old.remove();
-     if(!active){const lock=document.createElement("small");lock.className="mq-theme-lock";lock.textContent="🔒 Premium";btn.append(lock)}
-   });
-   if(status) status.textContent=active?(selected&&names[selected]?"Thème actif : "+names[selected]:"Choisis un thème pour personnaliser ton espace."):"Les thèmes sont réservés à Premium. Ton affichage actuel reste inchangé.";
- };
- choices.forEach(btn=>btn.addEventListener("click",()=>{
-   if(!active){if(status)status.textContent="Passe à Premium pour débloquer les 8 thèmes.";const link=document.querySelector('a[href="#premium"]');if(link)link.click();return}
-   selected=btn.dataset.skinChoice;
-   try{localStorage.setItem(key,selected)}catch(e){}
-   paint();
- }));
- window.addEventListener("medquiz:premium-status",e=>{active=!!e.detail?.active;paint()});
- active=window.medquizPremiumActive===true;
- paint();
-})();
-</script>
-<script id="medquiz-profile-avatar-controller">
-(()=> {
- const $ = id => document.getElementById(id);
- const input=$("profileAvatarInput"), avatar=$("profileAvatar"), name=$("profileAvatarName");
- if(!input||!avatar) return;
- const storageKey=()=>`medquiz-avatar:${document.getElementById("profilePseudo")?.textContent?.trim()||"guest"}`;
- const render=(data)=>{avatar.replaceChildren();if(data){const img=document.createElement("img");img.src=data;img.alt="Photo de profil";avatar.append(img)}else avatar.textContent="👤"};
- const load=()=>{try{render(localStorage.getItem(storageKey()))}catch(e){render(null)}};
- const setName=()=>{const p=$("profilePseudo")?.textContent?.trim();if(p&&p!=="Chargement...")name.textContent=p};
- const style=document.createElement("style");
- style.textContent=`
- #mqAvatarCrop{position:fixed;inset:0;z-index:1000000;background:rgba(5,8,22,.84);display:grid;place-items:center;padding:16px}
- #mqAvatarCrop .mq-crop-card{width:min(440px,100%);background:#171a2e;color:#fff;border:1px solid #ffffff24;border-radius:20px;padding:20px;box-shadow:0 24px 80px #0008}
- #mqAvatarCrop h3{margin:0 0 6px;font-size:20px}#mqAvatarCrop p{margin:0 0 16px;color:#b9bfd6;font-size:13px;line-height:1.5}
- #mqAvatarCrop .mq-crop-window{width:min(300px,78vw);height:min(300px,78vw);margin:0 auto 17px;position:relative;overflow:hidden;border-radius:16px;background:#090c18;touch-action:none;cursor:grab}
- #mqAvatarCrop .mq-crop-window:active{cursor:grabbing}#mqAvatarCrop .mq-crop-window img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
- #mqAvatarCrop .mq-crop-controls{display:flex;align-items:center;gap:12px;margin:10px 0 18px}#mqAvatarCrop input[type=range]{flex:1;accent-color:#9b8cff}
- #mqAvatarCrop .mq-crop-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}#mqAvatarCrop button{border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer}
- #mqAvatarCrop .mq-crop-cancel{background:#30344d;color:#fff}#mqAvatarCrop .mq-crop-confirm{background:linear-gradient(110deg,#9a8bff,#62dce7);color:#101426}`;
- document.head.append(style);
- let overlay=null,img=null,objUrl=null,scale=1,baseScale=1,left=0,top=0,drag=null,viewSize=300;
- function close(){if(objUrl)URL.revokeObjectURL(objUrl);objUrl=null;overlay?.remove();overlay=null;img=null;input.value=""}
- function update(){if(!img)return;const w=img.naturalWidth*scale,h=img.naturalHeight*scale;left=Math.min(0,Math.max(viewSize-w,left));top=Math.min(0,Math.max(viewSize-h,top));img.style.width=w+"px";img.style.height=h+"px";img.style.left=left+"px";img.style.top=top+"px"}
- function openCrop(file){
-  close();objUrl=URL.createObjectURL(file);overlay=document.createElement("div");overlay.id="mqAvatarCrop";
-  overlay.innerHTML=`<div class="mq-crop-card" role="dialog" aria-modal="true" aria-labelledby="mqCropTitle"><h3 id="mqCropTitle">Recadre ta photo</h3><p>Déplace l’image avec ton doigt ou ta souris. Utilise le zoom pour ajuster le cadrage.</p><div class="mq-crop-window"><img alt="Aperçu du recadrage"></div><div class="mq-crop-controls"><span>−</span><input type="range" min="1" max="3" step=".01" value="1" aria-label="Zoom de la photo"><span>+</span></div><div class="mq-crop-actions"><button type="button" class="mq-crop-cancel">Annuler</button><button type="button" class="mq-crop-confirm">Valider la photo</button></div></div>`;
-  document.body.append(overlay);const win=overlay.querySelector(".mq-crop-window"),slider=overlay.querySelector('input[type="range"]');img=overlay.querySelector("img");
-  img.onload=()=>{viewSize=win.clientWidth;baseScale=Math.max(viewSize/img.naturalWidth,viewSize/img.naturalHeight);scale=baseScale;left=(viewSize-img.naturalWidth*scale)/2;top=(viewSize-img.naturalHeight*scale)/2;slider.value="1";update()};img.src=objUrl;
-  slider.addEventListener("input",()=>{const next=baseScale*Number(slider.value),cx=viewSize/2,cy=viewSize/2;left=cx-(cx-left)*(next/scale);top=cy-(cy-top)*(next/scale);scale=next;update()});
-  win.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,left,top};win.setPointerCapture(e.pointerId)});
-  win.addEventListener("pointermove",e=>{if(drag){left=drag.left+e.clientX-drag.x;top=drag.top+e.clientY-drag.y;update()}});
-  const stop=()=>drag=null;win.addEventListener("pointerup",stop);win.addEventListener("pointercancel",stop);
-  overlay.querySelector(".mq-crop-cancel").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
-  overlay.querySelector(".mq-crop-confirm").addEventListener("click",()=>{const canvas=document.createElement("canvas");canvas.width=480;canvas.height=480;const ctx=canvas.getContext("2d"),sx=-left/scale,sy=-top/scale,sw=viewSize/scale;ctx.drawImage(img,sx,sy,sw,sw,0,0,480,480);const data=canvas.toDataURL("image/jpeg",.88);try{localStorage.setItem(storageKey(),data);render(data);setName();window.dispatchEvent(new CustomEvent("medquiz:avatar-selected",{detail:{dataUrl:data}}));const status=$("profileAvatarStatus");if(status)status.textContent="Photo prête : publication en cours…";close()}catch(e){alert("Impossible de préparer cette photo sur cet appareil. Essaie une image plus légère.")}});
- }
- input.addEventListener("change",()=>{const file=input.files?.[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert("Choisis une image JPG, PNG ou WEBP.");input.value="";return}if(file.size>8*1024*1024){alert("La photo doit faire moins de 8 Mo.");input.value="";return}openCrop(file)});
- $("removeProfileAvatar")?.addEventListener("click",()=>{try{localStorage.removeItem(storageKey())}catch(e){}render(null);input.value="";window.dispatchEvent(new CustomEvent("medquiz:avatar-remove"))});
- window.addEventListener("medquiz:avatar-cloud",e=>{const url=e.detail?.url;render(url||null);if(url){try{localStorage.setItem(storageKey(),url)}catch(_){}}else{try{localStorage.removeItem(storageKey())}catch(_){}}});
- const observer=new MutationObserver(()=>{setName();load()});const pseudo=$("profilePseudo");if(pseudo)observer.observe(pseudo,{childList:true,characterData:true,subtree:true});
- document.querySelectorAll('a[href="#compte"],a[href="#member"]').forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{setName();load()},120)));setName();load();
-})();
-</script>
-
-<style id="medquiz-mobile-final">
-/* Ajustements mobiles complémentaires : navigation, classement et profil */
-html,body{max-width:100%;overflow-x:hidden}
-img,svg,video,canvas{max-width:100%}
-@media(max-width:640px){
-  body{overflow-x:hidden!important}
-  .site-header.mq-sidebar{z-index:1000!important;box-shadow:0 8px 24px rgba(10,8,30,.16)!important}
-  .mq-sidebar .nav{scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;white-space:nowrap!important}
-  .mq-sidebar .nav::-webkit-scrollbar{display:none!important}
-  .mq-sidebar .nav a{min-height:42px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:11px!important}
-  main{width:100%!important;min-width:0!important;box-sizing:border-box!important}
-  .page,.page.active{width:100%!important;min-width:0!important;box-sizing:border-box!important}
-  .section-heading{gap:12px!important;flex-wrap:wrap!important}
-  #classement .panel{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:13px!important;overflow:hidden!important}
-  #classement .tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
-  #classement .tabs .btn{min-width:0!important;width:100%!important;white-space:normal!important;min-height:42px!important}
-  #classement .rank-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:12px 8px!important;min-width:0!important}
-  #classement .rank-left{gap:8px!important;flex:1 1 auto!important;min-width:0!important}
-  #classement .rank-number{width:30px!important;height:30px!important;min-width:30px!important;border-radius:10px!important;font-size:12px!important;display:grid!important;place-items:center!important}
-  #classement .rank-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important}
-  #classement .rank-points{font-size:12px!important;white-space:nowrap!important;flex:0 0 auto!important}
-  #classement .rank-left>span:not(.rank-number):not(.rank-avatar){overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important}
-  #member .profile-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-  #member #profileIdentity{width:100%!important;box-sizing:border-box!important}
-  #member .profile-avatar{width:92px!important;height:92px!important}
-  button,.btn,a.btn,input,select{touch-action:manipulation}
-}
-@media(max-width:380px){
-  main{padding-left:10px!important;padding-right:10px!important}
-  .mq-sidebar .nav a{padding:0 9px!important;font-size:10px!important}
-  #classement .rank-item{padding:10px 5px!important}
-  #classement .rank-avatar{width:32px!important;height:32px!important;flex-basis:32px!important}
-  #classement .rank-points{font-size:11px!important}
-  #classement .rank-left>span:not(.rank-number):not(.rank-avatar){font-size:12px!important}
-}
-</style>
-
-
-<div id="mqQuitDialog" role="dialog" aria-modal="true" aria-labelledby="mqQuitTitle">
-  <div class="mq-quit-box">
-    <h3 id="mqQuitTitle">Quitter cette session ?</h3>
-    <p>Ta progression en cours sera perdue.</p>
-    <div class="mq-quit-actions">
-      <button type="button" id="mqQuitContinue">Continuer le quiz</button>
-      <button type="button" id="mqQuitConfirm">Quitter</button>
-    </div>
-  </div>
-</div>
-<div id="mqQuizFocus" aria-hidden="true">
-  <div class="mq-focus-top">
-    <div class="mq-focus-brand">MED<span>QUIZ</span> <small style="opacity:.55;font-weight:600;letter-spacing:.04em">/ SESSION</small></div>
-    <button class="mq-focus-exit" id="mqQuizExit" type="button">✕ <span>Quitter</span></button>
-  </div>
-  <main class="mq-focus-main">
-    <p class="mq-focus-kicker" id="mqQuizKicker">Session en cours</p>
-    <div class="mq-focus-progress"><i id="mqQuizProgress"></i></div>
-    <div class="panel quiz-area" id="mqQuizZone" aria-live="polite"></div>
-  </main>
-</div>
-
-<script id="medquiz-premium-animations-js">
-(function(){
-  try{
-    var hero=document.querySelector('#premium .premium-hero');
-    if(!hero||hero.querySelector('.mq-prem-particles'))return;
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    var wrap=document.createElement('div');wrap.className='mq-prem-particles';wrap.setAttribute('aria-hidden','true');
-    for(var i=0;i<16;i++){
-      var p=document.createElement('i');
-      p.style.left=(Math.random()*100)+'%';
-      p.style.setProperty('--s',(3+Math.random()*7).toFixed(1)+'px');
-      p.style.setProperty('--d',(5+Math.random()*6).toFixed(1)+'s');
-      p.style.setProperty('--t',(-Math.random()*9).toFixed(1)+'s');
-      p.style.setProperty('--dx',((Math.random()-.5)*80).toFixed(0)+'px');
-      wrap.appendChild(p);
-    }
-    hero.insertBefore(wrap,hero.firstChild);
-  }catch(e){}
-})();
-</script>
-<script id="medquiz-theme-animations-js">
-(function(){
-  var body=document.body;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var fx=document.createElement('div');fx.id='mqSkinFx';fx.setAttribute('aria-hidden','true');body.appendChild(fx);
-  var NAMES={royal:'Royal',cyber:'Cyber',ocean:'Ocean',emerald:'Emerald',sakura:'Sakura',sunset:'Sunset',graphite:'Graphite',arctic:'Arctic'};
-  var CHAR={royal:'✦',arctic:'❄'};
-  var N=window.innerWidth<700?14:24;
-  var clickedAt=0,last=null,first=true,origin={x:innerWidth/2,y:innerHeight/2};
-  function r(a,b){return a+Math.random()*(b-a)}
-  function build(skin){
-    fx.innerHTML='';fx.dataset.fx=skin||'';
-    if(!skin||reduce)return;
-    for(var k=0;k<N;k++){
-      var p=document.createElement('i');
-      var big=skin==='sakura'?r(9,15):skin==='arctic'?r(8,18):skin==='royal'?r(8,18):skin==='ocean'?r(8,24):skin==='cyber'?r(3,8):r(3,8);
-      p.style.setProperty('--x',r(0,100).toFixed(1)+'%');
-      p.style.setProperty('--y',r(8,92).toFixed(1)+'%');
-      p.style.setProperty('--s',big.toFixed(1)+'px');
-      p.style.setProperty('--d',r(7,15).toFixed(1)+'s');
-      p.style.setProperty('--t',(-r(0,14)).toFixed(1)+'s');
-      p.style.setProperty('--dx',r(-90,90).toFixed(0)+'px');
-      p.style.setProperty('--dy',r(-70,70).toFixed(0)+'px');
-      p.style.setProperty('--r',r(180,720).toFixed(0)+'deg');
-      p.style.setProperty('--o',r(.35,.8).toFixed(2));
-      if(CHAR[skin])p.textContent=CHAR[skin];
-      fx.appendChild(p);
-    }
-  }
-  function wipe(skin){
-    if(reduce)return;
-    var cs=getComputedStyle(body);
-    var c=cs.getPropertyValue('--skin-accent2').trim()||cs.getPropertyValue('--skin-accent').trim()||'#8b75ff';
-    var w=document.createElement('div');w.className='mq-skin-wipe';
-    w.style.background='radial-gradient(circle,'+c+','+(cs.getPropertyValue('--skin-accent').trim()||c)+')';
-    w.style.left=origin.x+'px';w.style.top=origin.y+'px';
-    w.style.setProperty('--k',Math.ceil(Math.hypot(innerWidth,innerHeight)/10*1.3));
-    w.style.animation='mqSkinWipe .9s cubic-bezier(.3,.7,.2,1) forwards';
-    body.appendChild(w);setTimeout(function(){w.remove()},1000);
-    var t=document.createElement('div');t.className='mq-skin-toast';t.textContent='✦ Thème '+(NAMES[skin]||'')+' activé';
-    t.style.animation='mqSkinToast 2.2s ease forwards';body.appendChild(t);setTimeout(function(){t.remove()},2300);
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-skin-choice]');
-    if(!b)return;
-    var rc=b.getBoundingClientRect();origin={x:rc.left+rc.width/2,y:rc.top+rc.height/2};clickedAt=Date.now();
-    b.classList.remove('is-popped');void b.offsetWidth;b.classList.add('is-popped');
-  },true);
-  function sync(){
-    var s=body.getAttribute('data-skin')||'';
-    if(s===last)return;
-    var prev=last;last=s;build(s);
-    if(s&&!first&&prev!==null&&Date.now()-clickedAt<1500)wipe(s);
-    first=false;
-  }
-  new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-skin']});
-  sync();first=false;
-})();
-</script>
-<script id="medquiz-exam-rewards-js">
-(function(){
-  var KEY='medquiz-exam-rewards-v1';
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var BADGES=[
-    {id:'first',ic:'🎓',n:'Premier examen',d:'Terminer ton premier examen blanc'},
-    {id:'admis',ic:'🥉',n:'Admis',d:'Obtenir au moins 50 %'},
-    {id:'bien',ic:'🥈',n:'Mention Bien',d:'Obtenir au moins 70 %'},
-    {id:'tresbien',ic:'🥇',n:'Mention Très Bien',d:'Obtenir au moins 85 %'},
-    {id:'parfait',ic:'💎',n:'Sans faute',d:'Obtenir 100 %'},
-    {id:'five',ic:'📚',n:'Assidu',d:'Terminer 5 examens blancs'},
-    {id:'streak3',ic:'🔥',n:'Série de 3',d:'Être admis 3 fois de suite'},
-    {id:'progres',ic:'📈',n:'En progrès',d:'Battre ton meilleur score'}
-  ];
-  var TIERS=[
-    {min:100,ic:'💎',t:'Sans faute !',m:'Un parcours parfait. Tu es prêt(e) pour le jour J.',c:'#6fe7ff',c1:'#e6fbff',glow:'rgba(111,231,255,.4)'},
-    {min:85,ic:'🥇',t:'Mention Très Bien',m:'Excellent travail, ta préparation paie.',c:'#e6b84f',c1:'#ffe9a8',glow:'rgba(242,198,109,.4)'},
-    {min:70,ic:'🥈',t:'Mention Bien',m:'Très bon score, continue sur cette lancée.',c:'#aeb7c6',c1:'#f1f4f9',glow:'rgba(190,200,220,.35)'},
-    {min:50,ic:'🥉',t:'Admis !',m:'Tu as validé l’examen. Vise la mention la prochaine fois.',c:'#cd8b4f',c1:'#f6d2ae',glow:'rgba(205,139,79,.35)'},
-    {min:0,ic:'🌱',t:'Continue !',m:'Pas encore admis, mais chaque examen te rapproche du but. Reprends tes erreurs et réessaie.',c:'#7bd88f',c1:'#d6f7dd',glow:'rgba(123,216,143,.3)'}
-  ];
-  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.badges)return d}catch(e){}return{exams:0,best:0,streak:0,badges:{},history:[]}}
-  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-
-  /* --- Bandeau de récompenses dans la carte Examen blanc --- */
-  function renderStrip(fresh){
-    var card=document.getElementById('examenBlancCard');if(!card)return;
-    var box=card.querySelector('.mq-exam-rewards');
-    if(!box){box=el('div','mq-exam-rewards');card.appendChild(box)}
-    var d=load();box.innerHTML='';
-    box.appendChild(el('h4','','🏅 Mes récompenses'));
-    box.appendChild(el('div','mq-er-stats',d.exams?('Examens : '+d.exams+' · Meilleur score : '+d.best+' %'):'Termine un examen blanc pour débloquer tes médailles.'));
-    var row=el('div','mq-er-badges');
-    BADGES.forEach(function(b){
-      var on=!!d.badges[b.id];var x=el('span','mq-er-badge'+(on?'':' locked')+(fresh&&fresh.indexOf(b.id)>-1?' fresh':''),b.ic);
-      x.title=b.n+' — '+b.d;row.appendChild(x);
-    });
-    box.appendChild(row);
-  }
-
-  /* --- Fenêtre de récompense --- */
-  function confetti(host,colors){
-    if(reduce)return;var w=el('div','mq-er-confetti');
-    for(var i=0;i<46;i++){var p=el('i');p.style.left=(Math.random()*100)+'%';p.style.background=colors[i%colors.length];
-      p.style.setProperty('--dx',((Math.random()-.5)*160)+'px');p.style.setProperty('--r',(300+Math.random()*700)+'deg');
-      p.style.setProperty('--d',(2.4+Math.random()*1.8).toFixed(2)+'s');p.style.setProperty('--t',(.5+Math.random()*1.1).toFixed(2)+'s');w.appendChild(p)}
-    host.appendChild(w);
-  }
-  function show(pct,bonnes,total,newOnes,tier){
-    var old=document.getElementById('mqExamReward');if(old)old.remove();
-    var ov=el('div');ov.id='mqExamReward';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
-    var card=el('div','mq-er-card');
-    card.style.setProperty('--er-c',tier.c);card.style.setProperty('--er-c1',tier.c1);card.style.setProperty('--er-glow',tier.glow);
-    var ring=el('div','mq-er-ring');
-    ring.innerHTML='<svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="65"/><circle class="fg" cx="70" cy="70" r="65"/></svg>';
-    ring.style.setProperty('--er-off',(408*(1-pct/100)).toFixed(1));
-    ring.appendChild(el('div','mq-er-medal',tier.ic));card.appendChild(ring);
-    card.appendChild(el('h2','',tier.t));
-    var sc=el('div','mq-er-score');sc.innerHTML='<span id="mqErNum">0</span> %<br><small>'+bonnes+' / '+total+' bonnes réponses</small>';card.appendChild(sc);
-    card.appendChild(el('p','',tier.m));card.lastChild.style.marginTop='10px';
-    if(newOnes.length){
-      var nw=el('div','mq-er-new');nw.appendChild(el('h5','','✦ Récompenses débloquées'));
-      newOnes.forEach(function(b,i){var it=el('div','mq-er-item');it.style.animationDelay=(1.1+i*.18)+'s';
-        it.appendChild(el('div','ic',b.ic));var t=el('div');t.appendChild(el('b','',b.n));t.appendChild(el('span','',b.d));it.appendChild(t);nw.appendChild(it)});
-      card.appendChild(nw);
-    }
-    var btn=el('button','mq-er-btn','Continuer');btn.type='button';card.appendChild(btn);
-    ov.appendChild(card);document.body.appendChild(ov);
-    confetti(card,[tier.c,tier.c1,'#fff','#8b75ff','#31d6c2']);
-    requestAnimationFrame(function(){ov.classList.add('is-open')});
-    // compteur
-    var num=ov.querySelector('#mqErNum');
-    if(reduce){num.textContent=pct}else{var t0=null;(function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1500);num.textContent=Math.round(pct*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(performance.now?performance.now():0)}
-    function close(){ov.remove()}
-    btn.addEventListener('click',close);
-    ov.addEventListener('click',function(e){if(e.target===ov)close()});
-    document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}});
-  }
-
-  function award(bonnes,total){
-    if(!total)return;
-    var pct=Math.round(bonnes/total*100),d=load(),before=Object.keys(d.badges);
-    var prevBest=d.best;
-    d.exams++;d.best=Math.max(d.best,pct);d.streak=pct>=50?d.streak+1:0;
-    d.history.push({pct:pct,t:Date.now()});d.history=d.history.slice(-20);
-    var got=[];function unlock(id){if(!d.badges[id]){d.badges[id]=Date.now();got.push(id)}}
-    unlock('first');if(pct>=50)unlock('admis');if(pct>=70)unlock('bien');if(pct>=85)unlock('tresbien');if(pct>=100)unlock('parfait');
-    if(d.exams>=5)unlock('five');if(d.streak>=3)unlock('streak3');if(d.exams>1&&pct>prevBest)unlock('progres');
-    save(d);
-    var tier=TIERS.filter(function(t){return pct>=t.min})[0];
-    var newOnes=BADGES.filter(function(b){return got.indexOf(b.id)>-1});
-    show(pct,bonnes,total,newOnes,tier);renderStrip(got);
-  }
-
-  /* --- Détection d'un examen blanc terminé --- */
-  var examFlag=false,done=false,watching=false;
-  function isExamTitle(s){return /examen/i.test(s||'')}
-  function zoneText(){var z=document.getElementById('mqQuizZone');return z?z.textContent:''}
-  function tryResult(){
-    var tx=zoneText(),m=tx.match(/(\d+)\s*\/\s*(\d+)\s*(points|pts)?/i);
-    if(!m)return false;
-    // Barème en points ET décompte des bonnes réponses si dispo
-    var sc=+m[1],mx=+m[2];if(!mx)return false;
-    var bonnes=sc,total=mx,mb=tx.match(/(\d+)\s*(?:bonnes? réponses?|réponses? correctes?)\s*(?:sur|\/)\s*(\d+)/i);
-    if(mb){bonnes=+mb[1];total=+mb[2]}
-    award(bonnes,total);return true;
-  }
-  function onKicker(){
-    var k=document.getElementById('mqQuizKicker');if(!k)return;var tx=k.textContent||'';
-    if(isExamTitle(tx)){examFlag=true;done=false}
-    else if(/TERMIN/i.test(tx)){
-      if(examFlag&&!done){
-        var tries=0;(function wait(){if(done)return;if(tryResult()){done=true;examFlag=false;return}if(++tries<12)setTimeout(wait,250)})();
-      }
-    }else if(!/^\s*Session en cours\s*$/i.test(tx)){examFlag=false;done=false}
-  }
-  function init(){
-    renderStrip();
-    var k=document.getElementById('mqQuizKicker');
-    if(k&&!watching){watching=true;new MutationObserver(onKicker).observe(k,{childList:true,characterData:true,subtree:true})}
-    var b=document.getElementById('ouvrirExamenBlanc');
-    if(b)b.addEventListener('click',function(){examFlag=true;done=false},true);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-  window.medquizExamRewardsDemo=function(p){var t=Math.round((p==null?80:p));award(t,100)};
-})();
-</script>
-
-<style id="medquiz-instagram-premium-v2">
-#social .mq-ig-shell{max-width:1120px;margin:0 auto;padding:4px 0 35px;color:var(--mq-ink)}
-#social .mq-ig-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;margin:0 0 24px;border-radius:27px;color:#fff;background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.24),transparent 25%),linear-gradient(118deg,#21134f 0%,#5536c9 52%,#2878e8 100%);box-shadow:0 20px 45px rgba(76,54,180,.2)}
-#social .mq-ig-eyebrow{font-size:9px;letter-spacing:2.2px;font-weight:950;color:#bfb1ff}#social .mq-ig-hero h2{font-size:clamp(25px,3vw,36px);letter-spacing:-1.3px;margin:9px 0 6px;color:#fff}#social .mq-ig-hero p{font-size:12px;color:rgba(255,255,255,.75);margin:0;max-width:520px}#social .mq-ig-hero-stat{display:grid;place-items:center;gap:5px;min-width:130px;color:#fff}#social .mq-ig-hero-stat strong{font-size:42px;color:#d4ff80}#social .mq-ig-hero-stat span{font-size:10px;font-weight:800;white-space:nowrap}
-#social .mq-ig-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:22px;align-items:start}#social .mq-ig-main{min-width:0}#social .mq-ig-side{display:grid;gap:13px;position:sticky;top:22px}#social .mq-ig-side-card{padding:19px;border:1px solid var(--mq-line);border-radius:19px;background:var(--mq-paper);box-shadow:0 8px 25px rgba(30,24,70,.035)}#social .mq-ig-side-card h3{font-size:17px;line-height:1.25;margin:9px 0}#social .mq-ig-side-card p{font-size:11px;color:var(--mq-muted);line-height:1.6;margin:8px 0}
-#social .mq-ig-stories-card,#social .mq-ig-composer{border:1px solid var(--mq-line);border-radius:21px;background:var(--mq-paper);padding:17px 18px;margin-bottom:16px;box-shadow:0 8px 25px rgba(30,24,70,.035)}#social .mq-ig-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#social .mq-ig-section-head strong{font-size:14px}#social .mq-ig-section-head small{font-size:10px;color:var(--mq-muted)}#social .mq-ig-stories{display:flex;gap:17px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}#social .mq-ig-story{display:flex;flex:0 0 66px;align-items:center;gap:7px;flex-direction:column;border:0;background:transparent;color:var(--mq-ink);font:inherit;font-size:10px;cursor:pointer}#social .mq-ig-story>span:last-child{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#social .mq-ig-ring,#social .mq-ig-story-avatar{width:60px;height:60px;border-radius:50%;padding:3px;display:grid;place-items:center;background:linear-gradient(135deg,#ffbd59,#ed4b91,#7654f7)}#social .mq-ig-ring img{width:100%;height:100%;object-fit:cover;border:2px solid var(--mq-paper);border-radius:50%}#social .mq-ig-story-avatar{border:3px solid var(--mq-paper);background:var(--mq-bg);font-size:19px}#social .mq-ig-story-add .mq-ig-story-avatar{outline:2px dashed var(--mq-violet);outline-offset:2px}
-#social .mq-ig-compose-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12px}#social .mq-ig-textarea{width:100%;min-height:92px;resize:vertical;border:0;outline:0;background:var(--mq-bg);color:var(--mq-ink);border-radius:14px;padding:14px;font:inherit;font-size:13px}#social .mq-ig-compose-foot{display:flex;align-items:center;gap:9px;margin-top:12px}#social .mq-ig-compose-foot select{margin-left:auto;max-width:145px}#social .mq-ig-soft-btn,#social .mq-ig-publish{border:0;border-radius:11px;padding:10px 14px;font-size:11px;font-weight:850;cursor:pointer}#social .mq-ig-soft-btn{background:var(--mq-bg);color:var(--mq-ink)}#social .mq-ig-publish{background:linear-gradient(110deg,#6b4cf5,#3679ed);color:#fff;box-shadow:0 7px 18px rgba(93,77,220,.22)}#social .mq-ig-preview{display:flex;align-items:center;gap:10px;margin-top:10px}#social .mq-ig-preview img{width:110px;height:82px;object-fit:cover;border-radius:11px}
-#social .mq-ig-feed-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 12px}#social .mq-ig-feed-head h3{font-size:20px;letter-spacing:-.5px;margin:0 0 4px}#social .mq-ig-feed-head p{font-size:10px;color:var(--mq-muted);margin:0}#social .mq-ig-tabs{display:flex;gap:5px;padding:4px;border-radius:12px;background:var(--mq-paper);border:1px solid var(--mq-line)}#social .mq-ig-tab{border:0;background:transparent;color:var(--mq-muted);padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer}#social .mq-ig-tab.active{background:var(--mq-violet);color:#fff}#social .mq-ig-filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}#social .mq-ig-filter{border:1px solid var(--mq-line);background:var(--mq-paper);color:var(--mq-muted);border-radius:30px;padding:7px 12px;font-size:10px;white-space:nowrap;cursor:pointer}#social .mq-ig-filter.active{background:#eeeaff;border-color:#c9bfff;color:#5738d3;font-weight:900}
-#social .mq-ig-post{overflow:hidden;margin:0 0 17px;border:1px solid var(--mq-line);border-radius:21px;background:var(--mq-paper);box-shadow:0 9px 28px rgba(30,24,70,.045)}#social .mq-ig-post-head{display:flex;align-items:center;gap:10px;padding:15px 16px 11px}#social .mq-ig-who{display:grid;gap:3px;min-width:0;flex:1}#social .mq-ig-who strong{font-size:12px}#social .mq-ig-who small{font-size:9px;color:var(--mq-muted)}#social .mq-ig-tag{padding:5px 9px;border-radius:20px;background:#f0edff;color:#6243d9;font-size:9px;font-weight:900}#social .mq-ig-more{border:0;background:transparent;color:var(--mq-muted);font-size:19px;cursor:pointer}#social .mq-ig-post-body{padding:3px 17px 14px;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}#social .mq-ig-media{background:var(--mq-bg);max-height:560px;overflow:hidden;cursor:zoom-in}#social .mq-ig-media img{display:block;width:100%;max-height:560px;object-fit:contain;margin:auto}#social .mq-ig-actions{display:flex;gap:7px;align-items:center;padding:10px 15px;border-top:1px solid var(--mq-line)}#social .mq-ig-action{border:0;background:transparent;color:var(--mq-ink);font-size:10px;font-weight:750;padding:7px 8px;cursor:pointer}#social .mq-ig-action.liked{color:#e44778}#social .mq-ig-comments{padding:0 16px}#social .mq-ig-comments p{font-size:11px;margin:5px 0;line-height:1.5}#social .mq-ig-comment-form{display:flex;gap:8px;padding:12px 15px 15px}#social .mq-ig-comment-form[hidden]{display:none}#social .mq-ig-comment-form input{min-width:0;flex:1;border:1px solid var(--mq-line);border-radius:10px;padding:10px;background:var(--mq-bg);color:var(--mq-ink)}#social .mq-ig-comment-form button{border:0;background:var(--mq-violet);color:#fff;border-radius:10px;padding:0 13px;font-size:10px;font-weight:800}#social .mq-ig-empty{padding:35px 18px;text-align:center;border:1px dashed var(--mq-line);border-radius:18px;color:var(--mq-muted);font-size:12px}
-@media(max-width:900px){#social .mq-ig-layout{grid-template-columns:minmax(0,1fr)}#social .mq-ig-side{display:none}}@media(max-width:620px){#social .mq-ig-hero{padding:22px 19px;border-radius:20px}#social .mq-ig-hero-stat{min-width:65px}#social .mq-ig-hero-stat strong{font-size:30px}#social .mq-ig-hero-stat span{font-size:8px}#social .mq-ig-stories-card,#social .mq-ig-composer{padding:13px;border-radius:17px}#social .mq-ig-story{flex-basis:59px}#social .mq-ig-ring,#social .mq-ig-story-avatar{width:54px;height:54px}#social .mq-ig-feed-head{align-items:start;flex-direction:column}#social .mq-ig-tabs{width:100%;justify-content:space-between}#social .mq-ig-tab{flex:1}#social .mq-ig-compose-foot{flex-wrap:wrap}#social .mq-ig-compose-foot select{margin-left:0;flex:1}#social .mq-ig-publish{margin-left:auto}#social .mq-ig-post{border-radius:17px}}
-</style>
-
-<button id="mq-install-app" type="button">⬇ Installer MedQuiz</button>
-<script id="medquiz-pwa-install">
-(()=>{
- let installPrompt=null;const btn=document.getElementById('mq-install-app');
- const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- const isAndroid=/Android/i.test(navigator.userAgent);
- const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
- if(standalone())return;
- if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));
- }
- const show=()=>btn.classList.add('show');
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;show()});
- btn.addEventListener('click',async()=>{
-   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;btn.classList.remove('show');return;}
-   if(isIOS)alert('Pour installer MedQuiz : appuie sur Partager, puis « Sur l’écran d’accueil ».');
-   else if(isAndroid)alert('Dans Chrome ou Brave : ouvre le menu ⋮ puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».');
-   else alert('Utilise le menu de ton navigateur puis « Installer MedQuiz » ou « Ajouter à l’écran d’accueil ».');
- });
- if(isAndroid||isIOS)show();
-})();
-</script>
-
-<style id="medquiz-mobile-bottom-nav-fix-v1">
-/* Correction prioritaire : navigation toujours fixée en bas sur téléphone */
-@media (max-width:640px){
-  html body header.site-header.mq-sidebar,
-  html body:has(#mqQuizFocus.is-open) header.site-header.mq-sidebar{
-    position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;
-    inset:auto 0 0 0!important;width:100%!important;height:auto!important;min-height:0!important;
-    display:block!important;z-index:10000!important;margin:0!important;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
-  }
-  html body header.site-header.mq-sidebar .nav{
-    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-    width:100%!important;margin:0!important;overflow-x:auto!important;
-  }
-  html body header.site-header.mq-sidebar .nav a{
-    display:flex!important;flex:1 1 0!important;min-width:0!important;
-    flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  }
-}
-</style>
-
-</body>
-</html>
-
-<style id="medquiz-shared-avatar-styles">
-#classement .rank-left{display:flex;align-items:center;gap:12px;min-width:0}
-#classement .rank-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#eee9ff,#dcd5ff);color:#7050d8;font-size:20px;border:2px solid rgba(112,80,216,.16)}
-#classement .rank-avatar img{width:100%;height:100%;object-fit:cover}
-#classement .rank-left>span:not(.rank-number):not(.rank-avatar){min-width:0}
-@media(max-width:640px){#classement .rank-avatar{width:36px;height:36px;flex-basis:36px}}
-</style>
-
-<style id="medquiz-social-insta-v3">
-/* ===== MedQuiz Social — rendu type Instagram ===== */
-#social .mq-ig-shell{max-width:900px;margin:0 auto;padding:0 0 40px}
-#social .mq-ig-layout{display:grid;grid-template-columns:minmax(0,600px) 270px;justify-content:center;gap:34px;align-items:start}
-#social .mq-ig-main{min-width:0}
-
-/* Stories */
-#social .mq-ig-stories-card{padding:14px 12px 10px;border:1px solid var(--mq-line);border-radius:14px;background:var(--mq-paper);box-shadow:none;margin-bottom:14px}
-#social .mq-ig-section-head{display:none}
-#social .mq-ig-stories{display:flex;gap:16px;overflow-x:auto;padding:2px 4px 6px;scrollbar-width:none}
-#social .mq-ig-stories::-webkit-scrollbar{display:none}
-#social .mq-ig-story{flex:0 0 72px;gap:6px;font-size:11px;color:var(--mq-ink);background:none;border:0;cursor:pointer}
-#social .mq-ig-story>span:last-child{max-width:72px;color:var(--mq-ink)}
-#social .mq-ig-ring{width:68px;height:68px;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
-#social .mq-ig-ring img{border:3px solid var(--mq-paper);border-radius:50%}
-#social .mq-ig-ring.seen{background:var(--mq-line)}
-#social .mq-ig-story-mine{position:relative;display:grid;place-items:center;width:68px;height:68px}
-#social .mq-ig-story-avatar{width:64px;height:64px;padding:0;background:var(--mq-bg);border:1px solid var(--mq-line);outline:0;font-size:22px;font-weight:800;color:var(--mq-violet)}
-#social .mq-ig-story-mine b{position:absolute;right:1px;bottom:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0095f6;color:#fff;font-size:16px;line-height:1;border:2px solid var(--mq-paper)}
-#social .mq-ig-story-hint{align-self:center;margin:0 0 14px 6px;font-size:12px;color:var(--mq-muted);white-space:normal;max-width:240px;line-height:1.4}
-
-/* Composeur */
-#social .mq-ig-composer{padding:14px 16px 12px;border:1px solid var(--mq-line);border-radius:14px;background:var(--mq-paper);box-shadow:none;margin-bottom:6px}
-#social .mq-ig-compose-top{display:flex;align-items:flex-start;gap:12px;margin:0}
-#social .mq-ig-compose-top .social-avatar{flex:0 0 42px;width:42px;height:42px}
-#social .mq-ig-textarea{flex:1;min-height:46px;max-height:220px;padding:11px 0 8px;background:transparent;border:0;border-radius:0;font-size:15px;line-height:1.45;resize:none;color:var(--mq-ink)}
-#social .mq-ig-textarea::placeholder{color:var(--mq-muted)}
-#social .mq-ig-preview{position:relative;margin:10px 0 0;display:block}
-#social .mq-ig-preview[hidden]{display:none}
-#social .mq-ig-preview img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
-#social .mq-ig-preview button{position:absolute;top:10px;right:10px;border:0;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
-#social .mq-ig-chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
-#social .mq-ig-chips::-webkit-scrollbar{display:none}
-#social .mq-ig-chip{flex:0 0 auto;border:1px solid var(--mq-line);background:transparent;color:var(--mq-muted);border-radius:99px;padding:6px 13px;font-size:12px;font-weight:600;cursor:pointer}
-#social .mq-ig-chip.active{background:var(--mq-ink);border-color:var(--mq-ink);color:var(--mq-paper)}
-#social .mq-ig-compose-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--mq-line)}
-#social .mq-ig-soft-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--mq-ink);border:0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:650}
-#social .mq-ig-soft-btn:hover{background:var(--mq-bg)}
-#social .mq-ig-publish{margin:0;background:#0095f6;color:#fff;box-shadow:none;border-radius:10px;padding:9px 20px;font-size:13px;font-weight:700}
-#social .mq-ig-publish:hover{background:#1877f2}
-#social .mq-ig-publish:disabled{opacity:.5;cursor:default}
-
-/* Titre et filtres du fil */
-#social .mq-ig-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 10px}
-#social .mq-ig-feed-head h3{font-size:17px;letter-spacing:-.2px;margin:0}
-#social .mq-ig-feed-head p{display:none}
-#social .mq-ig-tabs{padding:3px;border-radius:10px;background:var(--mq-bg);border:0;gap:2px}
-#social .mq-ig-tab{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:650;color:var(--mq-muted)}
-#social .mq-ig-tab.active{background:var(--mq-paper);color:var(--mq-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-#social .mq-ig-filters{gap:7px;padding:2px 0 14px;scrollbar-width:none}
-#social .mq-ig-filters::-webkit-scrollbar{display:none}
-#social .mq-ig-filter{padding:6px 13px;font-size:12px;font-weight:600;background:transparent;border-color:var(--mq-line);color:var(--mq-muted)}
-#social .mq-ig-filter.active{background:var(--mq-ink);border-color:var(--mq-ink);color:var(--mq-paper)}
-
-/* Publication */
-#social .mq-ig-post{margin:0 0 18px;border:1px solid var(--mq-line);border-radius:14px;background:var(--mq-paper);box-shadow:none;overflow:hidden}
-#social .mq-ig-post-head{display:flex;align-items:center;gap:11px;padding:11px 14px}
-#social .mq-ig-post-ring{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;padding:2px;border-radius:50%;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
-#social .mq-ig-post-ring .social-avatar{width:100%;height:100%;border:2px solid var(--mq-paper);font-size:15px}
-#social .mq-ig-who{display:grid;gap:1px;min-width:0;flex:1}
-#social .mq-ig-who-line{display:flex;align-items:baseline;gap:6px;min-width:0}
-#social .mq-ig-who-line strong{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#social .mq-ig-who-line time,#social .mq-ig-dot{font-size:13px;color:var(--mq-muted);white-space:nowrap}
-#social .mq-ig-who small{font-size:12px;color:var(--mq-muted)}
-#social .mq-ig-iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mq-ink);cursor:pointer;transition:transform .12s}
-#social .mq-ig-iconbtn:hover{opacity:.65}
-#social .mq-ig-iconbtn:active{transform:scale(.88)}
-#social .mq-ig-ico{display:block;width:26px;height:26px}
-#social .mq-ig-ico svg{display:block;width:100%;height:100%}
-#social .mq-ig-more .mq-ig-ico{width:22px;height:22px}
-
-#social .mq-ig-media{position:relative;display:block;max-height:none;overflow:hidden;background:#000;cursor:pointer;-webkit-user-select:none;user-select:none}
-#social .mq-ig-media img{display:block;width:100%;max-height:640px;aspect-ratio:4/5;object-fit:cover;margin:0}
-#social .mq-ig-textcard{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-height:420px;padding:34px 30px;text-align:center;color:#fff;-webkit-user-select:none;user-select:none}
-#social .mq-ig-textcard p{margin:0;font-size:clamp(19px,3.4vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.3px;overflow-wrap:anywhere;white-space:pre-wrap}
-#social .mq-ig-textcard.t0{background:linear-gradient(135deg,#833ab4,#fd1d1d 60%,#fcb045)}
-#social .mq-ig-textcard.t1{background:linear-gradient(135deg,#0f2027,#2c5364)}
-#social .mq-ig-textcard.t2{background:linear-gradient(135deg,#11998e,#38ef7d);color:#06231c}
-#social .mq-ig-textcard.t3{background:linear-gradient(135deg,#4776e6,#8e54e9)}
-#social .mq-ig-textcard.t4{background:linear-gradient(135deg,#f7971e,#ffd200);color:#2e2100}
-
-#social .mq-ig-burst{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;color:#fff;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));animation:mqBurst .75s ease-out forwards}
-#social .mq-ig-burst svg{display:block;width:100%;height:100%;fill:currentColor;stroke:none}
-@keyframes mqBurst{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}55%{transform:scale(.95)}100%{transform:scale(1.2);opacity:0}}
-
-#social .mq-ig-actions{display:flex;align-items:center;gap:2px;padding:6px 8px 0;border:0}
-#social .mq-ig-save{margin-left:auto}
-#social .mq-ig-like.liked{color:#ff3040}
-#social .mq-ig-like.liked .mq-ig-ico svg{fill:currentColor;animation:mqPop .3s ease-out}
-#social .mq-ig-save.saved .mq-ig-ico svg{fill:currentColor}
-@keyframes mqPop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-#social .mq-ig-likes{padding:2px 14px 0;font-size:14px;font-weight:700}
-#social .mq-ig-likes.empty{font-weight:500;color:var(--mq-muted);font-size:13px}
-#social .mq-ig-caption{margin:5px 0 0;padding:0 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-#social .mq-ig-caption strong{font-weight:700}
-#social .mq-ig-comments{padding:4px 14px 0}
-#social .mq-ig-comments p{margin:2px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-#social .mq-ig-viewall{display:block;border:0;background:none;padding:2px 0;font-size:13px;color:var(--mq-muted);cursor:pointer}
-#social .mq-ig-comment-form{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:4px 14px 12px}
-#social .mq-ig-comment-form[hidden]{display:none}
-#social .mq-ig-comment-form input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0;font-size:14px;color:var(--mq-ink);outline:0}
-#social .mq-ig-comment-form input::placeholder{color:var(--mq-muted)}
-#social .mq-ig-comment-form button{border:0;background:none;color:#0095f6;font-weight:700;font-size:14px;cursor:pointer;padding:6px 0}
-#social .mq-ig-comment-form button:disabled{opacity:0;pointer-events:none}
-#social .mq-ig-empty{display:grid;gap:6px;padding:48px 20px;text-align:center;border:1px dashed var(--mq-line);border-radius:14px;color:var(--mq-muted);font-size:13px}
-#social .mq-ig-empty strong{color:var(--mq-ink);font-size:16px}
-
-/* Colonne droite */
-#social .mq-ig-side{position:sticky;top:88px;display:grid;gap:18px}
-#social .mq-ig-side-me{display:flex;align-items:center;gap:12px;padding:4px 2px}
-#social .mq-ig-side-me .social-avatar{width:56px;height:56px;font-size:20px}
-#social .mq-ig-side-me strong{display:block;font-size:14px}
-#social .mq-ig-side-me small{font-size:13px;color:var(--mq-muted)}
-#social .mq-ig-side-card{padding:14px 16px;border:1px solid var(--mq-line);border-radius:14px;background:var(--mq-paper);box-shadow:none}
-#social .mq-ig-side-card strong{font-size:14px}
-#social .mq-ig-side-card p{margin:8px 0 0;font-size:13px;color:var(--mq-muted)}
-
-/* Visionneuse de story (ajoutée à <body>, donc non limitée à #social) */
-.mq-story-viewer{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.92)}
-.mq-story-viewer-panel{position:relative;width:min(420px,100vw);height:min(100dvh,760px);background:#000;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.mq-story-viewer-panel>img{width:100%;height:100%;object-fit:contain;background:#000}
-.mq-story-progress{position:absolute;left:12px;right:12px;top:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;z-index:2}
-.mq-story-progress i{display:block;height:100%;background:#fff;transform-origin:left;animation:mqStory 6s linear forwards}
-@keyframes mqStory{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.mq-story-viewer-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:22px 14px 30px;color:#fff;background:linear-gradient(rgba(0,0,0,.6),transparent)}
-.mq-story-viewer-top .social-avatar{width:36px;height:36px;font-size:14px}
-.mq-story-who{display:grid;flex:1;line-height:1.2}
-.mq-story-who small{opacity:.75;font-size:12px}
-.mq-story-close{border:0;background:transparent;color:#fff;font-size:20px;width:40px;height:40px;cursor:pointer}
-.mq-story-caption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 18px 24px;color:#fff;font-size:15px;line-height:1.4;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-
-#social .mq-ig-iconbtn:focus-visible,#social .mq-ig-chip:focus-visible,#social .mq-ig-tab:focus-visible,#social .mq-ig-filter:focus-visible,#social .mq-ig-publish:focus-visible,#social .mq-ig-story:focus-visible{outline:2px solid #0095f6;outline-offset:2px}
-
-@media(max-width:900px){#social .mq-ig-layout{grid-template-columns:minmax(0,600px)}#social .mq-ig-side{display:none}}
-@media(max-width:620px){
-  #social .mq-ig-stories-card,#social .mq-ig-composer,#social .mq-ig-post{border-radius:12px}
-  #social .mq-ig-feed-head{flex-direction:column;align-items:stretch}
-  #social .mq-ig-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
-  #social .mq-ig-media img{max-height:560px}
-}
-@media(prefers-reduced-motion:reduce){#social .mq-ig-burst,#social .mq-ig-like.liked .mq-ig-ico svg{animation:none}.mq-story-progress i{animation-duration:.01s}}
-#social .mq-ig-post-ring .social-avatar,#social .mq-ig-story-avatar,#social .mq-ig-side-me .social-avatar,#social .mq-ig-compose-top .social-avatar,.mq-story-viewer-top .social-avatar{overflow:hidden;border-radius:50%}
-#social .mq-ig-post-ring .social-avatar img,#social .mq-ig-story-avatar img,#social .mq-ig-side-me .social-avatar img,#social .mq-ig-compose-top .social-avatar img,.mq-story-viewer-top .social-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-</style>
-
-<style id="medquiz-lives-stats-v1">
-#socialMain.mq-wide{padding:18px}
-.mq-lv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.mq-lv-head h3{margin:0;font-size:22px;letter-spacing:-.4px}.mq-lv-head p{margin:2px 0 0;font-size:13px;color:var(--mq-muted)}
-.mq-lv-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--mq-line);background:var(--mq-paper);color:var(--mq-ink);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s}.mq-lv-btn:hover{background:var(--mq-bg)}.mq-lv-btn:active{transform:scale(.96)}.mq-lv-btn.primary{background:linear-gradient(110deg,#e0245e,#7b3fe4);border:0;color:#fff}.mq-lv-btn.danger{color:#ff4d5e}.mq-lv-btn.on{background:#22c55e;border-color:#22c55e;color:#fff}
-.mq-lv-search{width:100%;border:1px solid var(--mq-line);border-radius:12px;padding:11px 14px;background:var(--mq-bg);color:var(--mq-ink);margin-bottom:6px}
-.mq-lv-sec{margin-top:18px}.mq-lv-sec h4{margin:0 0 10px;font-size:15px}.mq-lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.mq-lv-empty{font-size:13px;color:var(--mq-muted);margin:6px 0}
-.mq-lv-card{display:grid;gap:9px;padding:15px;border:1px solid var(--mq-line);border-radius:16px;background:var(--mq-paper);animation:mqIn .35s ease both}.mq-lv-card.live{border-color:rgba(224,36,94,.45);box-shadow:0 0 0 3px rgba(224,36,94,.08)}.mq-lv-card h4{margin:0;font-size:16px;line-height:1.3}.mq-lv-desc{margin:0;font-size:13px;color:var(--mq-muted);overflow-wrap:anywhere}
-.mq-lv-card-top{display:flex;gap:6px;flex-wrap:wrap}.mq-lv-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--mq-bg);color:var(--mq-muted)}.mq-lv-badge.live{background:#e0245e;color:#fff;display:inline-flex;align-items:center;gap:6px}.mq-lv-badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:mqPulse 1.2s infinite}.mq-lv-cat{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--mq-line);color:var(--mq-muted)}
-.mq-lv-host{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650}.mq-lv-host .social-avatar{width:30px;height:30px;font-size:12px}.mq-lv-faces{display:flex;align-items:center}.mq-lv-faces .social-avatar{width:28px;height:28px;font-size:11px;margin-right:-8px;border:2px solid var(--mq-paper)}.mq-lv-faces small{margin-left:16px;font-size:12px;color:var(--mq-muted)}
-.mq-lv-link{border:0;background:none;color:var(--mq-muted);font-size:12px;cursor:pointer;text-align:left;padding:0}
-.mq-lv-state{padding:11px 14px;border-radius:12px;background:var(--mq-bg);color:var(--mq-muted);font-size:13px;margin:8px 0}.mq-lv-state.error{background:rgba(255,77,94,.12);color:#ff4d5e}.mq-lv-state.ok{background:rgba(34,197,94,.12);color:#22c55e}
-.mq-room{position:relative;overflow:hidden}.mq-room-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mq-room-title h3{margin:0;font-size:20px}.mq-room-title small{margin-left:auto;color:var(--mq-muted)}
-.mq-room-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:10px}.mq-room-main h4,.mq-chat h4{margin:12px 0 8px;font-size:14px}
-.mq-stage,.mq-aud{display:flex;flex-wrap:wrap;gap:12px}.mq-person{display:grid;justify-items:center;gap:4px;width:84px;border:0;background:none;color:var(--mq-ink);font-size:12px;cursor:pointer}.mq-person .social-avatar{width:60px;height:60px;font-size:20px;outline:3px solid transparent;outline-offset:2px;transition:outline-color .15s}.mq-stage .mq-person .social-avatar{width:72px;height:72px}.mq-person.speaking .social-avatar{outline-color:#22c55e}.mq-person small{font-size:10px;color:var(--mq-muted)}
-.mq-chat{display:flex;flex-direction:column;border:1px solid var(--mq-line);border-radius:16px;padding:12px;background:var(--mq-bg);min-height:320px}.mq-chat h4{margin-top:0}.mq-chat-list{flex:1;max-height:340px;overflow-y:auto;font-size:13px}.mq-chat-list p{margin:4px 0;overflow-wrap:anywhere}.mq-chat-form{display:flex;gap:6px;margin-top:8px}.mq-chat-form input{flex:1;min-width:0;border:1px solid var(--mq-line);border-radius:10px;padding:9px;background:var(--mq-paper);color:var(--mq-ink)}.mq-chat-form button{border:0;border-radius:10px;background:#0095f6;color:#fff;font-weight:700;padding:0 12px}
-.mq-controls{position:sticky;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;padding:10px;border:1px solid var(--mq-line);border-radius:18px;background:var(--mq-paper);box-shadow:0 8px 28px rgba(0,0,0,.16)}.mq-react{border:0;background:var(--mq-bg);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;transition:transform .12s}.mq-react:active{transform:scale(1.3)}
-.mq-fly{position:absolute;bottom:70px;font-size:30px;pointer-events:none;animation:mqFly 1.8s ease-out forwards}@keyframes mqFly{to{transform:translateY(-260px);opacity:0}}@keyframes mqPulse{50%{opacity:.25}}@keyframes mqIn{from{opacity:0;transform:translateY(6px)}}
-.mq-modal{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}.mq-modal-box{width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:18px;background:var(--mq-paper,#fff);color:var(--mq-ink,#111);animation:mqIn .2s ease}.mq-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mq-modal-head h3{margin:0}.mq-modal-x{border:0;background:none;color:inherit;font-size:20px;cursor:pointer}.mq-form{display:grid;gap:11px}.mq-form label{display:grid;gap:5px;font-size:13px;font-weight:650}.mq-form input,.mq-form textarea,.mq-form select{border:1px solid var(--mq-line,#ddd);border-radius:10px;padding:10px;background:var(--mq-bg,#f5f5f5);color:inherit;font:inherit}.mq-actions{display:grid;gap:8px}
-.mq-st-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.mq-st-card{display:grid;gap:2px;padding:14px;border:1px solid var(--mq-line);border-radius:16px;background:var(--mq-paper);animation:mqIn .35s ease both}.mq-st-card small{font-size:12px;color:var(--mq-muted)}.mq-st-card strong{font-size:28px;letter-spacing:-1px}.mq-st-card span{font-size:11px;color:var(--mq-muted)}
-.mq-st-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}.mq-st-chart{padding:14px;border:1px solid var(--mq-line);border-radius:16px;background:var(--mq-paper)}.mq-st-chart h4{margin:0 0 8px;font-size:14px}.mq-st-chart svg{width:100%;height:140px;fill:var(--mq-violet)}.mq-st-chart rect:hover{opacity:.6}
-.mq-st-perf{margin-top:14px;padding:14px;border:1px solid var(--mq-line);border-radius:16px;background:var(--mq-paper)}.mq-st-perf select{border:1px solid var(--mq-line);border-radius:10px;padding:7px;background:var(--mq-bg);color:var(--mq-ink)}.mq-st-post{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--mq-line)}.mq-st-post>div:nth-child(2){flex:1;min-width:0;display:grid}.mq-st-post small{color:var(--mq-muted);font-size:11px}.mq-st-thumb{width:52px;height:52px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--mq-bg);color:var(--mq-muted);font-weight:800}.mq-st-thumb img{width:100%;height:100%;object-fit:cover}.mq-st-nums{display:flex;gap:10px;font-size:12px;white-space:nowrap}
-@media(max-width:760px){.mq-room-grid{grid-template-columns:1fr}.mq-controls{border-radius:16px}}
-@media(prefers-reduced-motion:reduce){.mq-lv-card,.mq-st-card,.mq-fly,.mq-lv-badge.live::before{animation:none}}
-
-
-/* MedQuiz Social — présentation inspirée d’Instagram : fil centré, sans colonne latérale */
-#social .mq-ig-shell{max-width:980px;margin:0 auto;padding:8px 12px 42px}
-#social .mq-ig-layout{display:grid;grid-template-columns:minmax(0, min(100%, 640px));justify-content:center;gap:0}
-#social .mq-ig-main{width:100%;max-width:640px;margin:0 auto}
-#social .mq-ig-side{display:none!important}
-#social .mq-ig-stories-card{border-radius:14px;padding:15px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,20,40,.045)}
-#social .mq-ig-composer{border-radius:14px;padding:15px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,20,40,.045)}
-#social .mq-ig-post{border-radius:14px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,20,40,.055)}
-#social .mq-ig-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
-#social .mq-ig-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
-#social .mq-ig-post-list{display:grid;gap:2px}
-@media(max-width:760px){
-  #social .mq-ig-shell{padding:4px 0 28px}
-  #social .mq-ig-main{max-width:100%}
-  #social .mq-ig-stories-card,#social .mq-ig-composer{border-radius:12px;padding:13px;margin-bottom:10px}
-  #social .mq-ig-post{border-left:0;border-right:0;border-radius:0;margin:0 0 12px;box-shadow:none}
-}
-</style>
-
-<style id="medquiz-balance-v1">
-/* ===== Équilibre téléphone / tablette / PC — couche finale ===== */
-html{font-size:clamp(15px,.35vw + 14px,17px)}
-html body{line-height:1.55;text-rendering:optimizeLegibility}
-html body .section-heading h2{font-size:clamp(1.55rem,2.2vw + 1rem,2.6rem)!important;line-height:1.12!important}
-html body .card,html body .panel,html body .price-card{padding:clamp(16px,2.2vw,28px)!important;border-radius:clamp(14px,1.8vw,22px)!important}
-html body .btn,html body .home-primary,html body .home-secondary{min-height:46px}
-html body .pricing{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:clamp(12px,2vw,22px)!important}
-html body .experience-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:clamp(12px,1.6vw,18px)!important}
-html body .mq-stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important}
-:focus-visible{outline:2px solid var(--mq-violet,#6847f5);outline-offset:2px}
-
-/* PC : contenu centré, jamais étiré */
-@media(min-width:1024px){
-  html body main{padding:0 clamp(28px,4vw,72px) 72px!important}
-  html body main .page,html body main .page.active{width:100%!important;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;padding-top:clamp(36px,4vw,58px)!important}
-  html body .home-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:center!important;gap:clamp(24px,4vw,60px)!important}
-}
-/* Tablette : une colonne pour l'accueil */
-@media(max-width:1023px){html body .home-hero-grid{grid-template-columns:minmax(0,1fr)!important}}
-
-/* Téléphone : barre d'onglets en bas, contenu pleine largeur */
-@media(max-width:640px){
-  html body .mq-sidebar .nav a[href="#cas-cliniques"]{display:flex!important}
-  html body .site-header.mq-sidebar{position:fixed!important;inset:auto 0 0 0!important;width:100%!important;height:auto!important;display:block!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;box-shadow:0 -10px 28px rgba(10,8,30,.28)!important;z-index:1000!important}
-  html body .mq-sidebar .logo,html body .mq-sidebar .mq-brand-note{display:none!important}
-  html body .mq-sidebar .nav{display:flex!important;flex-wrap:nowrap!important;gap:2px!important;padding:0!important;overflow-x:auto!important;scroll-snap-type:x proximity;scrollbar-width:none!important}
-  html body .mq-sidebar .nav a,html body .mq-sidebar .nav a.nav-cta{flex:1 0 64px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;padding:6px 2px!important;margin:0!important;border-radius:12px!important;font-size:0!important;background:transparent!important;color:#b9b6d6!important;scroll-snap-align:center}
-  html body .mq-sidebar .nav a::before{position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;transform:none!important;font-size:20px!important;line-height:1!important}
-  html body .mq-sidebar .nav a::after{position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;transform:none!important;font-size:10.5px!important;font-weight:700!important;line-height:1!important;opacity:1!important}
-  html body .mq-sidebar .nav a.active,html body .mq-sidebar .nav a.nav-cta.active{background:rgba(255,255,255,.12)!important;color:#fff!important}
-  .mq-sidebar .nav a[href="#accueil"]::before{content:"🏠"!important}.mq-sidebar .nav a[href="#accueil"]::after{content:"Accueil"!important}
-  .mq-sidebar .nav a[href="#quiz"]::before{content:"🧠"!important}.mq-sidebar .nav a[href="#quiz"]::after{content:"Quiz"!important}
-  .mq-sidebar .nav a[href="#cas-cliniques"]::before{content:"🩺"!important}.mq-sidebar .nav a[href="#cas-cliniques"]::after{content:"Cas"!important}
-  .mq-sidebar .nav a[href="#parties"]::before{content:"🎮"!important}.mq-sidebar .nav a[href="#parties"]::after{content:"Parties"!important}
-  .mq-sidebar .nav a[href="#classement"]::before{content:"🏆"!important}.mq-sidebar .nav a[href="#classement"]::after{content:"Top"!important}
-  .mq-sidebar .nav a[href="#social"]::before{content:"💬"!important}.mq-sidebar .nav a[href="#social"]::after{content:"Amis"!important}
-  .mq-sidebar .nav a[href="#premium"]::before{content:"⭐"!important}.mq-sidebar .nav a[href="#premium"]::after{content:"Premium"!important}
-  .mq-sidebar .nav a[href="#compte"]::before{content:"👤"!important}.mq-sidebar .nav a[href="#compte"]::after{content:"Compte"!important}
-  /* son + thème : boutons ronds flottants en haut à droite */
-  html body .mq-sidebar .son-btn,html body .mq-sidebar .theme-toggle{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;width:40px!important;height:40px!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#17152c!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 4px 14px rgba(10,8,30,.3)!important;z-index:1001!important}
-  html body .mq-sidebar .son-btn{right:60px!important;left:auto!important}
-  html body .mq-sidebar .theme-toggle{right:12px!important;left:auto!important}
-  html body main{padding:0 14px calc(92px + env(safe-area-inset-bottom,0px))!important}
-  html body .mq-topbar{height:60px!important;padding-right:108px!important;margin-bottom:6px!important}
-  html body main .page,html body main .page.active{padding-top:16px!important;padding-bottom:28px!important}
-  html body .home-stage{display:none!important}
-  html body .home-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
-  html body .home-actions>a{justify-content:center!important;text-align:center}
-  html body .experience-grid{grid-template-columns:1fr!important}
-  html body input,html body select,html body textarea{font-size:16px!important}
-  html body .section-heading{align-items:flex-start!important}
-  html body #mq-install-app{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-  html body:has(#mqQuizFocus.is-open) .site-header.mq-sidebar{display:none!important}
-}
-@media(max-width:360px){html body .mq-sidebar .nav a{flex-basis:58px!important}}
-@media(max-width:640px){
-  html body .mq-notif-trigger{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:108px!important;bottom:auto!important;left:auto!important;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:0!important;display:grid!important;place-items:center!important;background:#17152c!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 4px 14px rgba(10,8,30,.3)!important;z-index:1001!important}
-  html body .mq-notif-trigger::before{content:"🔔";font-size:18px;line-height:1}
-  html body .mq-notif-trigger .mq-notif-badge{position:absolute!important;top:-4px!important;right:-4px!important;margin:0!important;font-size:10px!important;min-width:18px;height:18px}
-  html body .mq-topbar{padding-right:156px!important}
-}
-@media(max-width:640px){
-  html body .mq-sidebar .nav{overflow:hidden!important;scroll-snap-type:none!important;justify-content:stretch!important}
-  html body .mq-sidebar .nav a,html body .mq-sidebar .nav a.nav-cta{flex:1 1 0!important;min-width:0!important;padding:6px 0!important}
-  html body .mq-sidebar .nav a::before{font-size:18px!important}
-  html body .mq-sidebar .nav a::after{font-size:9.5px!important;letter-spacing:-.1px;max-width:100%;overflow:hidden;white-space:nowrap}
-}
-</style>
-
-
-
-<style id="medquiz-quiz-balance-v1">
-/* ===== Quiz : réponses en cartes, bouton Suivant à portée de pouce, 2 colonnes sur PC ===== */
-#mqQuizFocus .quiz-area{counter-reset:qa}
-#mqQuizFocus .quiz-area .quiz-answer{counter-increment:qa;display:flex!important;align-items:center;gap:12px;touch-action:manipulation;transition:transform .12s,border-color .15s,background .15s}
-#mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa,upper-alpha);flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:.82rem;font-weight:800;background:var(--fq-card,#fff);border:1px solid var(--fq-line,#dcd9ec);color:var(--fq-accent,#6847f5)}
-#mqQuizFocus .quiz-area .quiz-answer:active:not(:disabled){transform:scale(.985)}
-#mqQuizFocus .quiz-area .quiz-answer.correct::before{background:#1f9d5c;border-color:#1f9d5c;color:#fff;content:"✓"}
-#mqQuizFocus .quiz-area .quiz-answer.wrong::before{background:#d93a3a;border-color:#d93a3a;color:#fff;content:"✕"}
-/* Bouton « Question suivante » collé en bas de l'écran */
-#mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:100%;min-height:52px;justify-content:center;box-shadow:0 10px 26px rgba(40,30,110,.28);z-index:3}
-@media(max-width:640px){
-  #mqQuizFocus .quiz-area .quiz-answer{min-height:60px!important;margin:0 0 10px!important}
-  #mqQuizFocus .mq-focus-main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
-}
-@media(min-width:1024px){
-  #mqQuizFocus main.mq-focus-main{width:min(1040px,100%)!important;max-width:1040px!important}
-  #mqQuizFocus .quiz-area{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px;align-content:start}
-  #mqQuizFocus .quiz-area>*{grid-column:1/-1}
-  #mqQuizFocus .quiz-area>.quiz-answer{grid-column:auto;margin:0!important;height:100%}
-  #mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa)}
-  #mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:static;width:auto;justify-self:start;min-width:260px}
-}
-</style>
-<style id="medquiz-feedback-v1">
-#mqQuizFocus .quiz-feedback{display:grid;gap:8px;padding:16px 18px!important;line-height:1.6}
-#mqQuizFocus .quiz-feedback p{margin:0}
-#mqQuizFocus .quiz-feedback .fb-verdict{font-size:1.05rem}
-#mqQuizFocus .quiz-feedback .fb-line{font-weight:700}
-#mqQuizFocus .quiz-feedback .fb-mine{font-weight:500;opacity:.8}
-#mqQuizFocus .quiz-feedback .fb-title{margin-top:6px;padding-top:10px;border-top:1px solid var(--fq-line,#dcd9ec);font-weight:800}
-#mqQuizFocus .quiz-feedback .fb-why{font-size:1rem}
-</style>
-<script id="medquiz-quiz-shortcuts-v1">
-/* Raccourcis clavier (PC) : 1–4 / A–D pour répondre, Entrée ou Espace pour continuer */
-document.addEventListener("keydown",function(e){
-  try{
-    var f=document.getElementById("mqQuizFocus");
-    if(!f||!f.classList.contains("is-open"))return;
-    var d=document.getElementById("mqQuitDialog");if(d&&d.classList.contains("is-open"))return;
-    var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
-    var z=document.getElementById("mqQuizZone");if(!z)return;
-    var k=e.key.toLowerCase(),i="1234".indexOf(k);if(i<0)i="abcd".indexOf(k);
-    if(i>=0){var a=z.querySelectorAll(".quiz-answer:not(:disabled)");if(a[i]){e.preventDefault();a[i].click();}return;}
-    if(k==="enter"||k===" "){
-      if(z.querySelector(".quiz-answer:not(:disabled)"))return;
-      var n=z.querySelector(":scope>.btn.btn-primary:last-child");
-      if(n){e.preventDefault();n.click();}
-    }
-  }catch(_){}
-});
-</script>
+            stor
