@@ -1620,7 +1620,20 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
 <div class="panel"><div id="adminListe"><p class="muted">Chargement...</p></div></div>
 <div class="section-heading" style="margin-top:28px"><span class="eyebrow">✦ Banque de questions</span><h2>Propositions de QCM à vérifier</h2><p>Les questions acceptées seront ajoutées à la banque officielle.</p></div>
 <div class="panel"><div id="adminQcmListe"><p class="muted">Chargement des propositions...</p></div></div>
-</section>
+        <div class="section-heading" style="margin-top:32px"><span class="eyebrow gold-text">✦ Import administrateur</span><h2>Ajouter des QCM depuis un document</h2><p>Importe un PDF ou un Word, vérifie chaque question et indique sa bonne réponse avant de l’ajouter à la banque officielle.</p></div>
+        <div class="panel" id="adminImportPanel">
+          <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+            <div class="field"><label for="adminImportAnnee">Année d’étude</label><select id="adminImportAnnee"><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">M1</option><option value="5" selected>M2</option><option value="6">D1</option></select></div>
+            <div class="field"><label for="adminImportTheme">Matière</label><input id="adminImportTheme" type="text" maxlength="100" value="Sémiologie" placeholder="Ex. Sémiologie"></div>
+            <div class="field"><label for="adminImportNiveau">Difficulté</label><select id="adminImportNiveau"><option value="facile">Facile</option><option value="moyen" selected>Moyen</option><option value="difficile">Difficile</option></select></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="adminImportFichier">Document de questions</label><input id="adminImportFichier" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"><p class="muted" style="font-size:.85rem">PDF, Word (.docx) ou images JPG/PNG. Maximum 10 Mo et 100 pages. Les questions doivent être numérotées et les choix commencer par A, B, C et D.</p></div>
+          <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="adminAnalyserImport" type="button">Analyser le document</button><button class="btn btn-secondary" id="adminViderImport" type="button">Effacer</button></div>
+          <p id="adminImportEtat" class="muted" role="status" style="margin-top:12px"></p>
+          <div id="adminImportApercu" style="margin-top:16px"></div>
+          <button class="btn btn-gold hidden" id="adminPublierImport" type="button" style="margin-top:16px">Ajouter les QCM vérifiés à la banque</button>
+        </div>
+      </section>
 <section class="page" id="compte">
 <div class="auth-wrap">
 <div class="panel auth-panel">
@@ -7516,6 +7529,94 @@ function lignesDePage(items) {
         actions.append(approuver, refuser); card.append(commentaire, actions); zone.append(card);
       });
     }
+
+    // ---------- Import PDF/Word réservé à l'administration : publication dans la banque officielle ----------
+    let adminQuestionsImportees = [];
+    const adminImportEtat = document.getElementById("adminImportEtat");
+    const adminImportApercu = document.getElementById("adminImportApercu");
+    const adminPublierImport = document.getElementById("adminPublierImport");
+    const adminImportFichier = document.getElementById("adminImportFichier");
+    function viderApercuAdmin() {
+      adminQuestionsImportees = [];
+      adminImportApercu.replaceChildren();
+      adminPublierImport.classList.add("hidden");
+      adminImportEtat.textContent = "";
+    }
+    function afficherApercuAdmin(questions) {
+      viderApercuAdmin();
+      adminQuestionsImportees = questions;
+      const qcm = questions.filter(q => q.type === "qcm" && q.choix?.length === 4 && q.choix.every(c => String(c || "").trim()));
+      const ouvertes = questions.length - qcm.length;
+      if (!qcm.length) { adminImportEtat.textContent = "Aucun QCM complet détecté. Vérifie le format du document : question numérotée puis choix A, B, C et D."; return; }
+      adminQuestionsImportees = qcm;
+      adminImportEtat.textContent = `${qcm.length} QCM détecté(s). ${ouvertes ? ouvertes + " question(s) incomplète(s) ou ouverte(s) ignorée(s). " : ""}Vérifie les énoncés, les quatre choix et coche la bonne réponse pour chaque question.`;
+      qcm.forEach((q, index) => {
+        const card = el("article", "history-item");
+        card.style.cssText = "display:block;padding:15px;margin:12px 0;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:12px";
+        const titre = el("strong", "", `Question ${index + 1}`);
+        const enonce = el("textarea"); enonce.value = q.question; enonce.rows = 2; enonce.maxLength = 1000; enonce.style.cssText = "width:100%;margin:10px 0;padding:10px;border-radius:9px"; enonce.dataset.role = "question";
+        card.append(titre, enonce);
+        q.choix.forEach((choix, i) => {
+          const ligne = el("label"); ligne.style.cssText = "display:flex;align-items:center;gap:9px;margin:8px 0";
+          const radio = el("input"); radio.type = "radio"; radio.name = `admin-bonne-${index}`; radio.value = String(i); radio.checked = i === 0;
+          const champ = el("input"); champ.type = "text"; champ.value = choix; champ.maxLength = 500; champ.style.cssText = "flex:1;min-width:0;padding:9px;border-radius:8px"; champ.dataset.role = "choix";
+          ligne.append(radio, el("strong", "", "ABCD"[i] + "."), champ); card.append(ligne);
+        });
+        const aide = el("p", "muted", "Coche le rond correspondant à la bonne réponse. La première proposition est cochée par défaut : vérifie-la impérativement."); aide.style.fontSize = ".82rem"; card.append(aide);
+        adminImportApercu.append(card);
+      });
+      adminPublierImport.classList.remove("hidden");
+    }
+    document.getElementById("adminAnalyserImport")?.addEventListener("click", async () => {
+      const fichier = adminImportFichier.files?.[0];
+      if (!fichier) { adminImportEtat.textContent = "Choisis d’abord un fichier PDF ou Word."; return; }
+      viderApercuAdmin();
+      const bouton = document.getElementById("adminAnalyserImport"); bouton.disabled = true;
+      try {
+        if (fichier.size > IMPORT_TAILLE_MAX) throw new ErreurImport("Le fichier dépasse 10 Mo.");
+        const type = await typeReel(fichier);
+        if (!type) throw new ErreurImport("Format non reconnu. Utilise un PDF, un Word .docx, une image JPG ou PNG.");
+        adminImportEtat.textContent = "Lecture du document en cours…";
+        let texte;
+        if (type === "docx") texte = await lireWord(fichier);
+        else if (type === "pdf") texte = await lirePdf(fichier);
+        else texte = await lireImages([fichier]);
+        const analyse = analyserQuestions(texte);
+        if (!analyse.questions.length) throw new ErreurImport("Aucune question reconnue. Vérifie la numérotation et les propositions A, B, C et D.");
+        afficherApercuAdmin(analyse.questions);
+      } catch (e) {
+        adminImportEtat.textContent = e.message === "__annule__" ? "Import annulé." : "Lecture impossible : " + (e.message || e);
+      } finally { bouton.disabled = false; }
+    });
+    document.getElementById("adminViderImport")?.addEventListener("click", () => { viderApercuAdmin(); adminImportFichier.value = ""; });
+    adminPublierImport?.addEventListener("click", async () => {
+      const annee = Number(document.getElementById("adminImportAnnee").value);
+      const theme = document.getElementById("adminImportTheme").value.trim();
+      const niveau = document.getElementById("adminImportNiveau").value;
+      if (!theme) { adminImportEtat.textContent = "Indique la matière avant de publier."; return; }
+      const cartes = [...adminImportApercu.querySelectorAll("article")];
+      const questions = [];
+      for (const [i, card] of cartes.entries()) {
+        const question = card.querySelector('[data-role="question"]').value.trim();
+        const choix = [...card.querySelectorAll('[data-role="choix"]')].map(x => x.value.trim());
+        const bonne = card.querySelector('input[type="radio"]:checked');
+        if (question.length < 3 || choix.length !== 4 || choix.some(x => !x) || !bonne) {
+          adminImportEtat.textContent = `La question ${i + 1} est incomplète. Complète l’énoncé et les quatre choix, puis coche la bonne réponse.`; return;
+        }
+        questions.push({ question, choix, bonne_reponse: choix[Number(bonne.value)], explication: null });
+      }
+      if (!questions.length) return;
+      if (!confirm(`Ajouter ${questions.length} QCM dans la banque officielle pour ${theme}, année ${annee} ?`)) return;
+      adminPublierImport.disabled = true; adminImportEtat.textContent = "Enregistrement des QCM…";
+      try {
+        const { data, error } = await supabase.rpc("admin_add_qcm_batch", { p_annee_etude: annee, p_theme: theme, p_niveau: niveau, p_questions: questions });
+        if (error) throw error;
+        adminImportEtat.textContent = `Succès : ${data} QCM ajouté(s) à la banque officielle.`;
+        adminImportApercu.replaceChildren(); adminQuestionsImportees = []; adminPublierImport.classList.add("hidden"); adminImportFichier.value = "";
+      } catch (e) {
+        adminImportEtat.textContent = "Publication impossible : " + (e.message || e) + ". Vérifie que le correctif SQL d’import administrateur a bien été exécuté et que ton compte est administrateur.";
+      } finally { adminPublierImport.disabled = false; }
+    });
 
     window.MQ = { boutonCarte, supabase, el, $, afficherPage, lancerQuiz, melangerChoix,
       getUser: () => utilisateurActuel, getPremium: () => premium, getQuestions: () => questionsMedQuiz,
