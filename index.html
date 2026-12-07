@@ -1811,6 +1811,7 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
     let compteurQuiz = 0;
     let utilisateurActuel = null;
+    let anneeEtudeActuelle = null;
     let pseudoActuel = "Un ami";
 
     function afficherPage(id) {
@@ -2036,7 +2037,8 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       if (data.session && data.user) {
         message.textContent = "Compte créé avec succès !";
         utilisateurActuel = data.user;
-        afficherPage("member");
+        window.location.reload();
+        return;
       } else {
         message.textContent = "Compte créé ! Nous venons de t’envoyer un e-mail de confirmation. Clique sur le lien reçu pour activer ton compte MedQuiz, puis connecte-toi.";
         afficherRenvoiConfirmation(email);
@@ -2067,7 +2069,8 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       $("loginForm").reset();
       if (data.user) {
         utilisateurActuel = data.user;
-        afficherPage("member");
+        window.location.reload();
+        return;
       }
     });
 
@@ -2076,14 +2079,16 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       utilisateurActuel = user;
       const { data: profil, error } = await supabase
         .from("profiles")
-        .select("pseudonyme, points, avatar_url")
+        .select("pseudonyme, points, avatar_url, annee_etude")
         .eq("id", user.id)
         .maybeSingle();
 
       if (error) console.error("Erreur profil :", error.message);
+      const anneeProfil = Number(profil?.annee_etude);
+      anneeEtudeActuelle = Number.isInteger(anneeProfil) && anneeProfil >= 1 && anneeProfil <= 6 ? anneeProfil : null;
       const pseudo = profil?.pseudonyme || user.user_metadata?.pseudonyme || user.email || "Joueur";
       pseudoActuel = pseudo;
-      $("welcome").textContent = `Bonjour ${pseudo} !`;
+      $("welcome").textContent = anneeEtudeActuelle ? `Bonjour ${pseudo} ! · ${["", "L1", "L2", "L3", "M1", "M2", "D1"][anneeEtudeActuelle]}` : `Bonjour ${pseudo} ! Ton année d’étude doit être renseignée par l’administration pour accéder aux QCM médicaux.`;
       $("profilePseudo").textContent = pseudo;
       $("profileAvatarName").textContent = pseudo;
       $("profilePoints").textContent = profil?.points ?? 0;
@@ -2530,9 +2535,7 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
         return;
       }
       utilisateurActuel = null;
-      $("profilePseudo").textContent = "—";
-      $("profilePoints").textContent = "0";
-      afficherPage("accueil");
+      window.location.reload();
     });
 
     const questionsMedQuiz = [
@@ -5146,10 +5149,26 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
     let premium = { actif: false, plan: null, fin: null }, historiqueCache = [];
     function majOptionsNombre() {
       const cat = $("categorieQuiz").value, niv = $("niveauQuiz").value;
-      const anneeSelect = $("anneeQuiz"), annee = anneeSelect ? anneeSelect.value : "";
+      const anneeSelect = $("anneeQuiz");
       const champAnnee = $("anneeQuizField");
       if (champAnnee) champAnnee.style.display = cat === "medecine" ? "" : "none";
-      const base = questionsMedQuiz.filter(q => q.categorie === cat && q.niveau === niv && (!annee || cat !== "medecine" || (q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]) === Number(annee)));
+      const anneeAvant = anneeSelect ? anneeSelect.value : "";
+      if (anneeSelect) {
+        const choixAnnees = [new Option("Toutes mes années accessibles", "")];
+        for (let a = 1; a <= (anneeEtudeActuelle || 0); a++) {
+          const noms = ["", "L1", "L2", "L3", "M1", "M2", "D1"];
+          choixAnnees.push(new Option(`${noms[a]} — ${["", "Licence 1", "Licence 2", "Licence 3", "Master 1", "Master 2", "Doctorat 1"][a]}`, String(a)));
+        }
+        anneeSelect.replaceChildren(...choixAnnees);
+        anneeSelect.value = anneeAvant && Number(anneeAvant) <= (anneeEtudeActuelle || 0) ? anneeAvant : "";
+      }
+      const annee = anneeSelect ? anneeSelect.value : "";
+      const base = questionsMedQuiz.filter(q => {
+        if (q.categorie !== cat || q.niveau !== niv) return false;
+        if (cat !== "medecine") return true;
+        const anneeQcm = Number(q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]);
+        return !!anneeEtudeActuelle && Number.isInteger(anneeQcm) && anneeQcm >= 1 && anneeQcm <= anneeEtudeActuelle && (!annee || anneeQcm === Number(annee));
+      });
       const selTheme = $("themeQuiz"), ancienTheme = selTheme.value;
       const matieresDisponibles = annee && cat === "medecine" ? window.PROGRAMME_MEDQUIZ[annee] || [] : [...new Set(base.map(window.matiereMedQuiz))].sort((a,b)=>a.localeCompare(b,"fr"));
       const optionsMatieres = matieresDisponibles.map(m => {
@@ -5176,6 +5195,14 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
           select.append(opt);
         });
         select.value = valeurs.map(String).includes(ancien) ? ancien : String(valeurs[0]);
+      }
+      const anneeManquante = cat === "medecine" && !anneeEtudeActuelle;
+      $("demarrerQuiz").disabled = anneeManquante;
+      if (anneeManquante) {
+        $("zoneQuiz").replaceChildren(
+          el("h3", "", "Année d’étude requise 🔒"),
+          el("p", "muted", utilisateurActuel ? "Ton année d’étude n’est pas enregistrée dans ton profil. Contacte l’administration pour la faire renseigner." : "Connecte-toi avec ton compte étudiant pour accéder aux QCM médicaux.")
+        );
       }
     }
     $("themeQuiz").addEventListener("change", majOptionsNombre);
@@ -5241,7 +5268,12 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
     }
     const filtrer = (c, n, t) => {
       const annee = $("anneeQuiz")?.value || "";
-      return questionsMedQuiz.filter(q => q.categorie === c && q.niveau === n && (!annee || c !== "medecine" || (q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]) === Number(annee)) && (!t || window.matiereMedQuiz(q) === t));
+      return questionsMedQuiz.filter(q => {
+        if (q.categorie !== c || q.niveau !== n || (t && window.matiereMedQuiz(q) !== t)) return false;
+        if (c !== "medecine") return true;
+        const anneeQcm = Number(q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]);
+        return !!anneeEtudeActuelle && Number.isInteger(anneeQcm) && anneeQcm >= 1 && anneeQcm <= anneeEtudeActuelle && (!annee || anneeQcm === Number(annee));
+      });
     };
     const cleDefi = () => "medquiz_defi_" + new Date().toISOString().slice(0, 10);
     const lireLocal = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -7719,6 +7751,19 @@ function lignesDePage(items) {
     if (sessionData.session?.user) {
       utilisateurActuel = sessionData.session.user;
       $("accountNav").textContent = "Mon profil";
+      const { data: profilAnnee, error: erreurAnnee } = await supabase
+        .from("profiles").select("annee_etude").eq("id", utilisateurActuel.id).maybeSingle();
+      const anneeProfil = Number(profilAnnee?.annee_etude);
+      anneeEtudeActuelle = !erreurAnnee && Number.isInteger(anneeProfil) && anneeProfil >= 1 && anneeProfil <= 6 ? anneeProfil : null;
+      if (erreurAnnee) console.error("Impossible de lire l’année d’étude du profil :", erreurAnnee.message);
+    }
+    // Les modes secondaires utilisent aussi cette banque : on retire donc ici toute question médicale
+    // sans année connue, au-dessus de l’année du joueur, ou si le joueur n’a pas de profil/année valide.
+    for (let i = questionsMedQuiz.length - 1; i >= 0; i--) {
+      const q = questionsMedQuiz[i];
+      if (q.categorie !== "medecine") continue;
+      const anneeQcm = Number(q.anneeMedQuiz ?? window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)]);
+      if (!anneeEtudeActuelle || !Number.isInteger(anneeQcm) || anneeQcm < 1 || anneeQcm > anneeEtudeActuelle) questionsMedQuiz.splice(i, 1);
     }
     await chargerBanqueOfficielle();
     majOptionsNombre();
@@ -8796,96 +8841,4 @@ html body .mq-stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,1
   html body .mq-sidebar .nav a,html body .mq-sidebar .nav a.nav-cta{flex:1 0 64px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;padding:6px 2px!important;margin:0!important;border-radius:12px!important;font-size:0!important;background:transparent!important;color:#b9b6d6!important;scroll-snap-align:center}
   html body .mq-sidebar .nav a::before{position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;transform:none!important;font-size:20px!important;line-height:1!important}
   html body .mq-sidebar .nav a::after{position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;transform:none!important;font-size:10.5px!important;font-weight:700!important;line-height:1!important;opacity:1!important}
-  html body .mq-sidebar .nav a.active,html body .mq-sidebar .nav a.nav-cta.active{background:rgba(255,255,255,.12)!important;color:#fff!important}
-  .mq-sidebar .nav a[href="#accueil"]::before{content:"🏠"!important}.mq-sidebar .nav a[href="#accueil"]::after{content:"Accueil"!important}
-  .mq-sidebar .nav a[href="#quiz"]::before{content:"🧠"!important}.mq-sidebar .nav a[href="#quiz"]::after{content:"Quiz"!important}
-  .mq-sidebar .nav a[href="#cas-cliniques"]::before{content:"🩺"!important}.mq-sidebar .nav a[href="#cas-cliniques"]::after{content:"Cas"!important}
-  .mq-sidebar .nav a[href="#parties"]::before{content:"🎮"!important}.mq-sidebar .nav a[href="#parties"]::after{content:"Parties"!important}
-  .mq-sidebar .nav a[href="#classement"]::before{content:"🏆"!important}.mq-sidebar .nav a[href="#classement"]::after{content:"Top"!important}
-  .mq-sidebar .nav a[href="#social"]::before{content:"💬"!important}.mq-sidebar .nav a[href="#social"]::after{content:"Amis"!important}
-  .mq-sidebar .nav a[href="#premium"]::before{content:"⭐"!important}.mq-sidebar .nav a[href="#premium"]::after{content:"Premium"!important}
-  .mq-sidebar .nav a[href="#compte"]::before{content:"👤"!important}.mq-sidebar .nav a[href="#compte"]::after{content:"Compte"!important}
-  /* son + thème : boutons ronds flottants en haut à droite */
-  html body .mq-sidebar .son-btn,html body .mq-sidebar .theme-toggle{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;width:40px!important;height:40px!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#17152c!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 4px 14px rgba(10,8,30,.3)!important;z-index:1001!important}
-  html body .mq-sidebar .son-btn{right:60px!important;left:auto!important}
-  html body .mq-sidebar .theme-toggle{right:12px!important;left:auto!important}
-  html body main{padding:0 14px calc(92px + env(safe-area-inset-bottom,0px))!important}
-  html body .mq-topbar{height:60px!important;padding-right:108px!important;margin-bottom:6px!important}
-  html body main .page,html body main .page.active{padding-top:16px!important;padding-bottom:28px!important}
-  html body .home-stage{display:none!important}
-  html body .home-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
-  html body .home-actions>a{justify-content:center!important;text-align:center}
-  html body .experience-grid{grid-template-columns:1fr!important}
-  html body input,html body select,html body textarea{font-size:16px!important}
-  html body .section-heading{align-items:flex-start!important}
-  html body #mq-install-app{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-  html body:has(#mqQuizFocus.is-open) .site-header.mq-sidebar{display:none!important}
-}
-@media(max-width:360px){html body .mq-sidebar .nav a{flex-basis:58px!important}}
-@media(max-width:640px){
-  html body .mq-notif-trigger{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:108px!important;bottom:auto!important;left:auto!important;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:0!important;display:grid!important;place-items:center!important;background:#17152c!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 4px 14px rgba(10,8,30,.3)!important;z-index:1001!important}
-  html body .mq-notif-trigger::before{content:"🔔";font-size:18px;line-height:1}
-  html body .mq-notif-trigger .mq-notif-badge{position:absolute!important;top:-4px!important;right:-4px!important;margin:0!important;font-size:10px!important;min-width:18px;height:18px}
-  html body .mq-topbar{padding-right:156px!important}
-}
-@media(max-width:640px){
-  html body .mq-sidebar .nav{overflow:hidden!important;scroll-snap-type:none!important;justify-content:stretch!important}
-  html body .mq-sidebar .nav a,html body .mq-sidebar .nav a.nav-cta{flex:1 1 0!important;min-width:0!important;padding:6px 0!important}
-  html body .mq-sidebar .nav a::before{font-size:18px!important}
-  html body .mq-sidebar .nav a::after{font-size:9.5px!important;letter-spacing:-.1px;max-width:100%;overflow:hidden;white-space:nowrap}
-}
-</style>
-
-
-
-<style id="medquiz-quiz-balance-v1">
-/* ===== Quiz : réponses en cartes, bouton Suivant à portée de pouce, 2 colonnes sur PC ===== */
-#mqQuizFocus .quiz-area{counter-reset:qa}
-#mqQuizFocus .quiz-area .quiz-answer{counter-increment:qa;display:flex!important;align-items:center;gap:12px;touch-action:manipulation;transition:transform .12s,border-color .15s,background .15s}
-#mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa,upper-alpha);flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:.82rem;font-weight:800;background:var(--fq-card,#fff);border:1px solid var(--fq-line,#dcd9ec);color:var(--fq-accent,#6847f5)}
-#mqQuizFocus .quiz-area .quiz-answer:active:not(:disabled){transform:scale(.985)}
-#mqQuizFocus .quiz-area .quiz-answer.correct::before{background:#1f9d5c;border-color:#1f9d5c;color:#fff;content:"✓"}
-#mqQuizFocus .quiz-area .quiz-answer.wrong::before{background:#d93a3a;border-color:#d93a3a;color:#fff;content:"✕"}
-/* Bouton « Question suivante » collé en bas de l'écran */
-#mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:100%;min-height:52px;justify-content:center;box-shadow:0 10px 26px rgba(40,30,110,.28);z-index:3}
-@media(max-width:640px){
-  #mqQuizFocus .quiz-area .quiz-answer{min-height:60px!important;margin:0 0 10px!important}
-  #mqQuizFocus .mq-focus-main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
-}
-@media(min-width:1024px){
-  #mqQuizFocus main.mq-focus-main{width:min(1040px,100%)!important;max-width:1040px!important}
-  #mqQuizFocus .quiz-area{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px;align-content:start}
-  #mqQuizFocus .quiz-area>*{grid-column:1/-1}
-  #mqQuizFocus .quiz-area>.quiz-answer{grid-column:auto;margin:0!important;height:100%}
-  #mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa)}
-  #mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:static;width:auto;justify-self:start;min-width:260px}
-}
-</style>
-<style id="medquiz-feedback-v1">
-#mqQuizFocus .quiz-feedback{display:grid;gap:8px;padding:16px 18px!important;line-height:1.6}
-#mqQuizFocus .quiz-feedback p{margin:0}
-#mqQuizFocus .quiz-feedback .fb-verdict{font-size:1.05rem}
-#mqQuizFocus .quiz-feedback .fb-line{font-weight:700}
-#mqQuizFocus .quiz-feedback .fb-mine{font-weight:500;opacity:.8}
-#mqQuizFocus .quiz-feedback .fb-title{margin-top:6px;padding-top:10px;border-top:1px solid var(--fq-line,#dcd9ec);font-weight:800}
-#mqQuizFocus .quiz-feedback .fb-why{font-size:1rem}
-</style>
-<script id="medquiz-quiz-shortcuts-v1">
-/* Raccourcis clavier (PC) : 1–4 / A–D pour répondre, Entrée ou Espace pour continuer */
-document.addEventListener("keydown",function(e){
-  try{
-    var f=document.getElementById("mqQuizFocus");
-    if(!f||!f.classList.contains("is-open"))return;
-    var d=document.getElementById("mqQuitDialog");if(d&&d.classList.contains("is-open"))return;
-    var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
-    var z=document.getElementById("mqQuizZone");if(!z)return;
-    var k=e.key.toLowerCase(),i="1234".indexOf(k);if(i<0)i="abcd".indexOf(k);
-    if(i>=0){var a=z.querySelectorAll(".quiz-answer:not(:disabled)");if(a[i]){e.preventDefault();a[i].click();}return;}
-    if(k==="enter"||k===" "){
-      if(z.querySelector(".quiz-answer:not(:disabled)"))return;
-      var n=z.querySelector(":scope>.btn.btn-primary:last-child");
-      if(n){e.preventDefault();n.click();}
-    }
-  }catch(_){}
-});
-</script>
+  html body .mq-sidebar .nav a.active,html body .mq-sidebar .nav a.nav-cta.active{background:rgba(2
