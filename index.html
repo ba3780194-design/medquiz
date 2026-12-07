@@ -1373,14 +1373,12 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
 <label for="anneeQuiz">Année d’études</label>
 <select id="anneeQuiz">
 <option value="">Toutes les années</option>
-<option value="1">1re année — Licence 1</option>
-<option value="2">2e année — Licence 2</option>
-<option value="3">3e année — Licence 3</option>
-<option value="4">4e année — Master 1</option>
-<option value="5">5e année — Master 2</option>
-<option value="6">6e année — Doctorat 1</option>
-<option value="7">7e année — Doctorat 2</option>
-<option value="8">8e année — Doctorat 3</option>
+<option value="1">L1 — Licence 1</option>
+<option value="2">L2 — Licence 2</option>
+<option value="3">L3 — Licence 3</option>
+<option value="4">M1 — Master 1</option>
+<option value="5">M2 — Master 2</option>
+<option value="6">D1 — Doctorat 1</option>
 </select>
 </div>
 <div class="field">
@@ -5103,55 +5101,23 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
 
           questionsMedQuiz.forEach(q => { if (!q.theme) q.theme = q.categorie === "medecine" ? "Médecine générale" : "Autres"; });
 
-          // Programme des 8 années de médecine UFR 2S/UASZ. Les matières sont
-          // des choix directs : aucun sous-thème ni chapitre n'est créé.
+          // Programme de médecine UFR 2S/UASZ : six années L1 à D1.
+          // Chaque discipline est une matière indépendante, sans regroupement ni sous-thème.
           window.PROGRAMME_MEDQUIZ = {
-            1: ["Anatomie", "Biologie cellulaire-Génétique", "Mathématiques-Statistiques-Informatique", "Anglais", "Physique-Biophysique", "Chimie-Biochimie", "Histologie-Embryologie", "Physiologie"],
-            2: ["Biochimie-Biologie moléculaire", "Anatomie", "Biophysique", "Sciences humaines et sociales", "Informatique-Anglais", "Physiologie", "Histologie-Embryologie", "Soins infirmiers-Secourisme", "Sémiologie"],
-            3: ["Bactériologie-Virologie", "Pharmacologie-Botanique", "Hématologie biologique-Immunologie-Biochimie clinique", "Sémiologie médicale", "Anatomie pathologique générale", "Parasitologie-Mycologie", "Sémiologie chirurgicale", "Anglais"],
-            4: ["Cardiologie-Pneumologie", "Hépato-Gastro-Entérologie-Chirurgie digestive", "Rhumatologie-Traumatologie-Orthopédie", "Anglais", "Maladies infectieuses", "Urgences et réanimation", "Hématologie clinique-Maladies de système", "Oncologie"],
-            5: ["Gynécologie-obstétrique", "Neurologie-Neurochirurgie-Psychiatrie", "Dermatologie-Vénérologie", "Imagerie médicale", "Pédiatrie", "Endocrinologie-Métabolisme-Nutrition", "Urologie-Néphrologie", "Anglais"],
-            6: ["Médecine légale-Déontologie-Éthique", "Médecine du travail-Toxicologie", "Santé publique-Santé communautaire-Économie de la santé", "Synthèse clinique et thérapeutique", "Anglais-Communication scientifique et médicale", "Ophtalmologie-ORL-Stomatologie", "Gériatrie-Gérontologie", "Méthodologie de la recherche", "Management des services de santé-Entrepreneuriat", "Stages"],
-            7: ["Stage hospitalier : Médecine interne et spécialités", "Stage hospitalier : Chirurgie générale et spécialités", "Stage hospitalier : Gynécologie-obstétrique", "Stage hospitalier : Pédiatrie et puériculture"],
-            8: ["Stage extrahospitalier", "Thèse : rédaction et soutenance"]
+            1: ["Anatomie", "Biologie cellulaire", "Génétique", "Mathématiques", "Statistiques", "Informatique", "Anglais", "Physique", "Biophysique", "Chimie", "Biochimie", "Histologie", "Embryologie", "Physiologie"],
+            2: ["Biochimie", "Biologie moléculaire", "Anatomie", "Biophysique", "Sciences humaines et sociales", "Informatique", "Anglais", "Physiologie", "Histologie", "Embryologie", "Soins infirmiers", "Secourisme", "Sémiologie"],
+            3: ["Bactériologie", "Virologie", "Pharmacologie", "Botanique", "Hématologie biologique", "Immunologie", "Biochimie clinique", "Sémiologie médicale", "Anatomie pathologique générale", "Parasitologie", "Mycologie", "Sémiologie chirurgicale", "Anglais"],
+            4: ["Cardiologie", "Pneumologie", "Hépato-Gastro-Entérologie", "Chirurgie digestive", "Rhumatologie", "Traumatologie", "Orthopédie", "Anglais", "Maladies infectieuses", "Urgences et réanimation", "Hématologie clinique", "Maladies de système", "Oncologie"],
+            5: ["Gynécologie-obstétrique", "Neurologie", "Neurochirurgie", "Psychiatrie", "Dermatologie", "Vénérologie", "Imagerie médicale", "Pédiatrie", "Endocrinologie", "Métabolisme", "Nutrition", "Urologie", "Néphrologie", "Anglais"],
+            6: ["Médecine légale", "Déontologie", "Éthique", "Médecine du travail", "Toxicologie", "Santé publique", "Santé communautaire", "Économie de la santé", "Synthèse clinique et thérapeutique", "Anglais", "Communication scientifique et médicale", "Ophtalmologie", "ORL", "Stomatologie", "Gériatrie", "Gérontologie", "Méthodologie de la recherche", "Management des services de santé", "Entrepreneuriat", "Stages"]
           };
-          window.MATIERE_CANONIQUE = {
-            "Cardiologie": "Cardiologie-Pneumologie", "Pneumologie": "Cardiologie-Pneumologie",
-            "Gastro-entérologie": "Hépato-Gastro-Entérologie-Chirurgie digestive",
-            "Orthopédie-traumatologie": "Rhumatologie-Traumatologie-Orthopédie",
-            "Infectiologie": "Maladies infectieuses",
-            "Hématologie": "Hématologie clinique-Maladies de système",
-            "Urgences": "Urgences et réanimation",
-            "Pharmacologie": "Pharmacologie-Botanique",
-            "Neuromed": "Neurologie-Neurochirurgie-Psychiatrie",
-            "Neurologie": "Neurologie-Neurochirurgie-Psychiatrie",
-            "Psychiatrie": "Neurologie-Neurochirurgie-Psychiatrie",
-            "Dermatologie": "Dermatologie-Vénérologie",
-            "Endocrinologie": "Endocrinologie-Métabolisme-Nutrition",
-            "Pédiatrie": "Pédiatrie",
-            "Néphrologie-Urologie": "Urologie-Néphrologie",
-            "Gynécologie-obstétrique": "Gynécologie-obstétrique",
-            "Ophtalmologie-ORL": "Ophtalmologie-ORL-Stomatologie",
-            "Santé publique": "Santé publique-Santé communautaire-Économie de la santé",
-            "Chirurgie": "Stage hospitalier : Chirurgie générale et spécialités"
-          };
+          // Seuls les anciens alias non ambigus sont normalisés. Les anciennes matières
+          // regroupées restent identifiables comme telles : on ne devine jamais leur discipline.
+          window.MATIERE_CANONIQUE = { "Neuromed": "Neurologie" };
           window.matiereMedQuiz = q => window.MATIERE_CANONIQUE[q?.theme] || q?.theme || "Autres";
-          // Chaque matière du programme reçoit son année, y compris celles
-          // pour lesquelles le site n'a pas encore de QCM : les futurs imports
-          // seront ainsi classés automatiquement avec le nom exact de la matière.
-          window.ANNEE_PAR_THEME_EXISTANT = Object.fromEntries(
-            Object.entries(window.PROGRAMME_MEDQUIZ).flatMap(([annee, matieres]) => matieres.map(m => [m, Number(annee)]))
-          );
-          Object.assign(window.ANNEE_PAR_THEME_EXISTANT, {
-            "Cardiologie-Pneumologie": 4, "Hépato-Gastro-Entérologie-Chirurgie digestive": 4,
-            "Rhumatologie-Traumatologie-Orthopédie": 4, "Maladies infectieuses": 4,
-            "Hématologie clinique-Maladies de système": 4, "Urgences et réanimation": 4,
-            "Pharmacologie-Botanique": 3, "Neurologie-Neurochirurgie-Psychiatrie": 5,
-            "Dermatologie-Vénérologie": 5, "Endocrinologie-Métabolisme-Nutrition": 5,
-            "Pédiatrie": 5, "Urologie-Néphrologie": 5, "Gynécologie-obstétrique": 5,
-            "Ophtalmologie-ORL-Stomatologie": 6,
-            "Santé publique-Santé communautaire-Économie de la santé": 6,
-            "Stage hospitalier : Chirurgie générale et spécialités": 7
+          window.ANNEE_PAR_THEME_EXISTANT = {};
+          Object.entries(window.PROGRAMME_MEDQUIZ).forEach(([annee, matieres]) => {
+            matieres.forEach(m => { if (!window.ANNEE_PAR_THEME_EXISTANT[m]) window.ANNEE_PAR_THEME_EXISTANT[m] = Number(annee); });
           });
           questionsMedQuiz.forEach(q => { q.anneeMedQuiz = window.ANNEE_PAR_THEME_EXISTANT[window.matiereMedQuiz(q)] || null; });
     })();
@@ -5528,7 +5494,7 @@ d|Quelle intervention est une solution ultime de l'IC ?|La transplantation cardi
         suivant.type = "button";
         suivant.style.marginTop = "14px";
         suivant.addEventListener("click", () => { index = finSurvie ? selection.length : index + 1; afficherQuestion(); });
-        const expl = premium.actif ? q.explication : String(q.explication).split(/(?<=[.!?])\s/)[0] + " 🔒 Explication complète avec Premium.";
+        const expl = String(q.explication || "Aucune explication pédagogique n’a été fournie pour cette question.");
         const fb = el("div", "quiz-feedback");
         fb.append(el("strong", "fb-verdict", correct ? "✅ Bonne réponse !" + detail : choix === null ? "⏱ Temps écoulé !" : "❌ Ce n'est pas la bonne réponse." + detail));
         if (!correct) fb.append(el("p", "fb-line", "👉 La bonne réponse : " + q.reponse));
@@ -5822,6 +5788,10 @@ function analyserQuestions(texte) {
   const RE_QSEUL = /^(?:question|quest\.?|q)\s*(\d{1,3})\s*[.):\-–—]?\s*$/i;
   const RE_OPT = /^\(?([A-Da-d])\s*[.):\-–—,;]\s*(\S.*)$/;
   const RE_EXTRA = /^\(?[E-He-h]\s*[.):\-–—]\s*\S/;
+  const RE_REP_VALEUR = /^(?:(?:la\s+)?(?:bonne\s+)?r[ée]ponse(?:s)?(?:\s+(?:correcte?|juste))?\s*(?:(?:est|:|：|\-|–|—)\s*)|(?:bonne\s+)?r[ée]ponse\s+est\s+)([A-D])(?:\b|[.)\s]|$)/i;
+  // Reconnaît les trois rubriques du format PDF MedQuiz, y compris les titres longs.
+  const RE_EXPLICATION = /^(?:(?:explication(?:s)?|justification(?:s)?(?:\s+de\s+la\s+bonne\s+réponse)?|à\s+retenir|pourquoi(?:\s+les\s+autres\s+(?:propositions|réponses)\s+sont\s+fausses?)?)\s*[:：\-–—]\s*)(.*)$/i;
+  const RE_REP_NUMEROTEE = /^(?:question\s*)?(\d{1,3})\s*[-:.)=]\s*([A-D])(?:\b|[.)\s]|$)/i;
   const RE_REP = /^(?:r[ée]ponses?|bonnes?\s+r[ée]ponses?|corrig[ée]s?|correction|solutions?|justifications?|explications?|commentaires?|remarques?|r[ée]p|answers?)\s*(?:[:：\-–—]|$)/i;
   const RE_FIN = /^(?:corrig[ée]s?|correction|solutions?|bar[èe]me|cl[ée]s? de correction)(?:\s+(?:du|des|de la|de l')?\s*\w+){0,3}\s*:?$/i;
   const RE_CLE = /^(?:(?:question\s*)?\d{1,3}\s*[-:.)=]?\s*[A-Da-d](?:\s*[,/]\s*[A-Da-d])*\s*[;,.]?\s*)+$/i;
@@ -5840,7 +5810,7 @@ function analyserQuestions(texte) {
     if (c.extra) avert.push("Plus de 4 propositions : seules A à D ont été gardées.");
     if (n >= 2) {
       if (n < 4) avert.push(`Il manque ${4 - n} proposition(s) : complète-les.`);
-      res.questions.push({ type: "qcm", question: q, choix: ["A", "B", "C", "D"].map(k => c.opts[k] || ""), avert });
+      res.questions.push({ type: "qcm", question: q, choix: ["A", "B", "C", "D"].map(k => c.opts[k] || ""), bonne_reponse: c.bonne || null, explication: String(c.explication || "").trim(), avert });
     } else {
       if (n === 1) q += " " + c.opts.A;
       res.questions.push({ type: "ouverte", question: q, choix: [], avert });
@@ -5877,12 +5847,33 @@ function analyserQuestions(texte) {
     if (f) { const reste = c.stem.slice(f.index + 1).trim(); c.stem = c.stem.slice(0, f.index); lireOption(c, reste); }
   };
 
-  let cur = null, last = 0, fin = false, ignorer = false, vide = false;
+  let cur = null, last = 0, fin = false, ignorer = false, vide = false, collecteExplication = false;
   for (const ligne of lignes) {
     if (!ligne) { vide = true; continue; }
     const apresVide = vide; vide = false;
     if (fin) break;
+    const me = RE_EXPLICATION.exec(ligne);
+    if (me && cur) {
+      collecteExplication = true;
+      const contenu = (me[1] || "").trim();
+      if (contenu) cur.explication = (cur.explication ? cur.explication + "\n" : "") + contenu;
+      ignorer = true;
+      continue;
+    }
+    if (collecteExplication && cur) {
+      const debutQuestionSuivante = RE_Q.exec(ligne) || RE_QSEUL.exec(ligne);
+      if (!debutQuestionSuivante && !RE_FIN.test(ligne)) {
+        if (/^(?:r[ée]ponse|bonne r[ée]ponse)\s*[:：]/i.test(ligne)) continue;
+        cur.explication = ((cur.explication || "") + "\n" + ligne).trim();
+        continue;
+      }
+      collecteExplication = false;
+    }
     if (RE_FIN.test(ligne) && (cur || res.questions.length)) { if (cur) { ajouter(cur); cur = null; } fin = true; continue; }
+    const mrNum = RE_REP_NUMEROTEE.exec(ligne);
+    if (mrNum && cur && Number(mrNum[1]) === Number(cur.n) && nbOpts(cur) >= 2) {
+      cur.bonne = mrNum[2].toUpperCase(); ignorer = true; continue;
+    }
     if (RE_CLE.test(ligne) || RE_PAGE.test(ligne)) continue;
     const mq = RE_Q.exec(ligne), ms = RE_QSEUL.exec(ligne);
     if (mq || ms) {
@@ -5895,12 +5886,14 @@ function analyserQuestions(texte) {
       }
       if (sequence) {
         if (cur) ajouter(cur);
-        cur = { n, stem: reste, opts: {}, last: "stem", extra: false };
-        last = n; ignorer = false; stemAvecOptions(cur);
+        cur = { n, stem: reste, opts: {}, last: "stem", extra: false, explication: "" };
+        last = n; ignorer = false; collecteExplication = false; stemAvecOptions(cur);
         continue;
       }
     }
-    if (RE_REP.test(ligne)) { ignorer = true; continue; }       // « Réponse : B », « Explication : … » : jamais récupérés
+    const mr = RE_REP_VALEUR.exec(ligne);
+    if (mr && cur && nbOpts(cur) >= 2) { cur.bonne = mr[1].toUpperCase(); ignorer = true; continue; }
+    if (RE_REP.test(ligne)) { ignorer = true; continue; }       // Ignore les explications, mais conserve la réponse détectée juste avant
     if (ignorer || !cur) continue;
     suite(cur, ligne, apresVide);
   }
@@ -5912,7 +5905,7 @@ function analyserQuestions(texte) {
     if (b.length) blocs.push(b);
     for (const bloc of blocs) {
       if (RE_REP.test(bloc[0]) || RE_FIN.test(bloc[0])) continue;
-      const c = { n: 0, stem: "", opts: {}, last: "stem", extra: false };
+      const c = { n: 0, stem: "", opts: {}, last: "stem", extra: false, explication: "" };
       for (const l of bloc) {
         if (RE_REP.test(l)) break;
         if (!c.stem) { c.stem = l; stemAvecOptions(c); } else suite(c, l, false);
@@ -7583,7 +7576,8 @@ function lignesDePage(items) {
       const ouvertes = questions.length - qcm.length;
       if (!qcm.length) { adminImportEtat.textContent = "Aucun QCM complet détecté. Vérifie le format du document : question numérotée puis choix A, B, C et D."; return; }
       adminQuestionsImportees = qcm;
-      adminImportEtat.textContent = `${qcm.length} QCM détecté(s). ${ouvertes ? ouvertes + " question(s) incomplète(s) ou ouverte(s) ignorée(s). " : ""}Vérifie les énoncés, les quatre choix et coche la bonne réponse pour chaque question.`;
+      const nbReponses = qcm.filter(q => q.bonne_reponse && "ABCD".includes(q.bonne_reponse)).length;
+      adminImportEtat.textContent = `${qcm.length} QCM détecté(s), dont ${nbReponses} bonne(s) réponse(s) reconnue(s) automatiquement. ${ouvertes ? ouvertes + " question(s) incomplète(s) ou ouverte(s) ignorée(s). " : ""}Vérifie chaque réponse avant publication ; seules les réponses non détectées nécessitent une sélection manuelle.`;
       qcm.forEach((q, index) => {
         const card = el("article", "history-item");
         card.style.cssText = "display:block;padding:15px;margin:12px 0;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:12px";
@@ -7592,11 +7586,13 @@ function lignesDePage(items) {
         card.append(titre, enonce);
         q.choix.forEach((choix, i) => {
           const ligne = el("label"); ligne.style.cssText = "display:flex;align-items:center;gap:9px;margin:8px 0";
-          const radio = el("input"); radio.type = "radio"; radio.name = `admin-bonne-${index}`; radio.value = String(i); radio.checked = i === 0;
+          const radio = el("input"); radio.type = "radio"; radio.name = `admin-bonne-${index}`; radio.value = String(i); radio.checked = q.bonne_reponse === "ABCD"[i];
           const champ = el("input"); champ.type = "text"; champ.value = choix; champ.maxLength = 500; champ.style.cssText = "flex:1;min-width:0;padding:9px;border-radius:8px"; champ.dataset.role = "choix";
           ligne.append(radio, el("strong", "", "ABCD"[i] + "."), champ); card.append(ligne);
         });
-        const aide = el("p", "muted", "Coche le rond correspondant à la bonne réponse. La première proposition est cochée par défaut : vérifie-la impérativement."); aide.style.fontSize = ".82rem"; card.append(aide);
+        const expLabel = el("label", "", "Explication (récupérée du document, modifiable)"); expLabel.style.cssText = "display:block;margin-top:12px;font-weight:700";
+        const expChamp = el("textarea"); expChamp.value = q.explication || ""; expChamp.rows = 3; expChamp.maxLength = 3000; expChamp.placeholder = "Aucune explication détectée dans le document. Tu peux en ajouter une ici."; expChamp.style.cssText = "width:100%;margin:6px 0 10px;padding:10px;border-radius:9px"; expChamp.dataset.role = "explication";
+        const aide = el("p", "muted", q.bonne_reponse ? `Réponse ${q.bonne_reponse} détectée automatiquement. Vérifie-la avant publication.` : "Réponse non détectée : coche manuellement la bonne proposition."); aide.style.fontSize = ".82rem"; card.append(aide, expLabel, expChamp);
         adminImportApercu.append(card);
       });
       adminPublierImport.classList.remove("hidden");
@@ -7635,9 +7631,10 @@ function lignesDePage(items) {
         const choix = [...card.querySelectorAll('[data-role="choix"]')].map(x => x.value.trim());
         const bonne = card.querySelector('input[type="radio"]:checked');
         if (question.length < 3 || choix.length !== 4 || choix.some(x => !x) || !bonne) {
-          adminImportEtat.textContent = `La question ${i + 1} est incomplète. Complète l’énoncé et les quatre choix, puis coche la bonne réponse.`; return;
+          adminImportEtat.textContent = `La question ${i + 1} est incomplète. Complète l’énoncé et les quatre choix, puis vérifie ou sélectionne sa bonne réponse.`; return;
         }
-        questions.push({ question, choix, bonne_reponse: choix[Number(bonne.value)], explication: null });
+        const explication = card.querySelector('[data-role="explication"]')?.value.trim() || null;
+        questions.push({ question, choix, bonne_reponse: choix[Number(bonne.value)], explication });
       }
       if (!questions.length) return;
       if (!confirm(`Ajouter ${questions.length} QCM dans la banque officielle pour ${theme}, année ${annee} ?`)) return;
@@ -7652,16 +7649,61 @@ function lignesDePage(items) {
       } finally { adminPublierImport.disabled = false; }
     });
 
-    window.MQ = { boutonCarte, supabase, el, $, afficherPage, lancerQuiz, melangerChoix,
-      getUser: () => utilisateurActuel, getPremium: () => premium, getQuestions: () => questionsMedQuiz,
-      refreshPremium: () => chargerAbonnement() };
-    window.dispatchEvent(new Event("medquiz:ready"));
+    // Charge les QCM publiés par l'administration depuis Supabase.
+    // Les questions locales restent disponibles si le réseau ou les droits de lecture échouent.
+    async function chargerBanqueOfficielle() {
+      const normaliser = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const deja = new Set(questionsMedQuiz.map(q => normaliser(q.question)));
+      let debut = 0, ajoutes = 0;
+      try {
+        while (true) {
+          const { data, error } = await supabase.rpc("get_medquiz_question_bank", {
+            p_offset: debut, p_limit: 1000
+          });
+          if (error) throw error;
+          const lignes = Array.isArray(data) ? data : [];
+          for (const row of lignes) {
+            const enonce = String(row.question || "").trim();
+            const choix = Array.isArray(row.choix) ? row.choix.map(x => String(x || "").trim()) : [];
+            const bonne = String(row.bonne_reponse || "").trim();
+            const niveau = String(row.niveau || "").trim().toLowerCase();
+            const annee = Number(row.annee_etude) || window.ANNEE_PAR_THEME_EXISTANT[ row.theme ] || null;
+            if (enonce.length < 3 || choix.length !== 4 || choix.some(x => !x) || !bonne || !choix.includes(bonne)) continue;
+            if (!['facile', 'moyen', 'difficile'].includes(niveau)) continue;
+            const cle = normaliser(enonce);
+            if (!cle || deja.has(cle)) continue;
+            deja.add(cle);
+            questionsMedQuiz.push({
+              id: `supabase-${row.id}`, categorie: "medecine", domaine: row.domaine || "Médecine",
+              theme: String(row.theme || "Autres").trim(), niveau, question: enonce,
+              choix, reponse: bonne, bonne_reponse: bonne, explication: row.explication || "",
+              anneeMedQuiz: annee
+            });
+            ajoutes++;
+          }
+          if (lignes.length < 1000) break;
+          debut += 1000;
+        }
+        console.info(`MedQuiz : ${ajoutes} QCM officiel(s) chargé(s) depuis Supabase.`);
+        return ajoutes;
+      } catch (e) {
+        console.warn("Banque officielle Supabase non chargée ; les QCM intégrés restent disponibles :", e.message || e);
+        return 0;
+      }
+    }
 
     const { data: sessionData } = await supabase.auth.getSession();
     if (sessionData.session?.user) {
       utilisateurActuel = sessionData.session.user;
       $("accountNav").textContent = "Mon profil";
     }
+    await chargerBanqueOfficielle();
+    majOptionsNombre();
+
+    window.MQ = { boutonCarte, supabase, el, $, afficherPage, lancerQuiz, melangerChoix,
+      getUser: () => utilisateurActuel, getPremium: () => premium, getQuestions: () => questionsMedQuiz,
+      refreshPremium: () => chargerAbonnement() };
+    window.dispatchEvent(new Event("medquiz:ready"));
     {
       const duelOuvert = afficherDuelEntrant();
       const codeLien = new URLSearchParams(window.location.search).get("partie");
@@ -7724,7 +7766,7 @@ function lignesDePage(items) {
       const themeField=el("div","field"),themeLabel=el("label","","Matière des questions"),themeSelect=$("themeQuiz").cloneNode(true);themeSelect.removeAttribute("id");themeSelect.value=$("themeQuiz").value;themeField.append(themeLabel,themeSelect);
       const countField=el("div","field"),countLabel=el("label","","Nombre de questions"),countSelect=$("nombreQuiz").cloneNode(true);countSelect.removeAttribute("id");countSelect.value=$("nombreQuiz").value||"5";countField.append(countLabel,countSelect);
       const selected=new Set();friends.forEach(f=>{const label=el("label","social-tournament-choice"),cb=el("input");cb.type="checkbox";cb.addEventListener("change",()=>{if(cb.checked){if(selected.size>=3){cb.checked=false;socialNotice("Maximum 3 amis (4 joueurs avec toi).",true);return;}selected.add(f.id);}else selected.delete(f.id);});label.append(cb,document.createTextNode(" "+(f.pseudonyme||"Étudiant")));choices.append(label);});
-      const launch=socialBtn("🚀 Créer le duel multijoueur",async()=>{if(!selected.size){socialNotice("Sélectionne au moins un ami.",true);return;}launch.disabled=true;try{const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,themeSelect.value);if(!pool.length)throw new Error("Aucune question disponible pour cette matière.");const seed=Math.floor(Math.random()*1e9),n=Math.min(Math.max(Number(countSelect.value)||5,1),pool.length,20);const questions=choisirQuestions(pool,n,seed).map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));const chrono=Math.min(60,Math.max(10,Number($("chronoQuiz").value)||20));const id=await mqGroupeRpc("mq_duel_group_create",{p_opponents:[...selected],p_questions:questions,p_chrono:chrono});mqPushNotifier([...selected],"Invitation à un duel MedQuiz","Un ami t’invite à un duel multijoueur !","/#social");mqDuelGroupeActif=id;mqGroupeAttente(id,true); }catch(e){socialNotice("Création impossible : "+e.message,true);launch.disabled=false;}} ,"btn btn-primary");
+      const launch=socialBtn("🚀 Créer le duel multijoueur",async()=>{if(!selected.size){socialNotice("Sélectionne au moins un ami.",true);return;}launch.disabled=true;try{const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,themeSelect.value);if(!pool.length)throw new Error("Aucune question disponible pour cette matière et ce niveau.");const seed=Math.floor(Math.random()*1e9),n=Math.min(Math.max(Number(countSelect.value)||5,1),pool.length,20);const questions=choisirQuestions(pool,n,seed).map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));const chrono=Math.min(60,Math.max(10,Number($("chronoQuiz").value)||20));const id=await mqGroupeRpc("mq_duel_group_create",{p_opponents:[...selected],p_questions:questions,p_chrono:chrono});mqPushNotifier([...selected],"Invitation à un duel MedQuiz","Un ami t’invite à un duel multijoueur !","/#social");mqDuelGroupeActif=id;mqGroupeAttente(id,true); }catch(e){socialNotice("Création impossible : "+e.message,true);launch.disabled=false;}} ,"btn btn-primary");
       panel.append(title,hint,themeField,countField,choices,launch);zone.append(panel);
     }
     function mqGroupeAttente(id,createur=false){const z=mqDuelEcran("⚔️ Duel multijoueur",id);mqDuelGroupeActif=id;mqDuelGroupeCreateur=createur;z.replaceChildren(el("h3","","⚔️ Salle d’attente du duel"),el("p","muted",createur?"Les invitations sont envoyées. Attends que tes amis rejoignent, puis appuie sur « Commencer la partie ».":"En attente du lancement par l’organisateur…"));mqGroupeRefresh(id);mqDuelGroupeTimer=setInterval(()=>mqGroupeRefresh(id),900);}
@@ -7745,7 +7787,7 @@ const revanche=socialBtn("🔁 Revanche",async()=>{
 revanche.disabled=true;
 try{
 const pool=filtrer($("categorieQuiz").value,$("niveauQuiz").value,$("themeQuiz").value);
-if(!pool.length)throw new Error("Aucune question disponible pour cette matière.");
+if(!pool.length)throw new Error("Aucune question disponible pour cette matière et ce niveau.");
 const candidates=pool.map(q=>({type:q.type||"qcm",question:q.question,choix:q.choix||[],reponse:q.reponse,reponses:q.reponses||[],explication:q.explication||""}));
 const newGroupId=await mqGroupeRpc("mq_duel_group_rematch",{p_group:id,p_candidates:candidates});
 const opponents=classement.filter(p=>p.user_id!==utilisateurActuel.id).map(p=>p.user_id);
@@ -8764,40 +8806,4 @@ html body .mq-stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,1
   html body .mq-topbar{padding-right:156px!important}
 }
 @media(max-width:640px){
-  html body .mq-sidebar .nav{overflow:hidden!important;scroll-snap-type:none!important;justify-content:stretch!important}
-  html body .mq-sidebar .nav a,html body .mq-sidebar .nav a.nav-cta{flex:1 1 0!important;min-width:0!important;padding:6px 0!important}
-  html body .mq-sidebar .nav a::before{font-size:18px!important}
-  html body .mq-sidebar .nav a::after{font-size:9.5px!important;letter-spacing:-.1px;max-width:100%;overflow:hidden;white-space:nowrap}
-}
-</style>
-
-
-
-<style id="medquiz-quiz-balance-v1">
-/* ===== Quiz : réponses en cartes, bouton Suivant à portée de pouce, 2 colonnes sur PC ===== */
-#mqQuizFocus .quiz-area{counter-reset:qa}
-#mqQuizFocus .quiz-area .quiz-answer{counter-increment:qa;display:flex!important;align-items:center;gap:12px;touch-action:manipulation;transition:transform .12s,border-color .15s,background .15s}
-#mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa,upper-alpha);flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:.82rem;font-weight:800;background:var(--fq-card,#fff);border:1px solid var(--fq-line,#dcd9ec);color:var(--fq-accent,#6847f5)}
-#mqQuizFocus .quiz-area .quiz-answer:active:not(:disabled){transform:scale(.985)}
-#mqQuizFocus .quiz-area .quiz-answer.correct::before{background:#1f9d5c;border-color:#1f9d5c;color:#fff;content:"✓"}
-#mqQuizFocus .quiz-area .quiz-answer.wrong::before{background:#d93a3a;border-color:#d93a3a;color:#fff;content:"✕"}
-/* Bouton « Question suivante » collé en bas de l'écran */
-#mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:100%;min-height:52px;justify-content:center;box-shadow:0 10px 26px rgba(40,30,110,.28);z-index:3}
-@media(max-width:640px){
-  #mqQuizFocus .quiz-area .quiz-answer{min-height:60px!important;margin:0 0 10px!important}
-  #mqQuizFocus .mq-focus-main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
-}
-@media(min-width:1024px){
-  #mqQuizFocus main.mq-focus-main{width:min(1040px,100%)!important;max-width:1040px!important}
-  #mqQuizFocus .quiz-area{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px;align-content:start}
-  #mqQuizFocus .quiz-area>*{grid-column:1/-1}
-  #mqQuizFocus .quiz-area>.quiz-answer{grid-column:auto;margin:0!important;height:100%}
-  #mqQuizFocus .quiz-area .quiz-answer::before{content:counter(qa)}
-  #mqQuizFocus .quiz-area>.btn.btn-primary:last-child{position:static;width:auto;justify-self:start;min-width:260px}
-}
-</style>
-<style id="medquiz-feedback-v1">
-#mqQuizFocus .quiz-feedback{display:grid;gap:8px;padding:16px 18px!important;line-height:1.6}
-#mqQuizFocus .quiz-feedback p{margin:0}
-#mqQuizFocus .quiz-feedback .fb-verdict{font-size:1.05rem}
-#mqQuizFocus .quiz-feedback .fb-line{font-weight:700}
+  html body .mq-sidebar .nav{overflow:hidden!important;scroll-snap-type:none!important;justify-content:stre
