@@ -1624,10 +1624,15 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
         <div class="panel" id="adminImportPanel">
           <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
             <div class="field"><label for="adminImportAnnee">Année d’étude</label><select id="adminImportAnnee"><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">M1</option><option value="5" selected>M2</option><option value="6">D1</option></select></div>
-            <div class="field"><label for="adminImportTheme">Matière</label><input id="adminImportTheme" type="text" maxlength="100" value="Sémiologie" placeholder="Ex. Sémiologie"></div>
+            <div class="field"><label for="adminImportTheme">Matière</label><select id="adminImportTheme" required><option value="">Choisir une matière</option></select><small class="muted">Les matières proposées dépendent de l’année d’étude sélectionnée.</small></div>
             <div class="field"><label for="adminImportNiveau">Difficulté</label><select id="adminImportNiveau"><option value="facile">Facile</option><option value="moyen" selected>Moyen</option><option value="difficile">Difficile</option></select></div>
           </div>
-          <div class="field" style="margin-top:12px"><label for="adminImportFichier">Document de questions</label><input id="adminImportFichier" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"><p class="muted" style="font-size:.85rem">PDF, Word (.docx) ou images JPG/PNG. Maximum 10 Mo et 100 pages. Les questions doivent être numérotées et les choix commencer par A, B, C et D.</p></div>
+          <div class="field" style="margin-top:12px;padding:16px;border:2px dashed var(--border, #4b6078);border-radius:12px;background:rgba(20,184,166,.06)">
+            <label for="adminImportFichier" style="font-size:1rem;font-weight:800;margin-bottom:10px">📄 Document contenant les QCM</label>
+            <input id="adminImportFichier" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:block!important;visibility:visible!important;opacity:1!important;position:static!important;width:100%!important;height:auto!important;min-height:52px!important;padding:12px!important;margin:8px 0!important;background:var(--mq-paper,#fff)!important;border:1px solid var(--mq-line,#bbb)!important;border-radius:10px!important;color:inherit!important;cursor:pointer!important">
+            <p id="adminImportNomFichier" class="muted" role="status" style="font-weight:700;margin:8px 0">Aucun document sélectionné.</p>
+            <p class="muted" style="font-size:.85rem">Clique sur « Choisir un fichier » pour sélectionner ton PDF ou ton Word (.docx). Maximum 10 Mo. Les questions doivent être numérotées et les choix commencer par A, B, C et D.</p>
+          </div>
           <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="adminAnalyserImport" type="button">Analyser le document</button><button class="btn btn-secondary" id="adminViderImport" type="button">Effacer</button></div>
           <p id="adminImportEtat" class="muted" role="status" style="margin-top:12px"></p>
           <div id="adminImportApercu" style="margin-top:16px"></div>
@@ -7536,6 +7541,35 @@ function lignesDePage(items) {
     const adminImportApercu = document.getElementById("adminImportApercu");
     const adminPublierImport = document.getElementById("adminPublierImport");
     const adminImportFichier = document.getElementById("adminImportFichier");
+    adminImportFichier?.addEventListener("change", () => {
+      const nom = document.getElementById("adminImportNomFichier");
+      if (nom) nom.textContent = adminImportFichier.files?.[0] ? "Document sélectionné : " + adminImportFichier.files[0].name : "Aucun document sélectionné.";
+    });
+    const adminImportAnnee = document.getElementById("adminImportAnnee");
+    const adminImportTheme = document.getElementById("adminImportTheme");
+    // Liste de secours intégrée : le menu Matière reste fonctionnel même si
+    // le programme principal n'est pas encore chargé dans le navigateur.
+    const MATIERES_IMPORT_ADMIN = {
+      1: ["Anatomie", "Biologie cellulaire", "Génétique", "Mathématiques", "Statistiques", "Informatique", "Anglais", "Physique", "Biophysique", "Chimie", "Biochimie", "Histologie", "Embryologie", "Physiologie"],
+      2: ["Biochimie", "Biologie moléculaire", "Anatomie", "Biophysique", "Sciences humaines et sociales", "Informatique", "Anglais", "Physiologie", "Histologie", "Embryologie", "Soins infirmiers", "Secourisme", "Sémiologie"],
+      3: ["Bactériologie", "Virologie", "Pharmacologie", "Botanique", "Hématologie biologique", "Immunologie", "Biochimie clinique", "Sémiologie médicale", "Anatomie pathologique générale", "Parasitologie", "Mycologie", "Sémiologie chirurgicale", "Anglais"],
+      4: ["Cardiologie", "Pneumologie", "Hépato-Gastro-Entérologie", "Chirurgie digestive", "Rhumatologie", "Traumatologie", "Orthopédie", "Anglais", "Maladies infectieuses", "Urgences et réanimation", "Hématologie clinique", "Maladies de système", "Oncologie"],
+      5: ["Gynécologie-obstétrique", "Neurologie", "Neurochirurgie", "Psychiatrie", "Dermatologie", "Vénérologie", "Imagerie médicale", "Pédiatrie", "Endocrinologie", "Métabolisme", "Nutrition", "Urologie", "Néphrologie", "Anglais"],
+      6: ["Médecine légale", "Déontologie", "Éthique", "Médecine du travail", "Toxicologie", "Santé publique", "Santé communautaire", "Économie de la santé", "Synthèse clinique et thérapeutique", "Anglais", "Communication scientifique et médicale", "Ophtalmologie", "ORL", "Stomatologie", "Gériatrie", "Gérontologie", "Méthodologie de la recherche", "Management des services de santé", "Entrepreneuriat", "Stages"]
+    };
+    function actualiserMatieresImportAdmin() {
+      if (!adminImportAnnee || !adminImportTheme) return;
+      const annee = Number(adminImportAnnee.value || 0);
+      const ancienneValeur = adminImportTheme.value;
+      const matieres = MATIERES_IMPORT_ADMIN[annee] || [];
+      adminImportTheme.replaceChildren(new Option("Choisir une matière", ""));
+      matieres.forEach(matiere => adminImportTheme.add(new Option(matiere, matiere)));
+      if (matieres.includes(ancienneValeur)) adminImportTheme.value = ancienneValeur;
+      adminImportTheme.disabled = matieres.length === 0;
+      if (!matieres.length) adminImportTheme.add(new Option("Aucune matière disponible", ""));
+    }
+    adminImportAnnee?.addEventListener("change", actualiserMatieresImportAdmin);
+    actualiserMatieresImportAdmin();
     function viderApercuAdmin() {
       adminQuestionsImportees = [];
       adminImportApercu.replaceChildren();
@@ -8767,26 +8801,3 @@ html body .mq-stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,1
 #mqQuizFocus .quiz-feedback p{margin:0}
 #mqQuizFocus .quiz-feedback .fb-verdict{font-size:1.05rem}
 #mqQuizFocus .quiz-feedback .fb-line{font-weight:700}
-#mqQuizFocus .quiz-feedback .fb-mine{font-weight:500;opacity:.8}
-#mqQuizFocus .quiz-feedback .fb-title{margin-top:6px;padding-top:10px;border-top:1px solid var(--fq-line,#dcd9ec);font-weight:800}
-#mqQuizFocus .quiz-feedback .fb-why{font-size:1rem}
-</style>
-<script id="medquiz-quiz-shortcuts-v1">
-/* Raccourcis clavier (PC) : 1–4 / A–D pour répondre, Entrée ou Espace pour continuer */
-document.addEventListener("keydown",function(e){
-  try{
-    var f=document.getElementById("mqQuizFocus");
-    if(!f||!f.classList.contains("is-open"))return;
-    var d=document.getElementById("mqQuitDialog");if(d&&d.classList.contains("is-open"))return;
-    var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
-    var z=document.getElementById("mqQuizZone");if(!z)return;
-    var k=e.key.toLowerCase(),i="1234".indexOf(k);if(i<0)i="abcd".indexOf(k);
-    if(i>=0){var a=z.querySelectorAll(".quiz-answer:not(:disabled)");if(a[i]){e.preventDefault();a[i].click();}return;}
-    if(k==="enter"||k===" "){
-      if(z.querySelector(".quiz-answer:not(:disabled)"))return;
-      var n=z.querySelector(":scope>.btn.btn-primary:last-child");
-      if(n){e.preventDefault();n.click();}
-    }
-  }catch(_){}
-});
-</script>
