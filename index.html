@@ -1268,6 +1268,56 @@ html{min-height:100%;-webkit-text-size-adjust:100%;} body{min-height:100vh;min-h
 .mq27-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
 </style>
+
+<style id="medquiz-admin-priorities-css">
+#admin .mq-admin-module{margin-top:12px;padding:clamp(14px,2.5vw,24px)!important}
+#admin .mq-admin-toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#admin .mq-admin-toolbar>input[type=search]{flex:1 1 260px;min-width:180px}
+#admin .mq-admin-toolbar select{min-width:135px}
+#admin .mq-admin-table-wrap{width:100%;overflow-x:auto}
+#admin .mq-admin-table{width:100%;border-collapse:collapse;min-width:620px}
+#admin .mq-admin-table th,#admin .mq-admin-table td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border,rgba(128,128,128,.22));vertical-align:middle}
+#admin .mq-admin-table th{font-size:.82rem;color:var(--muted,#8fa5bd)}
+#admin .mq-admin-table input,#admin .mq-admin-table select{max-width:100%;min-width:90px}
+#admin .mq-admin-question-list{display:grid;gap:14px;margin-top:12px}
+#admin .mq-admin-qcard{border:1px solid var(--border,rgba(128,128,128,.25));border-radius:14px;padding:15px;background:rgba(255,255,255,.025)}
+#admin .mq-admin-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#admin .mq-admin-qgrid .field:first-child{grid-column:1/-1}
+#admin .mq-admin-qgrid textarea{min-height:68px}
+#admin .mq-admin-qactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#admin .mq-admin-exam-fields{margin-top:12px;align-items:start}
+#admin .mq-admin-exam-fields .field{flex:1 1 145px}
+#admin .mq-admin-exam-form>.field{margin-bottom:10px}
+@media(max-width:640px){#admin .mq-admin-qgrid{grid-template-columns:1fr}#admin .mq-admin-qgrid .field:first-child{grid-column:auto}#admin .mq-admin-toolbar>*{width:100%}#admin .mq-admin-table{min-width:570px}}
+</style>
+
+<style id="medquiz-admin-workspace-css">
+/* Administration organisée en espaces indépendants */
+#admin .mq-admin-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+#admin .mq-admin-sidebar{position:sticky;top:92px;display:flex;flex-direction:column;gap:7px;padding:14px;background:linear-gradient(160deg,#0d2038,#102944);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+#admin .mq-admin-brand{padding:10px 12px 15px;border-bottom:1px solid var(--line);margin-bottom:5px}
+#admin .mq-admin-brand strong{display:block;font-size:1.08rem;color:var(--white)}
+#admin .mq-admin-brand small{color:var(--muted)}
+#admin .mq-admin-nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-weight:750;cursor:pointer}
+#admin .mq-admin-nav:hover{background:rgba(34,211,197,.08);color:var(--white)}
+#admin .mq-admin-nav.active{background:rgba(34,211,197,.13);border-color:rgba(34,211,197,.28);color:var(--teal)}
+#admin .mq-admin-nav .mq-nav-icon{width:25px;text-align:center;font-size:1.1rem}
+#admin .mq-admin-content{min-width:0}
+#admin .mq-admin-view{display:none;min-width:0}
+#admin .mq-admin-view.active{display:block}
+#admin .mq-admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#admin .mq-admin-welcome{grid-column:1/-1;padding:25px;border:1px solid rgba(34,211,197,.24);border-radius:18px;background:radial-gradient(circle at 90% 0%,rgba(34,211,197,.14),transparent 35%),linear-gradient(135deg,#102944,#0d2038)}
+#admin .mq-admin-welcome h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:7px 0}
+#admin .mq-admin-welcome p{color:var(--muted)}
+#admin .mq-admin-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:19px;text-align:left;background:rgba(16,41,68,.82);border:1px solid var(--line);border-radius:16px;color:var(--white);cursor:pointer;min-height:130px}
+#admin .mq-admin-shortcut:hover{border-color:rgba(34,211,197,.5);transform:translateY(-2px)}
+#admin .mq-admin-shortcut strong{font-size:1rem}
+#admin .mq-admin-shortcut span{color:var(--muted);font-size:.88rem}
+#admin .mq-admin-view>.section-heading{margin-bottom:16px}
+#admin .mq-admin-view>.panel{margin-bottom:18px}
+@media(max-width:850px){#admin .mq-admin-layout{grid-template-columns:1fr}#admin .mq-admin-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#admin .mq-admin-brand{grid-column:1/-1}#admin .mq-admin-nav{font-size:.86rem;padding:10px 8px}}
+@media(max-width:520px){#admin .mq-admin-sidebar{grid-template-columns:1fr 1fr}#admin .mq-admin-dashboard{grid-template-columns:1fr}#admin .mq-admin-welcome{grid-column:1}#admin .mq-admin-nav{font-size:.78rem;gap:6px}}
+</style>
 </head>
 <body>
 <header class="site-header mq-sidebar">
@@ -1636,7 +1686,51 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
           <div id="adminImportApercu" style="margin-top:16px"></div>
           <button class="btn btn-gold hidden" id="adminPublierImport" type="button" style="margin-top:16px">Ajouter les QCM vérifiés à la banque</button>
         </div>
-      </section>
+      
+<div class="section-heading" style="margin-top:34px"><span class="eyebrow gold-text">✦ Centre de gestion</span><h2>Gestion des étudiants</h2><p>Recherche les comptes et corrige leur année d’étude si nécessaire.</p></div>
+<div class="panel mq-admin-module">
+  <div class="mq-admin-toolbar mq-admin-filters">
+    <input id="mqAdminStudentSearch" type="search" placeholder="Rechercher un pseudonyme, nom ou e-mail…" aria-label="Rechercher un étudiant">
+    <select id="mqAdminStudentYear" aria-label="Filtrer les étudiants par année">
+      <option value="all">Toutes les années</option><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">M1</option><option value="5">M2</option><option value="6">D1</option><option value="unset">Année non renseignée</option>
+    </select>
+    <button class="btn btn-secondary" id="mqAdminStudentRefresh" type="button">Actualiser</button>
+  </div>
+  <p class="muted" id="mqAdminStudentStatus" role="status">Chargement des étudiants…</p>
+  <div class="mq-admin-table-wrap"><table class="mq-admin-table"><thead><tr><th>Étudiant</th><th>Points</th><th>Année</th><th>Action</th></tr></thead><tbody id="mqAdminStudents"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div>
+</div>
+<div class="section-heading" style="margin-top:34px"><span class="eyebrow">✦ Banque officielle</span><h2>Gestion avancée des QCM</h2><p>Recherche, corrige et supprime les questions déjà enregistrées dans la banque officielle.</p></div>
+<div class="panel mq-admin-module">
+  <div class="mq-admin-toolbar mq-admin-filters">
+    <input id="mqAdminQuestionSearch" type="search" placeholder="Rechercher dans les énoncés…" aria-label="Rechercher une question">
+    <select id="mqAdminQuestionYear" aria-label="Filtrer par année"><option value="0">Toutes les années</option><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">M1</option><option value="5">M2</option><option value="6">D1</option></select>
+    <select id="mqAdminQuestionLevel" aria-label="Filtrer par difficulté"><option value="">Toutes les difficultés</option><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option></select>
+    <button class="btn btn-secondary" id="mqAdminQuestionRefresh" type="button">Rechercher</button>
+  </div>
+  <p class="muted" id="mqAdminQuestionStatus" role="status">Charge la banque de questions…</p>
+  <div id="mqAdminQuestions" class="mq-admin-question-list"></div>
+</div>
+<div class="section-heading" style="margin-top:34px"><span class="eyebrow gold-text">✦ Examens</span><h2>Gestion des examens</h2><p>Prépare et planifie des examens par année et matière. La publication configure l’examen ; l’interface de passage par les étudiants sera reliée dans une étape dédiée.</p></div>
+<div class="panel mq-admin-module">
+  <form id="mqAdminExamForm" class="mq-admin-exam-form">
+    <div class="field"><label for="mqExamTitle">Nom de l’examen</label><input id="mqExamTitle" maxlength="120" required placeholder="Ex. Examen de sémiologie — semestre 1"></div>
+    <div class="mq-admin-toolbar mq-admin-exam-fields">
+      <div class="field"><label for="mqExamYear">Année</label><select id="mqExamYear" required><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">M1</option><option value="5" selected>M2</option><option value="6">D1</option></select></div>
+      <div class="field"><label for="mqExamTheme">Matière</label><input id="mqExamTheme" maxlength="100" required placeholder="Ex. Sémiologie"></div>
+      <div class="field"><label for="mqExamCount">Nombre de QCM</label><input id="mqExamCount" type="number" min="1" max="200" value="40" required></div>
+      <div class="field"><label for="mqExamDuration">Durée (minutes)</label><input id="mqExamDuration" type="number" min="1" max="360" value="60" required></div>
+    </div>
+    <div class="mq-admin-toolbar mq-admin-exam-fields">
+      <div class="field"><label for="mqExamStart">Ouverture (facultatif)</label><input id="mqExamStart" type="datetime-local"></div>
+      <div class="field"><label for="mqExamEnd">Fermeture (facultatif)</label><input id="mqExamEnd" type="datetime-local"></div>
+    </div>
+    <button class="btn btn-gold" id="mqExamCreate" type="submit">Créer l’examen</button>
+    <p class="muted" id="mqExamStatus" role="status"></p>
+  </form>
+  <div class="mq-admin-table-wrap" style="margin-top:18px"><table class="mq-admin-table"><thead><tr><th>Examen</th><th>Paramètres</th><th>Statut</th><th>Action</th></tr></thead><tbody id="mqAdminExams"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div>
+  <div id="mqExamComposer" class="hidden" style="margin-top:22px;padding:18px;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:14px;background:var(--panel,transparent)"></div>
+</div>
+</section>
 <section class="page" id="compte">
 <div class="auth-wrap">
 <div class="panel auth-panel">
@@ -1702,15 +1796,6 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
     <input id="profileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
     <p id="profileAvatarStatus" class="muted" style="font-size:.82rem;margin-top:8px">Ta photo sera partagée avec les autres joueurs après publication.</p>
   </div>
-</div>
-<div class="panel" id="anneeEtudeCompletion" style="display:none;margin-bottom:22px;border:1px solid rgba(20,184,166,.45)">
-  <h3>🎓 Complète ton année d’étude</h3>
-  <p class="muted">Ton compte existe déjà : tu n’as pas besoin de te réinscrire. Choisis ton année actuelle pour débloquer les matières de ton programme et les années précédentes. Ce choix ne pourra plus être modifié depuis ton compte ; l’administration pourra le corriger si nécessaire.</p>
-  <form id="anneeEtudeCompletionForm">
-    <div class="field"><label for="anneeEtudeCompletionSelect">Mon année d’étude</label><select id="anneeEtudeCompletionSelect" required><option value="">Choisir mon année</option><option value="1">L1 — Licence 1</option><option value="2">L2 — Licence 2</option><option value="3">L3 — Licence 3</option><option value="4">M1 — Master 1</option><option value="5">M2 — Master 2</option><option value="6">D1 — Doctorat 1</option></select></div>
-    <button class="btn btn-primary" id="enregistrerAnneeEtude" type="submit">Enregistrer mon année</button>
-    <p id="anneeEtudeCompletionMessage" class="muted" role="status" style="margin-top:10px"></p>
-  </form>
 </div>
 <div class="profile-grid">
 <div class="panel"><p class="muted">Mon pseudonyme</p><div id="profilePseudo" style="font-size:1.35rem;font-weight:800;display:inline-block">Chargement...</div><span class="badge-pseudo hidden" id="profileBadge">👑 PREMIUM</span><span class="mq-founder-badge hidden" id="founderBadge">✦ FONDATEUR MEDQUIZ</span><div style="margin-top:14px"><button class="btn btn-secondary" id="editPseudoBtn" type="button">✏️ Modifier mon pseudonyme</button></div><form id="editPseudoForm" class="hidden" style="margin-top:14px"><div class="field"><label for="newPseudo">Nouveau pseudonyme</label><input id="newPseudo" type="text" maxlength="30" minlength="3" required placeholder="Ton nouveau pseudonyme"/></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Enregistrer</button><button class="btn btn-secondary" id="cancelPseudoEdit" type="button">Annuler</button></div><p id="pseudoEditMessage" aria-live="polite" class="muted" style="margin-top:10px"></p></form></div>
@@ -1836,7 +1921,7 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       if (destination === "classement") chargerClassement();
       if (destination === "parties") majPageParties();
       if (destination === "member" && utilisateurActuel) chargerProfil(utilisateurActuel);
-      if (destination === "admin") { chargerAdmin(); chargerAdminQcm(); }
+      if (destination === "admin") { chargerAdmin(); chargerAdminQcm(); chargerAdminPriorites(); }
       if (destination === "abonnement") { if (!utilisateurActuel) { afficherPage("compte"); return; } chargerAbonnement(); }
     }
 
@@ -2097,9 +2182,7 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       anneeEtudeActuelle = Number.isInteger(anneeProfil) && anneeProfil >= 1 && anneeProfil <= 6 ? anneeProfil : null;
       const pseudo = profil?.pseudonyme || user.user_metadata?.pseudonyme || user.email || "Joueur";
       pseudoActuel = pseudo;
-      $("welcome").textContent = anneeEtudeActuelle ? `Bonjour ${pseudo} ! · ${["", "L1", "L2", "L3", "M1", "M2", "D1"][anneeEtudeActuelle]}` : `Bonjour ${pseudo} ! Choisis ton année d’étude pour accéder aux QCM médicaux.`;
-      const completion = $("anneeEtudeCompletion");
-      if (completion) completion.style.display = anneeEtudeActuelle ? "none" : "block";
+      $("welcome").textContent = anneeEtudeActuelle ? `Bonjour ${pseudo} ! · ${["", "L1", "L2", "L3", "M1", "M2", "D1"][anneeEtudeActuelle]}` : `Bonjour ${pseudo} ! Ton année d’étude doit être renseignée par l’administration pour accéder aux QCM médicaux.`;
       $("profilePseudo").textContent = pseudo;
       $("profileAvatarName").textContent = pseudo;
       $("profilePoints").textContent = profil?.points ?? 0;
@@ -2108,36 +2191,6 @@ body[data-theme="light"] .mq27-cell{background:rgba(7,20,38,.05)}
       afficherCarnetErreurs();
       await chargerParrainage();
     }
-
-    $("anneeEtudeCompletionForm")?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!utilisateurActuel) return;
-      const choix = Number($("anneeEtudeCompletionSelect").value);
-      const status = $("anneeEtudeCompletionMessage");
-      const bouton = $("enregistrerAnneeEtude");
-      if (!Number.isInteger(choix) || choix < 1 || choix > 6) {
-        status.textContent = "Choisis une année valide entre L1 et D1.";
-        status.classList.add("error");
-        return;
-      }
-      bouton.disabled = true;
-      status.classList.remove("error");
-      status.textContent = "Enregistrement de ton année...";
-      const { data, error } = await supabase.from("profiles")
-        .update({ annee_etude: choix })
-        .eq("id", utilisateurActuel.id)
-        .is("annee_etude", null)
-        .select("annee_etude")
-        .maybeSingle();
-      bouton.disabled = false;
-      if (error || !data) {
-        status.textContent = error ? "Impossible d’enregistrer cette année : " + error.message : "Ton année est déjà renseignée. Recharge la page pour actualiser ton profil.";
-        status.classList.add("error");
-        return;
-      }
-      status.textContent = "Année enregistrée. Actualisation de tes matières...";
-      window.location.reload();
-    });
 
     async function chargerParrainage() {
       const message = $("referralMessage");
@@ -7386,6 +7439,198 @@ function lignesDePage(items) {
       chargerAbonnement();
     });
 
+
+    // ---------- Administration : trois modules prioritaires ----------
+    const MQ_ANNEES = {1:"L1",2:"L2",3:"L3",4:"M1",5:"M2",6:"D1"};
+
+    function initialiserAdminWorkspace(){
+      const admin=$("admin");
+      if(!admin || admin.dataset.workspaceReady==="1") return;
+      const definitions=[
+        {key:"payments",label:"Paiements",icon:"💳",match:"Paiements à valider",desc:"Vérifier et traiter les demandes de paiement."},
+        {key:"proposals",label:"Propositions QCM",icon:"📝",match:"Propositions de QCM à vérifier",desc:"Relire les questions proposées par les étudiants."},
+        {key:"import",label:"Importer des QCM",icon:"📥",match:"Ajouter des QCM depuis un document",desc:"Importer et vérifier les questions depuis un PDF ou Word."},
+        {key:"students",label:"Étudiants",icon:"👥",match:"Gestion des étudiants",desc:"Rechercher les comptes et corriger les années d’étude."},
+        {key:"questions",label:"Banque de QCM",icon:"📚",match:"Gestion avancée des QCM",desc:"Rechercher, modifier et supprimer les questions."},
+        {key:"exams",label:"Examens",icon:"📋",match:"Gestion des examens",desc:"Créer et planifier les examens."}
+      ];
+      const headings=[...admin.querySelectorAll(":scope > .section-heading")];
+      const modules=[];
+      for(const def of definitions){
+        const heading=headings.find(h=>h.textContent.includes(def.match));
+        if(!heading) continue;
+        const panel=heading.nextElementSibling;
+        if(!panel || !panel.classList.contains("panel")) continue;
+        const view=document.createElement("section");
+        view.className="mq-admin-view";view.dataset.adminView=def.key;
+        view.append(heading,panel);modules.push({...def,view});
+      }
+      const layout=document.createElement("div");layout.className="mq-admin-layout";
+      const sidebar=document.createElement("aside");sidebar.className="mq-admin-sidebar";sidebar.setAttribute("aria-label","Navigation de l’administration");
+      const brand=document.createElement("div");brand.className="mq-admin-brand";brand.innerHTML='<strong>✦ MedQuiz Admin</strong><small>Centre de gestion</small>';sidebar.append(brand);
+      const content=document.createElement("div");content.className="mq-admin-content";
+      const dashboard=document.createElement("section");dashboard.className="mq-admin-view active";dashboard.dataset.adminView="dashboard";
+      dashboard.innerHTML='<div class="mq-admin-dashboard"><div class="mq-admin-welcome"><span class="eyebrow">ESPACE ADMINISTRATEUR</span><h2>Bienvenue dans ton administration</h2><p>Choisis une rubrique dans le menu pour gérer MedQuiz. Chaque outil dispose maintenant de son propre espace.</p></div></div>';
+      const dashGrid=dashboard.querySelector(".mq-admin-dashboard");
+      const navItems=[{key:"dashboard",label:"Tableau de bord",icon:"▦"},...modules.map(m=>({key:m.key,label:m.label,icon:m.icon}))];
+      function afficherVue(key){
+        admin.querySelectorAll(".mq-admin-view").forEach(v=>v.classList.toggle("active",v.dataset.adminView===key));
+        sidebar.querySelectorAll(".mq-admin-nav").forEach(b=>{const active=b.dataset.adminTarget===key;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false");});
+      }
+      navItems.forEach(item=>{
+        const b=document.createElement("button");b.type="button";b.className="mq-admin-nav";b.dataset.adminTarget=item.key;
+        b.innerHTML='<span class="mq-nav-icon" aria-hidden="true"></span><span></span>';
+        b.querySelector(".mq-nav-icon").textContent=item.icon;b.querySelector("span:last-child").textContent=item.label;
+        b.addEventListener("click",()=>afficherVue(item.key));sidebar.append(b);
+      });
+      modules.forEach(m=>{
+        const shortcut=document.createElement("button");shortcut.type="button";shortcut.className="mq-admin-shortcut";
+        const strong=document.createElement("strong");strong.textContent=m.icon+"  "+m.label;
+        const desc=document.createElement("span");desc.textContent=m.desc;
+        shortcut.append(strong,desc);shortcut.addEventListener("click",()=>afficherVue(m.key));dashGrid.append(shortcut);
+      });
+      content.append(dashboard,...modules.map(m=>m.view));layout.append(sidebar,content);
+      admin.replaceChildren(layout);admin.dataset.workspaceReady="1";
+    }
+
+    const mqAdminMsg = (id, message, error=false) => { const n=$(id); if(n){n.textContent=message;n.classList.toggle("error",!!error);} };
+    const mqAdminBtn = (label, cls, action) => { const b=el("button",cls,label); b.type="button"; b.addEventListener("click",action); return b; };
+
+    async function chargerAdminEtudiants(){
+      const zone=$("mqAdminStudents"); if(!zone)return;
+      zone.replaceChildren(); mqAdminMsg("mqAdminStudentStatus","Chargement des étudiants…");
+      const recherche=String($("mqAdminStudentSearch")?.value||"").trim();
+      const {data,error}=await supabase.rpc("medquiz_admin_list_students",{p_search:recherche||null});
+      if(error){mqAdminMsg("mqAdminStudentStatus","Impossible de charger les étudiants : "+error.message,true);return;}
+      const filtreAnnee=String($("mqAdminStudentYear")?.value||"all");
+      const etudiants=(data||[]).filter(u=>{
+        if(filtreAnnee==="all")return true;
+        if(filtreAnnee==="unset")return u.annee_etude===null||u.annee_etude===undefined||u.annee_etude==="";
+        return Number(u.annee_etude)===Number(filtreAnnee);
+      });
+      if(!etudiants.length){zone.innerHTML='<tr><td colspan="4">Aucun étudiant correspondant à ces filtres.</td></tr>';mqAdminMsg("mqAdminStudentStatus","0 étudiant trouvé.");return;}
+      etudiants.forEach(u=>{
+        const tr=document.createElement("tr"),who=document.createElement("td");
+        const strong=el("strong","",u.pseudonyme||u.full_name||"Étudiant"); who.append(strong);
+        const email=el("div","muted",u.email||""); who.append(email);
+        const points=el("td","",String(u.points??0));
+        const yearCell=document.createElement("td"),sel=document.createElement("select");
+        const unset=document.createElement("option");unset.value="";unset.textContent="À définir";sel.append(unset);for(let n=1;n<=6;n++){const o=document.createElement("option");o.value=String(n);o.textContent=MQ_ANNEES[n];sel.append(o);} sel.value=u.annee_etude?String(u.annee_etude):"";yearCell.append(sel);
+        const action=document.createElement("td"),save=mqAdminBtn("Enregistrer","btn btn-secondary",async()=>{
+          if(!sel.value){alert("Choisis une année avant d’enregistrer.");return;}save.disabled=true; const {error:e}=await supabase.rpc("medquiz_admin_set_student_year",{p_user_id:u.id,p_annee_etude:Number(sel.value)});
+          save.disabled=false;if(e){alert("Correction impossible : "+e.message);return;}mqAdminMsg("mqAdminStudentStatus","Année de "+(u.pseudonyme||u.full_name||"l’étudiant")+" mise à jour.");
+        }); action.append(save);tr.append(who,points,yearCell,action);zone.append(tr);
+      });
+      mqAdminMsg("mqAdminStudentStatus",`${etudiants.length} étudiant(s) affiché(s) sur ${(data||[]).length}.`);
+    }
+
+    function mqAdminField(label, value, role, tag="input"){
+      const wrap=el("div","field"),lab=el("label","",label),node=document.createElement(tag);node.dataset.role=role;node.value=value??"";wrap.append(lab,node);return {wrap,node};
+    }
+    async function chargerAdminQuestions(){
+      const zone=$("mqAdminQuestions");if(!zone)return;zone.replaceChildren();mqAdminMsg("mqAdminQuestionStatus","Recherche dans la banque officielle…");
+      const {data,error}=await supabase.rpc("medquiz_admin_list_questions",{
+        p_search:String($("mqAdminQuestionSearch")?.value||"").trim()||null,
+        p_annee:Number($("mqAdminQuestionYear")?.value||0)||null,
+        p_niveau:String($("mqAdminQuestionLevel")?.value||"")||null
+      });
+      if(error){mqAdminMsg("mqAdminQuestionStatus","Impossible de charger la banque : "+error.message,true);return;}
+      if(!data?.length){mqAdminMsg("mqAdminQuestionStatus","Aucun QCM correspondant.");return;}
+      data.forEach(q=>{
+        const card=el("article","mq-admin-qcard"),heading=el("strong","",`QCM #${q.id} · ${q.theme||"Sans matière"} · ${MQ_ANNEES[Number(q.annee_etude)]||"Année ?"}`);card.append(heading);
+        const grid=el("div","mq-admin-qgrid");
+        const qf=mqAdminField("Énoncé",q.question,"question","textarea");grid.append(qf.wrap);
+        const choices=Array.isArray(q.choix)?q.choix:[];
+        const cfs=choices.slice(0,4).map((c,i)=>mqAdminField(`Choix ${"ABCD"[i]}`,c,`choice${i}`));cfs.forEach(x=>grid.append(x.wrap));
+        const correctWrap=el("div","field"),correctLabel=el("label","","Bonne réponse"),correct=document.createElement("select");correct.dataset.role="correct";
+        choices.slice(0,4).forEach((c,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`${"ABCD"[i]} — ${String(c).slice(0,80)}`;if(c===q.bonne_reponse)o.selected=true;correct.append(o);});correctWrap.append(correctLabel,correct);grid.append(correctWrap);
+        const levelWrap=el("div","field"),levelLabel=el("label","","Difficulté"),level=document.createElement("select");level.dataset.role="level";
+        [["facile","Facile"],["moyen","Moyen"],["difficile","Difficile"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;level.append(o);});level.value=String(q.niveau||"moyen").toLowerCase();levelWrap.append(levelLabel,level);grid.append(levelWrap);
+        const yearWrap=el("div","field"),yearLabel=el("label","","Année"),year=document.createElement("select");year.dataset.role="year";const unsetYear=document.createElement("option");unsetYear.value="";unsetYear.textContent="À définir";year.append(unsetYear);for(let n=1;n<=6;n++){const o=document.createElement("option");o.value=String(n);o.textContent=MQ_ANNEES[n];year.append(o);}year.value=q.annee_etude?String(q.annee_etude):"";yearWrap.append(yearLabel,year);grid.append(yearWrap);
+        const theme=mqAdminField("Matière",q.theme||"Sémiologie","theme");grid.append(theme.wrap);
+        const exp=mqAdminField("Explication",q.explication||"","explanation","textarea");grid.append(exp.wrap);
+        const actions=el("div","mq-admin-qactions");
+        const save=mqAdminBtn("Enregistrer les corrections","btn btn-gold",async()=>{
+          const vals=cfs.map(x=>x.node.value.trim()),question=qf.node.value.trim(),bonne=vals[Number(correct.value)];
+          if(question.length<3||vals.length!==4||vals.some(x=>!x)||!bonne||!theme.node.value.trim()||!year.value){alert("Complète l’énoncé, les quatre choix, la bonne réponse, la matière et l’année.");return;}
+          save.disabled=true;const {error:e}=await supabase.rpc("medquiz_admin_update_question",{p_id:q.id,p_question:question,p_choix:vals,p_bonne_reponse:bonne,p_explication:exp.node.value.trim()||null,p_niveau:level.value,p_annee_etude:Number(year.value),p_theme:theme.node.value.trim()});save.disabled=false;
+          if(e){alert("Modification impossible : "+e.message);return;}mqAdminMsg("mqAdminQuestionStatus","Question #"+q.id+" modifiée.");await chargerAdminQuestions();
+        });
+        const del=mqAdminBtn("Supprimer","btn btn-secondary",async()=>{if(!confirm(`Supprimer définitivement le QCM #${q.id} ?`))return;del.disabled=true;const {error:e}=await supabase.rpc("medquiz_admin_delete_question",{p_id:q.id});if(e){del.disabled=false;alert("Suppression impossible : "+e.message);return;}await chargerAdminQuestions();});
+        actions.append(save,del);card.append(grid,actions);zone.append(card);
+      });
+      mqAdminMsg("mqAdminQuestionStatus",`${data.length} QCM affiché(s), maximum 100 par recherche.`);
+    }
+
+    let mqExamQuestionsDraft=[];
+    function mqExamComposerMessage(message,isError=false){const n=$("mqExamComposerStatus");if(n){n.textContent=message;n.style.color=isError?"#d65b5b":"";}}
+    function mqExamShowComposer(ex){
+      const box=$("mqExamComposer");if(!box)return;box.classList.remove("hidden");box.replaceChildren();mqExamQuestionsDraft=[];
+      const title=el("h3","",`Composer l’examen : ${ex.title}`);box.append(title);
+      box.append(el("p","muted",`${MQ_ANNEES[ex.annee_etude]||"?"} · ${ex.theme} · ${ex.question_count} questions attendues`));
+      const tabs=el("div","mq-admin-toolbar");tabs.style.margin="14px 0";
+      const body=el("div");const status=el("p","muted","");status.id="mqExamComposerStatus";
+      const close=mqAdminBtn("Fermer","btn btn-secondary",()=>{box.classList.add("hidden");box.replaceChildren();});
+      const modes=[ ["manual","Sélection manuelle"],["auto","Sélection automatique"],["pdf","Importer un PDF"] ];
+      function showMode(mode){body.replaceChildren();mqExamComposerMessage("");tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("btn-gold",b.dataset.mode===mode));
+        if(mode==="manual"){
+          const filters=el("div","mq-admin-toolbar");filters.style.margin="10px 0";
+          const search=el("input");search.placeholder="Rechercher une question";search.type="search";search.style.flex="2";
+          const level=el("select");[["","Toutes difficultés"],["facile","Facile"],["moyen","Moyen"],["difficile","Difficile"]].forEach(([v,t])=>level.add(new Option(t,v)));
+          const find=mqAdminBtn("Rechercher","btn btn-secondary",loadBank);filters.append(search,level,find);body.append(filters);
+          const count=el("p","muted",`Sélectionne exactement ${ex.question_count} QCM.`);body.append(count);
+          const list=el("div");list.style.cssText="max-height:420px;overflow:auto;display:grid;gap:9px";body.append(list);
+          const save=mqAdminBtn("Enregistrer cette sélection","btn btn-gold",async()=>{
+            const ids=[...list.querySelectorAll('input[type="checkbox"]:checked')].map(x=>Number(x.value));
+            if(ids.length!==Number(ex.question_count)){mqExamComposerMessage(`Tu as sélectionné ${ids.length} question(s) sur ${ex.question_count}.`,true);return;}
+            save.disabled=true;mqExamComposerMessage("Enregistrement des questions…");
+            const {data,error}=await supabase.rpc("medquiz_admin_set_exam_questions_manual",{p_exam_id:ex.id,p_question_ids:ids});save.disabled=false;
+            if(error){mqExamComposerMessage("Erreur : "+error.message,true);return;}mqExamComposerMessage(`${data||ids.length} questions enregistrées dans l’examen.`);
+          });body.append(save);
+          async function loadBank(){list.replaceChildren(el("p","muted","Recherche…"));const {data,error}=await supabase.rpc("medquiz_admin_exam_question_bank",{p_annee:Number(ex.annee_etude),p_theme:ex.theme,p_niveau:level.value||null,p_search:search.value.trim()||null});list.replaceChildren();if(error){list.append(el("p","error","Chargement impossible : "+error.message));return;}if(!data?.length){list.append(el("p","muted","Aucun QCM trouvé pour cette année et cette matière."));return;}data.forEach(q=>{const label=el("label");label.style.cssText="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:9px";const cb=el("input");cb.type="checkbox";cb.value=String(q.id);cb.addEventListener("change",()=>{const n=list.querySelectorAll('input:checked').length;count.textContent=`${n} / ${ex.question_count} question(s) sélectionnée(s).`;if(n>Number(ex.question_count))cb.checked=false;});const txt=el("span","",`#${q.id} · ${q.niveau||"Niveau non précisé"} — ${q.question}`);label.append(cb,txt);list.append(label);});count.textContent=`${list.querySelectorAll('input:checked').length} / ${ex.question_count} question(s) sélectionnée(s).`;}
+          loadBank();
+        } else if(mode==="auto"){
+          body.append(el("p","muted","Choisis une répartition par difficulté. Laisse les trois champs vides pour un tirage aléatoire sans quota."));
+          const grid=el("div","mq-admin-toolbar");grid.style.margin="12px 0";
+          const fields={};[["facile","Facile"],["moyen","Moyen"],["difficile","Difficile"]].forEach(([k,t])=>{const wrap=el("div","field"),lab=el("label","",t),inp=el("input");inp.type="number";inp.min="0";inp.max=String(ex.question_count);inp.placeholder="0";inp.style.width="100px";wrap.append(lab,inp);grid.append(wrap);fields[k]=inp;});body.append(grid);
+          const save=mqAdminBtn("Lancer la sélection automatique","btn btn-gold",async()=>{const vals=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const has=Object.values(vals).some(v=>v!=="");let repartition=null;if(has){repartition={facile:Number(vals.facile||0),moyen:Number(vals.moyen||0),difficile:Number(vals.difficile||0)};const sum=Object.values(repartition).reduce((a,b)=>a+b,0);if(sum!==Number(ex.question_count)){mqExamComposerMessage(`La répartition doit totaliser ${ex.question_count}. Actuellement : ${sum}.`,true);return;}}save.disabled=true;mqExamComposerMessage("Sélection aléatoire en cours…");const {data,error}=await supabase.rpc("medquiz_admin_set_exam_questions_auto",{p_exam_id:ex.id,p_repartition:repartition});save.disabled=false;if(error){mqExamComposerMessage("Sélection impossible : "+error.message,true);return;}mqExamComposerMessage(`${data||ex.question_count} questions sélectionnées et enregistrées.`);});body.append(save);
+        } else {
+          body.append(el("p","muted","Le PDF sera analysé avec le même lecteur que l’importation de QCM. Vérifie les questions et les bonnes réponses avant l’enregistrement."));
+          const file=el("input");file.type="file";file.accept="application/pdf,.pdf";body.append(file);
+          const preview=el("div");preview.style.cssText="display:grid;gap:12px;margin:14px 0";body.append(preview);
+          const analyze=mqAdminBtn("Analyser le PDF","btn btn-secondary",async()=>{const f=file.files?.[0];if(!f){mqExamComposerMessage("Choisis un fichier PDF.",true);return;}try{mqExamComposerMessage("Lecture du PDF…");const type=await typeReel(f);if(type!=="pdf")throw new Error("Le fichier choisi n’est pas un PDF valide.");const parsed=analyserQuestions(await lirePdf(f)).questions.filter(q=>q.type==="qcm"&&q.choix?.length===4&&q.choix.every(c=>String(c||"").trim()));mqExamQuestionsDraft=parsed.slice(0,Number(ex.question_count));preview.replaceChildren();if(!mqExamQuestionsDraft.length)throw new Error("Aucun QCM complet détecté dans ce PDF.");mqExamQuestionsDraft.forEach((q,i)=>{const card=el("article","panel");card.style.padding="12px";const question=el("textarea");question.value=q.question;question.style.width="100%";question.dataset.q="question";card.append(el("strong","",`Question ${i+1}`),question);const choices=q.choix.map((c,j)=>{const wrap=el("label");wrap.style.cssText="display:flex;gap:8px;margin:7px 0";const radio=el("input");radio.type="radio";radio.name="mqExamPdfCorrect"+i;radio.value=String(j);radio.checked=q.bonne_reponse==="ABCD"[j];const input=el("input");input.value=c;input.style.flex="1";input.dataset.q="choice";wrap.append(radio,el("b","","ABCD"[j]+"."),input);card.append(wrap);return input;});const lvl=el("select");[["facile","Facile"],["moyen","Moyen"],["difficile","Difficile"]].forEach(([v,t])=>lvl.add(new Option(t,v)));lvl.value=["facile","moyen","difficile"].includes(String(q.niveau||"").toLowerCase())?String(q.niveau).toLowerCase():"moyen";lvl.dataset.q="level";card.append(el("label","","Difficulté"),lvl);const exp=el("textarea");exp.value=q.explication||"";exp.placeholder="Explication (facultative)";exp.style.width="100%";exp.dataset.q="explanation";card.append(el("label","","Explication"),exp);preview.append(card);});mqExamComposerMessage(`${mqExamQuestionsDraft.length} QCM détecté(s). Vérifie chaque réponse et chaque niveau avant d’enregistrer.`);}catch(e){mqExamComposerMessage("Analyse impossible : "+(e.message||e),true);}});body.append(analyze);
+          const save=mqAdminBtn("Enregistrer les questions PDF dans cet examen","btn btn-gold",async()=>{const cards=[...preview.querySelectorAll("article")];if(!cards.length){mqExamComposerMessage("Analyse d’abord un PDF.",true);return;}const payload=[];for(let i=0;i<cards.length;i++){const c=cards[i],correct=c.querySelector('input[type="radio"]:checked'),choices=[...c.querySelectorAll('[data-q="choice"]')].map(x=>x.value.trim()),question=c.querySelector('[data-q="question"]').value.trim();if(!correct||!question||choices.length!==4||choices.some(x=>!x)){mqExamComposerMessage(`Question ${i+1} incomplète : vérifie les quatre choix et la bonne réponse.`,true);return;}payload.push({question,choix:choices,bonne_reponse:choices[Number(correct.value)],niveau:c.querySelector('[data-q="level"]').value,explication:c.querySelector('[data-q="explanation"]').value.trim()||null});}if(payload.length!==Number(ex.question_count)){mqExamComposerMessage(`Cet examen exige exactement ${ex.question_count} questions. Le PDF en contient ${payload.length}.`,true);return;}save.disabled=true;mqExamComposerMessage("Enregistrement des questions du PDF…");const {data,error}=await supabase.rpc("medquiz_admin_add_exam_pdf_questions",{p_exam_id:ex.id,p_questions:payload});save.disabled=false;if(error){mqExamComposerMessage("Enregistrement impossible : "+error.message,true);return;}mqExamComposerMessage(`${data||payload.length} questions PDF enregistrées uniquement dans cet examen.`);});body.append(save);
+        }
+      }
+      modes.forEach(([key,label])=>{const b=mqAdminBtn(label,"btn btn-secondary",()=>showMode(key));b.dataset.mode=key;tabs.append(b);});box.append(tabs,body,status,close);showMode("manual");box.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    async function chargerAdminExamens(){
+      const zone=$("mqAdminExams");if(!zone)return;zone.replaceChildren();
+      const {data,error}=await supabase.rpc("medquiz_admin_list_exams");
+      if(error){zone.innerHTML='<tr><td colspan="4">Erreur : '+String(error.message).replace(/[<>]/g,"")+'</td></tr>';return;}
+      if(!data?.length){zone.innerHTML='<tr><td colspan="4">Aucun examen créé.</td></tr>';return;}
+      data.forEach(ex=>{const tr=document.createElement("tr"),name=el("td","",ex.title),params=el("td","",`${MQ_ANNEES[ex.annee_etude]||"?"} · ${ex.theme} · ${ex.question_count} QCM · ${ex.duration_minutes} min`),status=el("td","",ex.status);const action=document.createElement("td"),compose=mqAdminBtn("Composer","btn btn-gold",()=>mqExamShowComposer(ex)),del=mqAdminBtn("Supprimer","btn btn-secondary",async()=>{if(!confirm("Supprimer cet examen ?"))return;const {error:e}=await supabase.rpc("medquiz_admin_delete_exam",{p_exam_id:ex.id});if(e){alert(e.message);return;}chargerAdminExamens();});action.append(compose,del);tr.append(name,params,status,action);zone.append(tr);});
+    }
+    async function creerAdminExamen(event){
+      event.preventDefault();const status=$("mqExamStatus"),btn=$("mqExamCreate");status.textContent="Création en cours…";btn.disabled=true;
+      const start=$("mqExamStart").value,end=$("mqExamEnd").value;
+      if(start&&end&&new Date(end)<=new Date(start)){status.textContent="La fermeture doit être après l’ouverture.";btn.disabled=false;return;}
+      const {data,error}=await supabase.rpc("medquiz_admin_create_exam",{
+        p_title:$("mqExamTitle").value.trim(),p_annee_etude:Number($("mqExamYear").value),p_theme:$("mqExamTheme").value.trim(),p_question_count:Number($("mqExamCount").value),p_duration_minutes:Number($("mqExamDuration").value),p_opens_at:start?new Date(start).toISOString():null,p_closes_at:end?new Date(end).toISOString():null
+      });btn.disabled=false;if(error){status.textContent="Création impossible : "+error.message;return;}status.textContent="Examen enregistré dans l’administration.";$("mqAdminExamForm").reset();$("mqExamYear").value="5";$("mqExamCount").value="40";$("mqExamDuration").value="60";await chargerAdminExamens();
+    }
+    async function chargerAdminPriorites(){
+      if(!utilisateurActuel){afficherPage("compte");return;}
+      const {data:ok,error}=await supabase.rpc("is_admin");if(error||ok!==true){alert("Cette page est réservée à l’administration.");afficherPage("accueil");return;}
+      initialiserAdminWorkspace();
+      await Promise.all([chargerAdminEtudiants(),chargerAdminQuestions(),chargerAdminExamens()]);
+    }
+    $("mqAdminStudentRefresh")?.addEventListener("click",chargerAdminEtudiants);
+    $("mqAdminStudentYear")?.addEventListener("change",chargerAdminEtudiants);
+    $("mqAdminStudentSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chargerAdminEtudiants();}});
+    $("mqAdminQuestionRefresh")?.addEventListener("click",chargerAdminQuestions);
+    $("mqAdminExamForm")?.addEventListener("submit",creerAdminExamen);
+
     // ---------- Administration : validation des paiements ----------
     async function chargerAdmin() {
       const zone = $("adminListe");
@@ -7797,6 +8042,37 @@ function lignesDePage(items) {
       const anneeProfil = Number(profilAnnee?.annee_etude);
       anneeEtudeActuelle = !erreurAnnee && Number.isInteger(anneeProfil) && anneeProfil >= 1 && anneeProfil <= 6 ? anneeProfil : null;
       if (erreurAnnee) console.error("Impossible de lire l’année d’étude du profil :", erreurAnnee.message);
+      if (erreurAnnee || !anneeEtudeActuelle) {
+        const gate = $("mqStudyYearGate");
+        const form = $("mqStudyYearForm");
+        const select = $("mqStudyYearSelect");
+        const status = $("mqStudyYearStatus");
+        const save = $("mqStudyYearSave");
+        gate.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (erreurAnnee) {
+          select.disabled = true; save.disabled = true;
+          status.textContent = "Impossible de lire ton année d’étude. Le site reste bloqué pour éviter de te donner accès aux mauvais QCM. Vérifie d’abord le correctif Supabase.";
+        }
+        await new Promise(resolve => {
+          if (erreurAnnee) return;
+          form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const annee = Number(select.value);
+            if (!Number.isInteger(annee) || annee < 1 || annee > 6) { status.textContent = "Choisis une année valide."; return; }
+            save.disabled = true; save.textContent = "Enregistrement..."; status.textContent = "";
+            const { data: updated, error: updateError } = await supabase
+              .from("profiles").update({ annee_etude: annee }).eq("id", utilisateurActuel.id)
+              .is("annee_etude", null).select("annee_etude").maybeSingle();
+            if (updateError || !updated) {
+              status.textContent = updateError?.message || "Le profil n’a pas été mis à jour. Recharge la page ou contacte l’administration.";
+              save.disabled = false; save.textContent = "Réessayer"; return;
+            }
+            anneeEtudeActuelle = Number(updated.annee_etude);
+            gate.hidden = true; document.body.style.overflow = ""; resolve();
+          });
+        });
+      }
     }
     // Les modes secondaires utilisent aussi cette banque : on retire donc ici toute question médicale
     // sans année connue, au-dessus de l’année du joueur, ou si le joueur n’a pas de profil/année valide.
@@ -8652,6 +8928,32 @@ img,svg,video,canvas{max-width:100%}
  render();
 })();
 </script>
+
+<div id="mqStudyYearGate" class="mq-study-gate" hidden role="dialog" aria-modal="true" aria-labelledby="mqStudyYearTitle">
+  <div class="mq-study-gate-card">
+    <div class="mq-study-gate-icon">🎓</div>
+    <p class="eyebrow">Bienvenue sur MedQuiz</p>
+    <h2 id="mqStudyYearTitle">Indique ton année d’étude</h2>
+    <p>Cette information est nécessaire pour afficher les QCM correspondant à ton niveau. Tu ne pourras plus la modifier toi-même après validation.</p>
+    <form id="mqStudyYearForm">
+      <label for="mqStudyYearSelect">Mon année d’étude</label>
+      <select id="mqStudyYearSelect" required>
+        <option value="">Choisir mon année</option><option value="1">L1 — Licence 1</option><option value="2">L2 — Licence 2</option><option value="3">L3 — Licence 3</option><option value="4">M1 — Master 1</option><option value="5">M2 — Master 2</option><option value="6">D1 — Doctorat 1</option>
+      </select>
+      <button class="btn btn-primary" id="mqStudyYearSave" type="submit">Enregistrer mon année</button>
+      <p id="mqStudyYearStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<style id="mq-study-year-gate-style">
+.mq-study-gate{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:18px;background:rgba(7,12,30,.88);backdrop-filter:blur(8px)}
+.mq-study-gate[hidden]{display:none!important}.mq-study-gate-card{width:min(100%,460px);max-height:calc(100dvh - 36px);overflow:auto;background:var(--mq-paper,#fff);color:var(--mq-ink,#172033);border:1px solid rgba(20,184,166,.35);border-radius:22px;padding:clamp(20px,5vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.mq-study-gate-icon{font-size:34px}.mq-study-gate-card h2{margin:8px 0 10px}.mq-study-gate-card>p:not(.eyebrow){line-height:1.55;color:var(--mq-muted,#64748b)}.mq-study-gate-card form{display:grid;gap:12px;margin-top:18px}.mq-study-gate-card label{font-weight:800}.mq-study-gate-card select{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border-radius:12px}.mq-study-gate-card button{width:100%;min-height:50px;justify-content:center}.mq-study-gate-card #mqStudyYearStatus{min-height:20px;margin:0;color:#b42318;font-size:.92rem}
+@media(max-width:640px){.mq-study-gate{padding:12px;align-items:center}.mq-study-gate-card{border-radius:18px;padding:20px;width:100%}.mq-study-gate-card h2{font-size:1.35rem}}
+/* Empêche les groupes de boutons de se chevaucher sur téléphone. */
+@media(max-width:640px){html body .actions,html body .mq-actions,html body .button-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}html body .actions>.btn,html body .mq-actions>.btn,html body .button-row>.btn,html body .actions>a.btn,html body .mq-actions>a.btn{width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;justify-content:center!important;box-sizing:border-box!important;margin:0!important}html body .panel .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
+</style>
+
 </body>
 </html>
 
